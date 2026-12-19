@@ -1,3 +1,5 @@
+#![windows_subsystem = "windows"]
+
 slint::include_modules!();
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
@@ -43,6 +45,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     let app = MainWindow::new()?;
     app.set_active_mode(mode);
+    app.set_renderer_label(renderer.into());
     app.run()?;
     Ok(())
 }
