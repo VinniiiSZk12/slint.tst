@@ -14,7 +14,7 @@ export component DriveHotlap inherits Rectangle {
         Text { x: Theme.card-padding; y: 50px; text: "Driver"; color: Theme.text-secondary; font-size: Theme.font-sm; }
         Text { x: 510px; y: 50px; text: "Car"; color: Theme.text-secondary; font-size: Theme.font-sm; }
         Text { x: 760px; y: 50px; text: "Best lap"; color: Theme.text-secondary; font-size: Theme.font-sm; }
-        for opponent in 0:10: Rectangle {
+        for opponent in 10: Rectangle {
             x: Theme.card-padding; y: 80px + opponent * 35px; width: 875px; height: 30px;
             background: opponent % 2 == 0 ? Theme.field : Theme.surface-raised;
             Text { x: Theme.gap-sm; text: opponent == 0 ? "AI Driver 01" : opponent == 1 ? "AI Driver 02" : "AI Driver"; color: Theme.text-primary; font-size: Theme.font-sm; vertical-alignment: center; }
