@@ -110,19 +110,13 @@ export component DriveQuick inherits Rectangle {
     Rectangle {
         x: Theme.p1548; y: Theme.p0; width: Theme.p52; height: Theme.p32;
         background: close-area.has-hover ? Theme.accent-primary : Theme.transparent-color;
-        Rectangle {
-            x: (parent.width - Theme.p14) / 2;
-            y: (parent.height - Theme.p1) / 2;
-            width: Theme.p14; height: Theme.p1;
-            background: Theme.text-primary;
-            transform-rotation: 45deg;
-        }
-        Rectangle {
-            x: (parent.width - Theme.p14) / 2;
-            y: (parent.height - Theme.p1) / 2;
-            width: Theme.p14; height: Theme.p1;
-            background: Theme.text-primary;
-            transform-rotation: -45deg;
+        Text {
+            text: "×";
+            color: Theme.text-primary;
+            font-family: Theme.font-label;
+            font-size: Theme.font-lg;
+            horizontal-alignment: center;
+            vertical-alignment: center;
         }
         close-area := TouchArea { clicked => { root.close-requested(); } }
     }
@@ -348,23 +342,23 @@ export component DriveQuick inherits Rectangle {
 
     if root.open-popup == 5 && (root.assist-preset == "Gamer" || root.assist-preset == "Intermediate" || root.assist-preset == "Pro" || root.assist-preset == "Custom"): CmPopupPanel { x: Theme.p97; y: Theme.p477; width: Theme.p172; height: Theme.p237; title: "Assists:"; }
     if root.open-popup == 5 && (root.assist-preset == "Gamer" || root.assist-preset == "Intermediate" || root.assist-preset == "Pro" || root.assist-preset == "Custom"): Text { x: Theme.p105; y: Theme.p503; text: "Ideal line"; color: Theme.text-label; font-size: Theme.font-small; }
-    if root.open-popup == 5 && (root.assist-preset == "Gamer" || root.assist-preset == "Intermediate" || root.assist-preset == "Pro" || root.assist-preset == "Custom"): Text { x: Theme.p226; y: Theme.p503; text: root.assist-preset == "Gamer" ? "Yes" : (root.assist-preset == "Intermediate" ? "Corner only" : "Off"); color: root.assist-preset == "Gamer" ? Theme.assist-safe : (root.assist-preset == "Intermediate" ? Theme.assist-caution : Theme.assist-danger); font-size: Theme.font-small; }
+    if root.open-popup == 5 && (root.assist-preset == "Gamer" || root.assist-preset == "Intermediate" || root.assist-preset == "Pro" || root.assist-preset == "Custom"): Text { x: Theme.p226; y: Theme.p503; text: root.assist-preset == "Custom" ? "Custom" : (root.assist-preset == "Gamer" ? "Yes" : "No"); color: root.assist-preset == "Custom" ? Theme.text-muted : (root.assist-preset == "Gamer" ? Theme.assist-warning : Theme.assist-safe); font-size: Theme.font-small; }
     if root.open-popup == 5 && (root.assist-preset == "Gamer" || root.assist-preset == "Intermediate" || root.assist-preset == "Pro" || root.assist-preset == "Custom"): Text { x: Theme.p105; y: Theme.p525; text: "Auto shifter"; color: Theme.text-label; font-size: Theme.font-small; }
-    if root.open-popup == 5 && (root.assist-preset == "Gamer" || root.assist-preset == "Intermediate" || root.assist-preset == "Pro" || root.assist-preset == "Custom"): Text { x: Theme.p226; y: Theme.p525; text: root.assist-preset == "Gamer" ? "Yes" : "Off"; color: root.assist-preset == "Gamer" ? Theme.assist-safe : Theme.assist-danger; font-size: Theme.font-small; }
+    if root.open-popup == 5 && (root.assist-preset == "Gamer" || root.assist-preset == "Intermediate" || root.assist-preset == "Pro" || root.assist-preset == "Custom"): Text { x: Theme.p226; y: Theme.p525; text: root.assist-preset == "Custom" ? "Custom" : (root.assist-preset == "Gamer" ? "Yes" : "No"); color: root.assist-preset == "Custom" ? Theme.text-muted : (root.assist-preset == "Gamer" ? Theme.assist-warning : Theme.assist-safe); font-size: Theme.font-small; }
     if root.open-popup == 5 && (root.assist-preset == "Gamer" || root.assist-preset == "Intermediate" || root.assist-preset == "Pro" || root.assist-preset == "Custom"): Text { x: Theme.p105; y: Theme.p547; text: "Auto clutch"; color: Theme.text-label; font-size: Theme.font-small; }
-    if root.open-popup == 5 && (root.assist-preset == "Gamer" || root.assist-preset == "Intermediate" || root.assist-preset == "Pro" || root.assist-preset == "Custom"): Text { x: Theme.p226; y: Theme.p547; text: root.assist-preset == "Gamer" ? "Yes" : "Off"; color: root.assist-preset == "Gamer" ? Theme.assist-safe : Theme.assist-danger; font-size: Theme.font-small; }
+    if root.open-popup == 5 && (root.assist-preset == "Gamer" || root.assist-preset == "Intermediate" || root.assist-preset == "Pro" || root.assist-preset == "Custom"): Text { x: Theme.p226; y: Theme.p547; text: root.assist-preset == "Custom" ? "Custom" : (root.assist-preset == "Pro" ? "No" : "Yes"); color: root.assist-preset == "Custom" ? Theme.text-muted : (root.assist-preset == "Pro" ? Theme.assist-safe : Theme.assist-warning); font-size: Theme.font-small; }
     if root.open-popup == 5 && (root.assist-preset == "Gamer" || root.assist-preset == "Intermediate" || root.assist-preset == "Pro" || root.assist-preset == "Custom"): Text { x: Theme.p105; y: Theme.p569; text: "Autoblip"; color: Theme.text-label; font-size: Theme.font-small; }
-    if root.open-popup == 5 && (root.assist-preset == "Gamer" || root.assist-preset == "Intermediate" || root.assist-preset == "Pro" || root.assist-preset == "Custom"): Text { x: Theme.p226; y: Theme.p569; text: root.assist-preset == "Gamer" ? "Yes" : "Off"; color: root.assist-preset == "Gamer" ? Theme.assist-safe : Theme.assist-danger; font-size: Theme.font-small; }
+    if root.open-popup == 5 && (root.assist-preset == "Gamer" || root.assist-preset == "Intermediate" || root.assist-preset == "Pro" || root.assist-preset == "Custom"): Text { x: Theme.p226; y: Theme.p569; text: root.assist-preset == "Custom" ? "Custom" : (root.assist-preset == "Pro" ? "No" : "Yes"); color: root.assist-preset == "Custom" ? Theme.text-muted : (root.assist-preset == "Pro" ? Theme.assist-safe : Theme.assist-caution); font-size: Theme.font-small; }
     if root.open-popup == 5 && (root.assist-preset == "Gamer" || root.assist-preset == "Intermediate" || root.assist-preset == "Pro" || root.assist-preset == "Custom"): Text { x: Theme.p105; y: Theme.p591; text: "ABS"; color: Theme.text-label; font-size: Theme.font-small; }
-    if root.open-popup == 5 && (root.assist-preset == "Gamer" || root.assist-preset == "Intermediate" || root.assist-preset == "Pro" || root.assist-preset == "Custom"): Text { x: Theme.p226; y: Theme.p591; text: root.assist-preset == "Gamer" ? "On" : "Factory"; color: root.assist-preset == "Gamer" ? Theme.assist-safe : Theme.assist-caution; font-size: Theme.font-small; }
+    if root.open-popup == 5 && (root.assist-preset == "Gamer" || root.assist-preset == "Intermediate" || root.assist-preset == "Pro" || root.assist-preset == "Custom"): Text { x: Theme.p226; y: Theme.p591; text: root.assist-preset == "Custom" ? "Custom" : (root.assist-preset == "Pro" ? "Factory" : "On"); color: root.assist-preset == "Custom" ? Theme.text-muted : (root.assist-preset == "Pro" ? Theme.assist-safe : Theme.assist-warning); font-size: Theme.font-small; }
     if root.open-popup == 5 && (root.assist-preset == "Gamer" || root.assist-preset == "Intermediate" || root.assist-preset == "Pro" || root.assist-preset == "Custom"): Text { x: Theme.p105; y: Theme.p613; text: "Traction control"; color: Theme.text-label; font-size: Theme.font-small; }
-    if root.open-popup == 5 && (root.assist-preset == "Gamer" || root.assist-preset == "Intermediate" || root.assist-preset == "Pro" || root.assist-preset == "Custom"): Text { x: Theme.p226; y: Theme.p613; text: root.assist-preset == "Gamer" ? "On" : "Factory"; color: root.assist-preset == "Gamer" ? Theme.assist-safe : Theme.assist-caution; font-size: Theme.font-small; }
+    if root.open-popup == 5 && (root.assist-preset == "Gamer" || root.assist-preset == "Intermediate" || root.assist-preset == "Pro" || root.assist-preset == "Custom"): Text { x: Theme.p226; y: Theme.p613; text: root.assist-preset == "Custom" ? "Custom" : (root.assist-preset == "Gamer" ? "On" : "Factory"); color: root.assist-preset == "Custom" ? Theme.text-muted : (root.assist-preset == "Gamer" ? Theme.assist-danger : Theme.assist-safe); font-size: Theme.font-small; }
     if root.open-popup == 5 && (root.assist-preset == "Gamer" || root.assist-preset == "Intermediate" || root.assist-preset == "Pro" || root.assist-preset == "Custom"): Text { x: Theme.p105; y: Theme.p635; text: "Stability control"; color: Theme.text-label; font-size: Theme.font-small; }
-    if root.open-popup == 5 && (root.assist-preset == "Gamer" || root.assist-preset == "Intermediate" || root.assist-preset == "Pro" || root.assist-preset == "Custom"): Text { x: Theme.p226; y: Theme.p635; text: root.assist-preset == "Gamer" ? "100%" : "0%"; color: root.assist-preset == "Gamer" ? Theme.assist-warning : Theme.assist-safe; font-size: Theme.font-small; }
-    if root.open-popup == 5 && (root.assist-preset == "Gamer" || root.assist-preset == "Intermediate" || root.assist-preset == "Pro" || root.assist-preset == "Custom"): Text { x: Theme.p105; y: Theme.p657; text: "Fuel consumption"; color: Theme.text-label; font-size: Theme.font-small; }
-    if root.open-popup == 5 && (root.assist-preset == "Gamer" || root.assist-preset == "Intermediate" || root.assist-preset == "Pro" || root.assist-preset == "Custom"): Text { x: Theme.p226; y: Theme.p657; text: root.assist-preset == "Gamer" ? "0x" : "100%"; color: root.assist-preset == "Gamer" ? Theme.assist-warning : Theme.assist-safe; font-size: Theme.font-small; }
+    if root.open-popup == 5 && (root.assist-preset == "Gamer" || root.assist-preset == "Intermediate" || root.assist-preset == "Pro" || root.assist-preset == "Custom"): Text { x: Theme.p226; y: Theme.p635; text: root.assist-preset == "Custom" ? "Custom" : (root.assist-preset == "Gamer" ? "100%" : (root.assist-preset == "Intermediate" ? "50%" : "0%")); color: root.assist-preset == "Custom" ? Theme.text-muted : (root.assist-preset == "Gamer" ? Theme.assist-danger : (root.assist-preset == "Intermediate" ? Theme.assist-caution : Theme.assist-safe)); font-size: Theme.font-small; }
+    if root.open-popup == 5 && (root.assist-preset == "Gamer" || root.assist-preset == "Intermediate" || root.assist-preset == "Pro" || root.assist-preset == "Custom"): Text { x: Theme.p105; y: Theme.p657; text: "Fuel"; color: Theme.text-label; font-size: Theme.font-small; }
+    if root.open-popup == 5 && (root.assist-preset == "Gamer" || root.assist-preset == "Intermediate" || root.assist-preset == "Pro" || root.assist-preset == "Custom"): Text { x: Theme.p226; y: Theme.p657; text: root.assist-preset == "Custom" ? "Custom" : (root.assist-preset == "Pro" ? "1×" : "0×"); color: root.assist-preset == "Custom" ? Theme.text-muted : (root.assist-preset == "Pro" ? Theme.assist-safe : Theme.assist-warning); font-size: Theme.font-small; }
     if root.open-popup == 5 && (root.assist-preset == "Gamer" || root.assist-preset == "Intermediate" || root.assist-preset == "Pro" || root.assist-preset == "Custom"): Text { x: Theme.p105; y: Theme.p679; text: "Tyre wear"; color: Theme.text-label; font-size: Theme.font-small; }
-    if root.open-popup == 5 && (root.assist-preset == "Gamer" || root.assist-preset == "Intermediate" || root.assist-preset == "Pro" || root.assist-preset == "Custom"): Text { x: Theme.p226; y: Theme.p679; text: root.assist-preset == "Gamer" ? "1x" : "100%"; color: root.assist-preset == "Gamer" ? Theme.assist-warning : Theme.assist-safe; font-size: Theme.font-small; }
+    if root.open-popup == 5 && (root.assist-preset == "Gamer" || root.assist-preset == "Intermediate" || root.assist-preset == "Pro" || root.assist-preset == "Custom"): Text { x: Theme.p226; y: Theme.p679; text: root.assist-preset == "Custom" ? "Custom" : "1×"; color: root.assist-preset == "Custom" ? Theme.text-muted : Theme.assist-safe; font-size: Theme.font-small; }
 
     if root.open-popup == 6: CmPopupPanel { x: Theme.p245; y: Theme.p543; width: Theme.p266; height: Theme.p70; title: "EXTENDED PHYSICS"; }
     if root.open-popup == 6: CmMenuItem { x: Theme.p246; y: Theme.p566; width: Theme.p264; height: Theme.p22; label: "Use extended physics (global)"; selected: true; }
@@ -415,9 +409,9 @@ export component DriveQuick inherits Rectangle {
     if root.open-popup == 12: CmMenuItem { x: Theme.p1290; y: Theme.p181; width: Theme.p281; height: Theme.p22; label: "Fast"; clicked => { root.track-state-name = "Fast"; root.open-popup = 0; } }
     if root.open-popup == 12: CmMenuItem { x: Theme.p1290; y: Theme.p203; width: Theme.p281; height: Theme.p22; label: "Optimum"; clicked => { root.track-state-name = "Optimum"; root.open-popup = 0; } }
 
-    if root.open-popup == 13: CmPopupPanel { x: Theme.p482; y: Theme.p280; width: Theme.p180; height: Theme.p255; title: "MORE MODES"; }
+    if root.open-popup == 13: CmPopupPanel { x: Theme.p482; y: Theme.p280; width: Theme.p120; height: Theme.p255; title: ""; }
     if root.open-popup == 13: Flickable {
-        x: Theme.p483; y: Theme.p303; width: Theme.p178; height: Theme.p230;
+        x: Theme.p483; y: Theme.p287; width: Theme.p118; height: Theme.p247;
         content-height: Theme.p414;
         Rectangle {
             x: Theme.p0; y: Theme.p0; width: parent.width; height: Theme.p414;
@@ -442,8 +436,8 @@ export component DriveQuick inherits Rectangle {
             CmMenuItem { x: Theme.p0; y: Theme.p354; width: parent.width; height: Theme.p21; label: "Walking Out"; clicked => { root.selected-more-mode = 16; root.open-popup = 0; } }
         }
     }
-    if root.open-popup == 13: Rectangle { x: Theme.p657; y: Theme.p308; width: Theme.p3; height: Theme.p218; background: Theme.slider-track; }
-    if root.open-popup == 13: Rectangle { x: Theme.p657; y: Theme.p308; width: Theme.p3; height: Theme.p121; background: Theme.slider-thumb; }
+    if root.open-popup == 13: Rectangle { x: Theme.p600; y: Theme.p287; width: Theme.p2; height: Theme.p247; background: Theme.slider-track; }
+    if root.open-popup == 13: Rectangle { x: Theme.p600; y: Theme.p287; width: Theme.p2; height: Theme.p137; background: Theme.slider-thumb; }
     if root.open-popup == 13: CmTooltip { x: Theme.p665; y: Theme.p340; width: Theme.p235; height: Theme.p58; message: "Additional racing modes have been moved here. Please pin the ones you're using often."; }
 
     if root.open-popup == 14: CmPopupPanel { x: Theme.p284; y: Theme.p396; width: Theme.p240; height: Theme.p88; title: "START FROM"; }
@@ -477,7 +471,7 @@ export component DriveQuick inherits Rectangle {
     if root.open-popup == 18: CmMenuItem { x: Theme.p1105; y: Theme.p633; width: Theme.p191; height: Theme.p22; label: "Default"; clicked => { root.preset-name = "Default"; root.open-popup = 0; } }
 
     // Hamburger menu.
-    if root.open-popup == 19: CmPopupPanel { x: Theme.p1181; y: Theme.p28; width: Theme.p418; height: Theme.p453; title: "CONTENT MANAGER"; }
+    if root.open-popup == 19: CmPopupPanel { x: Theme.p1181; y: Theme.p28; width: Theme.p418; height: Theme.p453; title: ""; }
     if root.open-popup == 19: CmMenuItem { x: Theme.p1182; y: Theme.p52; width: Theme.p416; height: Theme.p22; label: "Download something..."; shortcut: "Ctrl+V"; }
     if root.open-popup == 19: CmMenuItem { x: Theme.p1182; y: Theme.p74; width: Theme.p416; height: Theme.p22; label: "Install from a file..."; }
     if root.open-popup == 19: Rectangle { x: Theme.p1192; y: Theme.p98; width: Theme.p390; height: Theme.p1; background: Theme.menu-divider; }
