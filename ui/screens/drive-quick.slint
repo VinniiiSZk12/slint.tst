@@ -416,7 +416,8 @@ export component DriveQuick inherits Rectangle {
     if root.open-popup == 12: CmMenuItem { x: Theme.p1290; y: Theme.p203 - Theme.popup-title-height; width: Theme.p281; height: Theme.p22; label: "Optimum"; clicked => { root.track-state-name = "Optimum"; root.open-popup = 0; } }
 
     if root.open-popup == 13: CmPopupPanel { x: Theme.p482; y: Theme.p280; width: Theme.p120; height: Theme.p255; title: ""; }
-    if root.open-popup == 13: Flickable {
+    more_modes_view := Flickable {
+        visible: root.open-popup == 13;
         x: Theme.p483; y: Theme.p287; width: Theme.p118; height: Theme.p247;
         content-height: Theme.p414;
         Rectangle {
@@ -443,7 +444,13 @@ export component DriveQuick inherits Rectangle {
         }
     }
     if root.open-popup == 13: Rectangle { x: Theme.p600; y: Theme.p287; width: Theme.p2; height: Theme.p247; background: Theme.slider-track; }
-    if root.open-popup == 13: Rectangle { x: Theme.p600; y: Theme.p287; width: Theme.p2; height: Theme.p137; background: Theme.slider-thumb; }
+    if root.open-popup == 13: Rectangle {
+        x: Theme.p600;
+        y: Theme.p287 + ((Theme.p0 - more_modes_view.content-y) / (more_modes_view.content-height - more_modes_view.height)) * (Theme.p247 - Theme.p137);
+        width: Theme.p2;
+        height: Theme.p137;
+        background: Theme.slider-thumb;
+    }
     if root.open-popup == 13: CmTooltip { x: Theme.p665; y: Theme.p340; width: Theme.p235; height: Theme.p58; message: "Additional racing modes have been moved here. Please pin the ones you're using often."; }
 
     if root.open-popup == 14: CmPopupPanel { x: Theme.p284; y: Theme.p396; width: Theme.p240; height: Theme.p88; title: ""; }
