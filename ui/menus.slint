@@ -1,0 +1,67 @@
+import { Theme } from "theme.slint";
+import { ScrollView } from "std-widgets.slint";
+
+export component CmMoreMenu inherits Rectangle {
+    in property <bool> opened: false;
+    visible: opened;
+    width: Theme.p260;
+    height: Theme.p280;
+    background: Theme.surface;
+    border-width: Theme.p1;
+    border-color: Theme.border;
+    border-radius: Theme.radius-sm;
+
+    Text {
+        x: Theme.gap-md;
+        y: Theme.gap-sm;
+        text: "MORE";
+        color: Theme.text-muted;
+        font-size: Theme.font-xs;
+        font-weight: 700;
+    }
+
+    ScrollView {
+        x: Theme.p0;
+        y: Theme.p34;
+        width: parent.width;
+        height: Theme.p240;
+        content-width: Theme.p260;
+        content-height: Theme.p340;
+        vertical-scrollbar-policy: always-on;
+
+        Rectangle {
+            width: Theme.p260;
+            height: Theme.p340;
+            background: transparent;
+            Text { x: Theme.gap-md; y: Theme.p8; text: "Content"; color: Theme.text-primary; font-size: Theme.font-md; }
+            Text { x: Theme.gap-md; y: Theme.p38; text: "Cars"; color: Theme.text-secondary; font-size: Theme.font-md; }
+            Text { x: Theme.gap-md; y: Theme.p68; text: "Tracks"; color: Theme.text-secondary; font-size: Theme.font-md; }
+            Text { x: Theme.gap-md; y: Theme.p98; text: "Weather"; color: Theme.text-secondary; font-size: Theme.font-md; }
+            Text { x: Theme.gap-md; y: Theme.p128; text: "Setups"; color: Theme.text-secondary; font-size: Theme.font-md; }
+            Rectangle { x: Theme.gap-sm; y: Theme.p158; width: Theme.p230; height: Theme.p1; background: Theme.divider; }
+            Text { x: Theme.gap-md; y: Theme.p170; text: "Tools"; color: Theme.text-primary; font-size: Theme.font-md; }
+            Text { x: Theme.gap-md; y: Theme.p200; text: "Replay"; color: Theme.text-secondary; font-size: Theme.font-md; }
+            Text { x: Theme.gap-md; y: Theme.p230; text: "Benchmark"; color: Theme.text-secondary; font-size: Theme.font-md; }
+            Text { x: Theme.gap-md; y: Theme.p260; text: "Content Manager settings"; color: Theme.text-secondary; font-size: Theme.font-md; }
+            Text { x: Theme.gap-md; y: Theme.p290; text: "About"; color: Theme.text-secondary; font-size: Theme.font-md; }
+        }
+    }
+}
+
+export component CmOverflowMenu inherits Rectangle {
+    in property <bool> opened: false;
+    visible: opened;
+    width: Theme.p230;
+    height: Theme.p210;
+    background: Theme.surface-raised;
+    border-width: Theme.p1;
+    border-color: Theme.border;
+    border-radius: Theme.radius-sm;
+
+    Text { x: Theme.gap-md; y: Theme.gap-sm; text: "Open in Explorer"; color: Theme.text-primary; font-size: Theme.font-md; }
+    Text { x: Theme.gap-md; y: Theme.p42; text: "Pack"; color: Theme.text-secondary; font-size: Theme.font-md; }
+    Rectangle { x: Theme.gap-sm; y: Theme.p76; width: Theme.p205; height: Theme.p1; background: Theme.divider; }
+    Text { x: Theme.gap-md; y: Theme.p90; text: "Pin"; color: Theme.text-secondary; font-size: Theme.font-md; }
+    Text { x: Theme.gap-md; y: Theme.p122; text: "Remove"; color: Theme.text-secondary; font-size: Theme.font-md; }
+    Text { x: Theme.gap-md; y: Theme.p154; text: "Properties"; color: Theme.text-secondary; font-size: Theme.font-md; }
+}
