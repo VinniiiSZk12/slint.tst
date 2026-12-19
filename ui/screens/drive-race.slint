@@ -3,14 +3,14 @@ import { CmButton, CmTab, CmField, CmCheckBox } from "../components.slint";
 
 export component DriveRace inherits Rectangle {
     background: Theme.background;
-    Text { x: Theme.page-left; y: Theme.page-top; text: "Quick Drive"; color: Theme.text-primary; font-size: Theme.font-title; font-weight: 700; }
+    Text { x: Theme.page-left; y: Theme.page-top; text: "Quick Drive"; color: Theme.text-primary; font-size: Theme.font-title; font-weight: Theme.font-weight-bold; }
     CmTab { x: Theme.page-left; y: Theme.p86; width: Theme.p105; height: Theme.p36; label: "Practice"; }
     CmTab { x: Theme.p130; y: Theme.p86; width: Theme.p105; height: Theme.p36; label: "Race"; selected: true; }
     CmTab { x: Theme.p235; y: Theme.p86; width: Theme.p105; height: Theme.p36; label: "Hotlap"; }
     Rectangle {
         x: Theme.page-left; y: Theme.p137; width: Theme.p925; height: Theme.p500;
         background: Theme.surface; border-width: Theme.p1; border-color: Theme.border; border-radius: Theme.radius-sm;
-        Text { x: Theme.card-padding; y: Theme.card-padding; text: "RACE OPPONENTS"; color: Theme.text-muted; font-size: Theme.font-xs; font-weight: 700; }
+        Text { x: Theme.card-padding; y: Theme.card-padding; text: "RACE OPPONENTS"; color: Theme.text-muted; font-size: Theme.font-xs; font-weight: Theme.font-weight-bold; }
         Text { x: Theme.card-padding; y: Theme.p48; text: "Opponent"; color: Theme.text-secondary; font-size: Theme.font-sm; }
         Text { x: Theme.p500; y: Theme.p48; text: "Skill"; color: Theme.text-secondary; font-size: Theme.font-sm; }
         Text { x: Theme.p690; y: Theme.p48; text: "Aggression"; color: Theme.text-secondary; font-size: Theme.font-sm; }
@@ -25,7 +25,7 @@ export component DriveRace inherits Rectangle {
     Rectangle {
         x: Theme.p970; y: Theme.p137; width: Theme.p385; height: Theme.p500;
         background: Theme.surface; border-width: Theme.p1; border-color: Theme.border; border-radius: Theme.radius-sm;
-        Text { x: Theme.card-padding; y: Theme.card-padding; text: "RACE SETTINGS"; color: Theme.text-muted; font-size: Theme.font-xs; font-weight: 700; }
+        Text { x: Theme.card-padding; y: Theme.card-padding; text: "RACE SETTINGS"; color: Theme.text-muted; font-size: Theme.font-xs; font-weight: Theme.font-weight-bold; }
         Text { x: Theme.card-padding; y: Theme.p54; text: "Grid"; color: Theme.text-secondary; font-size: Theme.font-md; }
         CmField { x: Theme.p150; y: Theme.p46; width: Theme.p200; height: Theme.control-height; value: "12 cars"; }
         Text { x: Theme.card-padding; y: Theme.p102; text: "Laps"; color: Theme.text-secondary; font-size: Theme.font-md; }
