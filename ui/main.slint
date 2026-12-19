@@ -1,5 +1,4 @@
 import { Theme } from "theme.slint";
-import "./assets/Roboto-Regular.ttf";
 import { DrivePractice } from "screens/drive-practice.slint";
 import { DriveRace } from "screens/drive-race.slint";
 import { DriveHotlap } from "screens/drive-hotlap.slint";
@@ -23,102 +22,58 @@ export component MainWindow inherits Window {
         width: parent.width;
         height: Theme.topbar-height;
         background: Theme.header;
-        Text {
-            x: Theme.p15;
-            y: Theme.p0;
-            text: "CONTENT MANAGER";
-            color: Theme.text-primary;
-            font-size: Theme.font-md;
-            font-weight: Theme.font-weight-bold;
-            vertical-alignment: center;
-        }
-        Text {
-            x: parent.width - Theme.p310;
-            y: Theme.p0;
-            text: "GC LAUNCHER  |  SLINT TEST";
-            color: Theme.text-muted;
-            font-size: Theme.font-xs;
-            vertical-alignment: center;
-        }
-        Text {
-            x: parent.width - Theme.p24;
-            y: Theme.p0;
-            text: "⋮";
-            color: Theme.text-secondary;
-            font-size: Theme.font-lg;
-            vertical-alignment: center;
-        }
+
+        Text { x: Theme.p20; y: Theme.p0; text: "DRIVE"; color: Theme.accent; font-size: Theme.font-md; font-weight: Theme.font-weight-bold; vertical-alignment: center; }
+        Text { x: Theme.p110; y: Theme.p0; text: "LAP TIMES"; color: Theme.text-secondary; font-size: Theme.font-sm; vertical-alignment: center; }
+        Text { x: Theme.p220; y: Theme.p0; text: "RESULTS"; color: Theme.text-secondary; font-size: Theme.font-sm; vertical-alignment: center; }
+        Text { x: Theme.p310; y: Theme.p0; text: "MEDIA"; color: Theme.text-secondary; font-size: Theme.font-sm; vertical-alignment: center; }
+        Text { x: Theme.p390; y: Theme.p0; text: "CONTENT"; color: Theme.text-secondary; font-size: Theme.font-sm; vertical-alignment: center; }
+        Text { x: Theme.p490; y: Theme.p0; text: "SETTINGS"; color: Theme.text-secondary; font-size: Theme.font-sm; vertical-alignment: center; }
+        Text { x: Theme.p590; y: Theme.p0; text: "ABOUT"; color: Theme.text-secondary; font-size: Theme.font-sm; vertical-alignment: center; }
+        Text { x: parent.width - Theme.p24; y: Theme.p0; text: "⋮"; color: Theme.text-secondary; font-size: Theme.font-lg; vertical-alignment: center; }
     }
 
     Rectangle {
         x: Theme.p0;
         y: Theme.topbar-height;
-        width: Theme.sidebar-width;
-        height: parent.height - Theme.topbar-height - Theme.footer-height;
-        background: Theme.sidebar;
-
-        Text { x: Theme.p18; y: Theme.p20; text: "DRIVE"; color: Theme.text-muted; font-size: Theme.font-xs; font-weight: Theme.font-weight-bold; }
-        Rectangle { x: Theme.p8; y: Theme.p43; width: Theme.p180; height: Theme.p32; background: Theme.selected; border-radius: Theme.radius-xs; }
-        Rectangle { x: Theme.p8; y: Theme.p43; width: Theme.p3; height: Theme.p32; background: Theme.accent; }
-        Text { x: Theme.p22; y: Theme.p43; text: "Quick Drive"; color: Theme.text-primary; font-size: Theme.font-md; vertical-alignment: center; }
-        Text { x: Theme.p22; y: Theme.p84; text: "Race"; color: Theme.text-secondary; font-size: Theme.font-md; vertical-alignment: center; }
-        Text { x: Theme.p22; y: Theme.p116; text: "Hotlap"; color: Theme.text-secondary; font-size: Theme.font-md; vertical-alignment: center; }
-
-        Rectangle { x: Theme.p16; y: Theme.p158; width: Theme.p164; height: Theme.p1; background: Theme.divider; }
-        Text { x: Theme.p18; y: Theme.p176; text: "CONTENT"; color: Theme.text-muted; font-size: Theme.font-xs; font-weight: Theme.font-weight-bold; }
-        Text { x: Theme.p22; y: Theme.p204; text: "Cars"; color: Theme.text-secondary; font-size: Theme.font-md; }
-        Text { x: Theme.p22; y: Theme.p236; text: "Tracks"; color: Theme.text-secondary; font-size: Theme.font-md; }
-        Text { x: Theme.p22; y: Theme.p268; text: "Weather"; color: Theme.text-secondary; font-size: Theme.font-md; }
-
-        Rectangle { x: Theme.p16; y: Theme.p310; width: Theme.p164; height: Theme.p1; background: Theme.divider; }
-        Text { x: Theme.p18; y: Theme.p328; text: "SETTINGS"; color: Theme.text-muted; font-size: Theme.font-xs; font-weight: Theme.font-weight-bold; }
-        Text { x: Theme.p22; y: Theme.p356; text: "Settings"; color: Theme.text-secondary; font-size: Theme.font-md; }
-
-        Rectangle { x: Theme.p16; y: Theme.p390; width: Theme.p164; height: Theme.p1; background: Theme.divider; }
-        Text { x: Theme.p18; y: Theme.p410; text: "MORE"; color: Theme.text-muted; font-size: Theme.font-xs; font-weight: Theme.font-weight-bold; }
-        Text { x: Theme.p22; y: Theme.p438; text: "Content"; color: Theme.text-secondary; font-size: Theme.font-md; vertical-alignment: center; }
-        Text { x: Theme.p22; y: Theme.p470; text: "Tools"; color: Theme.text-secondary; font-size: Theme.font-md; vertical-alignment: center; }
+        width: parent.width;
+        height: Theme.subbar-height;
+        background: Theme.header;
+        Rectangle { x: Theme.p0; y: parent.height - Theme.p1; width: parent.width; height: Theme.p1; background: Theme.border; }
+        Text { x: Theme.p20; y: Theme.p0; text: "SINGLE"; color: Theme.text-primary; font-size: Theme.font-xs; font-weight: Theme.font-weight-bold; vertical-alignment: center; }
+        Text { x: Theme.p100; y: Theme.p0; text: "CHALLENGES"; color: Theme.text-muted; font-size: Theme.font-xs; vertical-alignment: center; }
+        Text { x: Theme.p200; y: Theme.p0; text: "LIVE"; color: Theme.text-muted; font-size: Theme.font-xs; vertical-alignment: center; }
+        Text { x: Theme.p260; y: Theme.p0; text: "RACEU"; color: Theme.text-muted; font-size: Theme.font-xs; vertical-alignment: center; }
+        Text { x: Theme.p330; y: Theme.p0; text: "ONLINE"; color: Theme.text-muted; font-size: Theme.font-xs; vertical-alignment: center; }
     }
 
     if root.active-mode == 0: DrivePractice {
-        x: Theme.sidebar-width;
-        y: Theme.topbar-height;
-        width: parent.width - Theme.sidebar-width;
-        height: parent.height - Theme.topbar-height - Theme.footer-height;
+        x: Theme.p0;
+        y: Theme.topbar-height + Theme.subbar-height;
+        width: parent.width;
+        height: parent.height - Theme.topbar-height - Theme.subbar-height;
     }
     if root.active-mode == 1: DriveRace {
-        x: Theme.sidebar-width;
-        y: Theme.topbar-height;
-        width: parent.width - Theme.sidebar-width;
-        height: parent.height - Theme.topbar-height - Theme.footer-height;
+        x: Theme.p0;
+        y: Theme.topbar-height + Theme.subbar-height;
+        width: parent.width;
+        height: parent.height - Theme.topbar-height - Theme.subbar-height;
     }
     if root.active-mode == 2: DriveHotlap {
-        x: Theme.sidebar-width;
-        y: Theme.topbar-height;
-        width: parent.width - Theme.sidebar-width;
-        height: parent.height - Theme.topbar-height - Theme.footer-height;
+        x: Theme.p0;
+        y: Theme.topbar-height + Theme.subbar-height;
+        width: parent.width;
+        height: parent.height - Theme.topbar-height - Theme.subbar-height;
     }
 
-    // Popup layers are closed by default; Rust can expose their state later.
     CmMoreMenu {
-        x: Theme.window-width - Theme.p260 - Theme.p10;
-        y: Theme.topbar-height;
+        x: parent.width - Theme.p260 - Theme.p10;
+        y: Theme.topbar-height + Theme.subbar-height;
         opened: false;
     }
     CmOverflowMenu {
-        x: Theme.window-width - Theme.p230 - Theme.p10;
-        y: Theme.topbar-height + Theme.p20;
+        x: parent.width - Theme.p230 - Theme.p10;
+        y: Theme.topbar-height + Theme.subbar-height + Theme.p20;
         opened: false;
-    }
-
-    Rectangle {
-        x: Theme.p0;
-        y: parent.height - Theme.footer-height;
-        width: parent.width;
-        height: Theme.footer-height;
-        background: Theme.footer;
-        Rectangle { x: Theme.p0; y: Theme.p0; width: parent.width; height: Theme.p1; background: Theme.border; }
-        Text { x: Theme.p12; y: Theme.p0; text: "Assetto Corsa"; color: Theme.text-muted; font-size: Theme.font-xs; vertical-alignment: center; }
-        Text { x: parent.width - Theme.p220; y: Theme.p0; text: "Renderer: SOFTWARE"; color: Theme.text-muted; font-size: Theme.font-xs; vertical-alignment: center; }
     }
 }
