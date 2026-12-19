@@ -10,7 +10,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         "software" => "software",
         "femtovg" | "gpu" => "femtovg",
         other => {
-            eprintln!("Renderer desconhecido: {other}. Use --renderer=software ou --renderer=femtovg.");
+            eprintln!(
+                "Renderer desconhecido: {other}. Use --renderer=software ou --renderer=femtovg."
+            );
             return Err("invalid renderer".into());
         }
     };
