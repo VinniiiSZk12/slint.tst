@@ -4,34 +4,34 @@ import { CmButton, CmTab, CmField, CmCheckBox } from "../components.slint";
 export component DriveHotlap inherits Rectangle {
     background: Theme.background;
     Text { x: Theme.page-left; y: Theme.page-top; text: "Quick Drive"; color: Theme.text-primary; font-size: Theme.font-title; font-weight: 700; }
-    CmTab { x: Theme.page-left; y: 86px; width: 105px; height: 36px; label: "Practice"; }
-    CmTab { x: 130px; y: 86px; width: 105px; height: 36px; label: "Race"; }
-    CmTab { x: 235px; y: 86px; width: 105px; height: 36px; label: "Hotlap"; selected: true; }
+    CmTab { x: Theme.page-left; y: Theme.p86; width: Theme.p105; height: Theme.p36; label: "Practice"; }
+    CmTab { x: Theme.p130; y: Theme.p86; width: Theme.p105; height: Theme.p36; label: "Race"; }
+    CmTab { x: Theme.p235; y: Theme.p86; width: Theme.p105; height: Theme.p36; label: "Hotlap"; selected: true; }
     Rectangle {
-        x: Theme.page-left; y: 137px; width: 925px; height: 500px;
-        background: Theme.surface; border-width: 1px; border-color: Theme.border; border-radius: Theme.radius-sm;
+        x: Theme.page-left; y: Theme.p137; width: Theme.p925; height: Theme.p500;
+        background: Theme.surface; border-width: Theme.p1; border-color: Theme.border; border-radius: Theme.radius-sm;
         Text { x: Theme.card-padding; y: Theme.card-padding; text: "HOTLAP OPPONENTS"; color: Theme.text-muted; font-size: Theme.font-xs; font-weight: 700; }
-        Text { x: Theme.card-padding; y: 50px; text: "Driver"; color: Theme.text-secondary; font-size: Theme.font-sm; }
-        Text { x: 510px; y: 50px; text: "Car"; color: Theme.text-secondary; font-size: Theme.font-sm; }
-        Text { x: 760px; y: 50px; text: "Best lap"; color: Theme.text-secondary; font-size: Theme.font-sm; }
+        Text { x: Theme.card-padding; y: Theme.p50; text: "Driver"; color: Theme.text-secondary; font-size: Theme.font-sm; }
+        Text { x: Theme.p510; y: Theme.p50; text: "Car"; color: Theme.text-secondary; font-size: Theme.font-sm; }
+        Text { x: Theme.p760; y: Theme.p50; text: "Best lap"; color: Theme.text-secondary; font-size: Theme.font-sm; }
         for opponent in 10: Rectangle {
-            x: Theme.card-padding; y: 80px + opponent * 35px; width: 875px; height: 30px;
+            x: Theme.card-padding; y: Theme.p80 + opponent * Theme.p35; width: Theme.p875; height: Theme.p30;
             background: opponent % 2 == 0 ? Theme.field : Theme.surface-raised;
             Text { x: Theme.gap-sm; text: opponent == 0 ? "AI Driver 01" : opponent == 1 ? "AI Driver 02" : "AI Driver"; color: Theme.text-primary; font-size: Theme.font-sm; vertical-alignment: center; }
-            Text { x: 510px; text: "GT3"; color: Theme.text-secondary; font-size: Theme.font-sm; vertical-alignment: center; }
-            Text { x: 760px; text: "1:58.420"; color: Theme.text-secondary; font-size: Theme.font-sm; vertical-alignment: center; }
+            Text { x: Theme.p510; text: "GT3"; color: Theme.text-secondary; font-size: Theme.font-sm; vertical-alignment: center; }
+            Text { x: Theme.p760; text: "1:58.420"; color: Theme.text-secondary; font-size: Theme.font-sm; vertical-alignment: center; }
         }
     }
     Rectangle {
-        x: 970px; y: 137px; width: 385px; height: 500px;
-        background: Theme.surface; border-width: 1px; border-color: Theme.border; border-radius: Theme.radius-sm;
+        x: Theme.p970; y: Theme.p137; width: Theme.p385; height: Theme.p500;
+        background: Theme.surface; border-width: Theme.p1; border-color: Theme.border; border-radius: Theme.radius-sm;
         Text { x: Theme.card-padding; y: Theme.card-padding; text: "HOTLAP SETTINGS"; color: Theme.text-muted; font-size: Theme.font-xs; font-weight: 700; }
-        Text { x: Theme.card-padding; y: 54px; text: "Opponents"; color: Theme.text-secondary; font-size: Theme.font-md; }
-        CmField { x: 150px; y: 46px; width: 200px; height: Theme.control-height; value: "10"; }
-        Text { x: Theme.card-padding; y: 102px; text: "Difficulty"; color: Theme.text-secondary; font-size: Theme.font-md; }
-        CmField { x: 150px; y: 94px; width: 200px; height: Theme.control-height; value: "90%"; }
-        CmCheckBox { x: Theme.card-padding; y: 150px; width: 330px; height: 25px; label: "Show opponents"; checked: true; }
-        CmCheckBox { x: Theme.card-padding; y: 182px; width: 330px; height: 25px; label: "Record lap"; }
+        Text { x: Theme.card-padding; y: Theme.p54; text: "Opponents"; color: Theme.text-secondary; font-size: Theme.font-md; }
+        CmField { x: Theme.p150; y: Theme.p46; width: Theme.p200; height: Theme.control-height; value: "10"; }
+        Text { x: Theme.card-padding; y: Theme.p102; text: "Difficulty"; color: Theme.text-secondary; font-size: Theme.font-md; }
+        CmField { x: Theme.p150; y: Theme.p94; width: Theme.p200; height: Theme.control-height; value: "90%"; }
+        CmCheckBox { x: Theme.card-padding; y: Theme.p150; width: Theme.p330; height: Theme.p25; label: "Show opponents"; checked: true; }
+        CmCheckBox { x: Theme.card-padding; y: Theme.p182; width: Theme.p330; height: Theme.p25; label: "Record lap"; }
     }
-    CmButton { x: 1150px; y: 650px; width: 205px; height: 42px; label: "HOTLAP"; primary: true; }
+    CmButton { x: Theme.p1150; y: Theme.p650; width: Theme.p205; height: Theme.p42; label: "HOTLAP"; primary: true; }
 }
