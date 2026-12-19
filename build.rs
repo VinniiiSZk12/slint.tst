@@ -11,7 +11,19 @@ fn main() {
     let ui_font = ui_font_dir.join("Roboto-Regular.ttf");
 
     println!("cargo:rerun-if-changed={}", encoded_font.display());
-    println!("cargo:rerun-if-changed=ui/main.slint");
+    for source in [
+        "ui/main.slint",
+        "ui/theme.slint",
+        "ui/components.slint",
+        "ui/menus.slint",
+        "ui/drive-header.slint",
+        "ui/drive-stats.slint",
+        "ui/screens/drive-practice.slint",
+        "ui/screens/drive-race.slint",
+        "ui/screens/drive-hotlap.slint",
+    ] {
+        println!("cargo:rerun-if-changed={source}");
+    }
 
     let encoded_source =
         fs::read_to_string(&encoded_font).expect("Could not read embedded Roboto font source");
@@ -29,5 +41,6 @@ fn main() {
     let config = slint_build::CompilerConfiguration::new()
         .embed_resources(slint_build::EmbedResourcesKind::EmbedFiles);
 
-    slint_build::compile_with_config("ui/main.slint", config).expect("Slint UI compilation failed");
+    slint_build::compile_with_config("ui/main.slint", config)
+        .expect("Slint UI compilation failed");
 }
