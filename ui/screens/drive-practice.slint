@@ -10,7 +10,7 @@ export component DrivePractice inherits Rectangle {
         text: "Quick Drive";
         color: Theme.text-primary;
         font-size: Theme.font-title;
-        font-weight: 700;
+        font-weight: Theme.font-weight-bold;
     }
     Text {
         x: Theme.page-left;
@@ -18,7 +18,7 @@ export component DrivePractice inherits Rectangle {
         text: "PRACTICE";
         color: Theme.text-muted;
         font-size: Theme.font-xs;
-        font-weight: 700;
+        font-weight: Theme.font-weight-bold;
     }
 
     // Mode selector row.
@@ -37,7 +37,7 @@ export component DrivePractice inherits Rectangle {
         border-color: Theme.border;
         border-radius: Theme.radius-sm;
 
-        Text { x: Theme.card-padding; y: Theme.card-padding; text: "CAR"; color: Theme.text-muted; font-size: Theme.font-xs; font-weight: 700; }
+        Text { x: Theme.card-padding; y: Theme.card-padding; text: "CAR"; color: Theme.text-muted; font-size: Theme.font-xs; font-weight: Theme.font-weight-bold; }
         Rectangle {
             x: Theme.card-padding;
             y: Theme.p42;
@@ -49,10 +49,10 @@ export component DrivePractice inherits Rectangle {
             border-radius: Theme.radius-xs;
             Text { x: Theme.gap-md; y: Theme.gap-md; text: "BMW M3 E30"; color: Theme.text-primary; font-size: Theme.font-xl; }
             Text { x: Theme.gap-md; y: Theme.p46; text: "Choose car"; color: Theme.text-muted; font-size: Theme.font-sm; }
-            Text { x: Theme.gap-md; y: Theme.p170; text: "SELECT CAR   ›"; color: Theme.accent; font-size: Theme.font-sm; font-weight: 700; }
+            Text { x: Theme.gap-md; y: Theme.p170; text: "SELECT CAR   ›"; color: Theme.accent; font-size: Theme.font-sm; font-weight: Theme.font-weight-bold; }
         }
 
-        Text { x: Theme.p465; y: Theme.card-padding; text: "TRACK"; color: Theme.text-muted; font-size: Theme.font-xs; font-weight: 700; }
+        Text { x: Theme.p465; y: Theme.card-padding; text: "TRACK"; color: Theme.text-muted; font-size: Theme.font-xs; font-weight: Theme.font-weight-bold; }
         Rectangle {
             x: Theme.p465;
             y: Theme.p42;
@@ -64,11 +64,11 @@ export component DrivePractice inherits Rectangle {
             border-radius: Theme.radius-xs;
             Text { x: Theme.gap-md; y: Theme.gap-md; text: "ks_nurburgring"; color: Theme.text-primary; font-size: Theme.font-xl; }
             Text { x: Theme.gap-md; y: Theme.p46; text: "Nordschleife"; color: Theme.text-muted; font-size: Theme.font-sm; }
-            Text { x: Theme.gap-md; y: Theme.p170; text: "SELECT TRACK   ›"; color: Theme.accent; font-size: Theme.font-sm; font-weight: 700; }
+            Text { x: Theme.gap-md; y: Theme.p170; text: "SELECT TRACK   ›"; color: Theme.accent; font-size: Theme.font-sm; font-weight: Theme.font-weight-bold; }
         }
 
         Rectangle { x: Theme.card-padding; y: Theme.p274; width: Theme.p877; height: Theme.p1; background: Theme.divider; }
-        Text { x: Theme.card-padding; y: Theme.p292; text: "SESSION"; color: Theme.text-muted; font-size: Theme.font-xs; font-weight: 700; }
+        Text { x: Theme.card-padding; y: Theme.p292; text: "SESSION"; color: Theme.text-muted; font-size: Theme.font-xs; font-weight: Theme.font-weight-bold; }
 
         Text { x: Theme.card-padding; y: Theme.p326; text: "Laps"; color: Theme.text-secondary; font-size: Theme.font-md; }
         CmField { x: Theme.p160; y: Theme.p318; width: Theme.p110; height: Theme.control-height; value: "5"; }
@@ -93,7 +93,7 @@ export component DrivePractice inherits Rectangle {
         border-width: Theme.p1;
         border-color: Theme.border;
         border-radius: Theme.radius-sm;
-        Text { x: Theme.card-padding; y: Theme.card-padding; text: "DRIVE SETTINGS"; color: Theme.text-muted; font-size: Theme.font-xs; font-weight: 700; }
+        Text { x: Theme.card-padding; y: Theme.card-padding; text: "DRIVE SETTINGS"; color: Theme.text-muted; font-size: Theme.font-xs; font-weight: Theme.font-weight-bold; }
         Text { x: Theme.card-padding; y: Theme.p52; text: "Assists"; color: Theme.text-primary; font-size: Theme.font-lg; }
         CmCheckBox { x: Theme.card-padding; y: Theme.p86; width: Theme.p330; height: Theme.p24; label: "Automatic gearbox"; checked: true; }
         CmCheckBox { x: Theme.card-padding; y: Theme.p116; width: Theme.p330; height: Theme.p24; label: "ABS"; checked: true; }
