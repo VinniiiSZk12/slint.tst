@@ -18,6 +18,7 @@ fn main() {
         "ui/screens/drive-quick.slint",
         "assets/ui/background.jpg",
         "assets/ui/car-preview.jpg",
+        "assets/ui/car-selector-preview.jpg",
         "assets/ui/track-preview.jpg",
     ] {
         println!("cargo:rerun-if-changed={source}");

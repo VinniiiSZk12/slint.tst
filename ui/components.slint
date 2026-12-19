@@ -270,6 +270,7 @@ export component CmMenuItem inherits Rectangle {
     in property <bool> selected: false;
     in property <bool> disabled: false;
     in property <bool> submenu: false;
+    out property <bool> hovered: area.has-hover;
     callback clicked();
     background: area.has-hover ? Theme.menu-hover : (root.selected ? Theme.menu-selected : Theme.menu-background);
     Text {
