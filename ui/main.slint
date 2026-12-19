@@ -1,82 +1,25 @@
 import "assets/Roboto-Regular.ttf";
 import { Theme } from "theme.slint";
-import { DrivePractice } from "screens/drive-practice.slint";
-import { DriveRace } from "screens/drive-race.slint";
-import { DriveHotlap } from "screens/drive-hotlap.slint";
-import { CmMoreMenu, CmOverflowMenu } from "menus.slint";
+import { DriveQuick } from "screens/drive-quick.slint";
 
 export component MainWindow inherits Window {
     title: "GC Launcher";
-    width: Theme.window-width;
-    height: Theme.window-height;
+    preferred-width: Theme.window-width;
+    preferred-height: Theme.window-height;
     min-width: Theme.window-width;
     max-width: Theme.window-width;
     min-height: Theme.window-height;
     max-height: Theme.window-height;
     background: Theme.background;
-    default-font-family: "Roboto";
+    default-font-family: Theme.font-label;
     in-out property <int> active-mode: 0;
     in property <string> renderer-label: "software";
 
-    Rectangle {
+    quick := DriveQuick {
         x: Theme.p0;
         y: Theme.p0;
         width: parent.width;
-        height: Theme.topbar-height;
-        background: Theme.header;
-
-        Text { x: Theme.p20; y: Theme.p0; text: "DRIVE"; color: Theme.accent; font-size: Theme.font-md; font-weight: Theme.font-weight-bold; vertical-alignment: center; }
-        Text { x: Theme.p110; y: Theme.p0; text: "LAP TIMES"; color: Theme.text-secondary; font-size: Theme.font-sm; vertical-alignment: center; }
-        Text { x: Theme.p220; y: Theme.p0; text: "RESULTS"; color: Theme.text-secondary; font-size: Theme.font-sm; vertical-alignment: center; }
-        Text { x: Theme.p310; y: Theme.p0; text: "MEDIA"; color: Theme.text-secondary; font-size: Theme.font-sm; vertical-alignment: center; }
-        Text { x: Theme.p390; y: Theme.p0; text: "CONTENT"; color: Theme.text-secondary; font-size: Theme.font-sm; vertical-alignment: center; }
-        Text { x: Theme.p490; y: Theme.p0; text: "SETTINGS"; color: Theme.text-secondary; font-size: Theme.font-sm; vertical-alignment: center; }
-        Text { x: Theme.p590; y: Theme.p0; text: "ABOUT"; color: Theme.text-secondary; font-size: Theme.font-sm; vertical-alignment: center; }
-        Text { x: parent.width - Theme.p220; y: Theme.p0; text: "RENDERER: " + root.renderer-label; color: Theme.text-muted; font-size: Theme.font-xs; vertical-alignment: center; }
-        Text { x: parent.width - Theme.p24; y: Theme.p0; text: "⋮"; color: Theme.text-secondary; font-size: Theme.font-lg; vertical-alignment: center; }
-    }
-
-    Rectangle {
-        x: Theme.p0;
-        y: Theme.topbar-height;
-        width: parent.width;
-        height: Theme.subbar-height;
-        background: Theme.header;
-        Rectangle { x: Theme.p0; y: parent.height - Theme.p1; width: parent.width; height: Theme.p1; background: Theme.border; }
-        Text { x: Theme.p20; y: Theme.p0; text: "SINGLE"; color: Theme.text-primary; font-size: Theme.font-xs; font-weight: Theme.font-weight-bold; vertical-alignment: center; }
-        Text { x: Theme.p100; y: Theme.p0; text: "CHALLENGES"; color: Theme.text-muted; font-size: Theme.font-xs; vertical-alignment: center; }
-        Text { x: Theme.p200; y: Theme.p0; text: "LIVE"; color: Theme.text-muted; font-size: Theme.font-xs; vertical-alignment: center; }
-        Text { x: Theme.p260; y: Theme.p0; text: "RACEU"; color: Theme.text-muted; font-size: Theme.font-xs; vertical-alignment: center; }
-        Text { x: Theme.p330; y: Theme.p0; text: "ONLINE"; color: Theme.text-muted; font-size: Theme.font-xs; vertical-alignment: center; }
-    }
-
-    if root.active-mode == 0: DrivePractice {
-        x: Theme.p0;
-        y: Theme.topbar-height + Theme.subbar-height;
-        width: parent.width;
-        height: parent.height - Theme.topbar-height - Theme.subbar-height;
-    }
-    if root.active-mode == 1: DriveRace {
-        x: Theme.p0;
-        y: Theme.topbar-height + Theme.subbar-height;
-        width: parent.width;
-        height: parent.height - Theme.topbar-height - Theme.subbar-height;
-    }
-    if root.active-mode == 2: DriveHotlap {
-        x: Theme.p0;
-        y: Theme.topbar-height + Theme.subbar-height;
-        width: parent.width;
-        height: parent.height - Theme.topbar-height - Theme.subbar-height;
-    }
-
-    CmMoreMenu {
-        x: parent.width - Theme.p260 - Theme.p10;
-        y: Theme.topbar-height + Theme.subbar-height;
-        opened: false;
-    }
-    CmOverflowMenu {
-        x: parent.width - Theme.p230 - Theme.p10;
-        y: Theme.topbar-height + Theme.subbar-height + Theme.p20;
-        opened: false;
+        height: parent.height;
+        active-mode <=> root.active-mode;
     }
 }

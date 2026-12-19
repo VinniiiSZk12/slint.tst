@@ -1,83 +1,72 @@
 # GC Launcher — Slint
 
-A Rust launcher prototype for Assetto Corsa. The UI is Slint-only; egui is not used.
+Launcher visual de Assetto Corsa com Rust + Slint, direcionado ao GameHub/Wine no POCO F7.
 
-## Target test environment
+## Escopo visual
 
-- Canvas: 1600 × 739 (fixed)
-- Device: POCO F7
-- HyperOS: 4.0.3.0.XOLMIXM
-- GameHub: 6.3.2
-- FEX: Fex_20261109
-- Wine: wine10.6-arm64x-2
-- DXVK: dxvk-2.3.1-arm64ec-async
-- Turnip: turnip-v26.3.0-b12
-- Translation preset: Extremo
+A meta desta etapa é reconstruir a interface **Drive > Quick** do Content Manager em 1600 × 739, incluindo Practice, Hotlap, Race, More, menus, popups e diálogos. Os dados da interface são mocks fixos; controles respondem visualmente, sem iniciar sessões ou alterar configurações reais do Assetto Corsa.
 
-These are test notes, not hard runtime dependencies.
+A tela foi reorganizada em um único componente de estado visual: `ui/screens/drive-quick.slint`. Os controles reutilizáveis ficam em `ui/components.slint`, e a paleta/medidas centralizadas em `ui/theme.slint`.
 
-## Current UI structure
+## Arquitetura
 
-- `ui/theme.slint`: shared palette, typography and geometry constants.
-- `ui/components.slint`: buttons, tabs, fields, checkbox, tick slider, tooltip and popup primitives.
-- `ui/screens/drive-practice.slint`: Practice mockup.
-- `ui/screens/drive-race.slint`: Race mockup with opponent rows.
-- `ui/screens/drive-hotlap.slint`: Hotlap mockup with opponent rows.
-- `ui/drive-header.slint`: shared car/track preview cards and time/weather/track controls.
-- `ui/drive-stats.slint`: best-lap, distance, preset and assist sidebar.
-- `ui/main.slint`: fixed-size 1600 × 739 application shell, horizontal navigation, renderer status and screen composition.
-- ``src/main.rs`: renderer and screen selection, plus native startup error dialogs; Windows GUI subsystem (no console window).
-- `build.rs`: Slint compilation.
+- Rust + Slint 1.19.1. Não usa egui nem Tauri.
+- Janela fixa em 1600 × 739.
+- Renderizador padrão: Slint Software + Winit.
+- Renderizador alternativo: FemtoVG, selecionável na inicialização.
+- Fontes e imagens referenciadas pela UI são embutidas pelo `EmbedFiles`.
+- Build Windows x64 MSVC com `crt-static`.
+- Sem .NET, WebView2, instalador ou processo auxiliar.
 
-The dark palette is aligned to Content Manager's default resource colors. The layout is based on its Quick Drive XAML structure and available reference captures, but it is not a verified pixel match. Car and track preview images are still text placeholders; no external image sidecars are required. Roboto Regular is imported by the Slint UI and embedded into the executable through `EmbedFiles`; the build script materializes the source font only inside the build workspace.
+## Imagens
 
-## Renderer comparison
+Os três arquivos de `assets/ui` são ilustrações sintéticas temporárias:
+- `background.jpg`: fundo escuro de pista.
+- `car-preview.jpg`: silhueta genérica de carro.
+- `track-preview.jpg`: mapa estilizado de circuito.
 
-The executable includes Slint's software renderer and FemtoVG GPU renderer. The active renderer is shown in the header. Selection is made at process startup (restart required):
+Não são capturas nem assets oficiais do Content Manager. Para paridade visual real, esses três recursos ainda precisam ser substituídos por imagens equivalentes licenciadas/fornecidas para o projeto.
 
-```powershell
-.\\gc-launcher.exe --renderer=software
-.\\gc-launcher.exe --renderer=femtovg
-```
+## Ambiente-alvo de teste
 
-FemtoVG uses OpenGL. If the GameHub translation layer does not expose a compatible OpenGL implementation, that mode may fail to start; software remains the baseline.
+- POCO F7
+- HyperOS 4.0.3.0.XOLMIXM
+- GameHub 6.3.2
+- FEX Fex_20261109
+- Wine wine10.6-arm64x-2
+- DXVK dxvk-2.3.1-arm64ec-async
+- Turnip v26.3.0-b12
+- Translation preset Extremo
 
-Select a visual mode at startup:
+Essas são anotações de teste, não dependências de runtime.
 
-```powershell
-.\\gc-launcher.exe --mode=practice
-.\\gc-launcher.exe --mode=race
-.\\gc-launcher.exe --mode=hotlap
-```
+## Compilar localmente
 
-## Build locally
-
-Install Rust stable and the Windows MSVC C++ build tools, then run:
+Instale Rust stable e as ferramentas C++ do Visual Studio Build Tools:
 
 ```powershell
 $env:RUSTFLAGS = "-C target-feature=+crt-static"
 cargo build --release --target x86_64-pc-windows-msvc
 ```
 
-Output:
+O executável será criado em:
 
 `target\x86_64-pc-windows-msvc\release\gc-launcher.exe`
 
-## GitHub Actions
+## Renderizadores e estados
 
-The workflow runs a Linux compile check and builds the Windows x64 executable with `crt-static`. On a successful run, download the `gc-launcher-windows-x64` artifact from the Actions run page. The artifact contains the executable only.
+```powershell
+.\gc-launcher.exe --renderer=software --mode=practice
+.\gc-launcher.exe --renderer=femtovg --mode=race
+.\gc-launcher.exe --renderer=software --mode=hotlap
+```
 
-## Portability and privacy status
+## CI
 
-- No .NET, egui, Steam integration, installer, or companion service.
-- No telemetry, analytics, crash uploads, cloud sync, or runtime network calls are implemented.
-- The MSVC C runtime is requested statically for the Windows build.
-- Roboto Regular is referenced by the Slint source and embedded into the executable using `EmbedFiles`; the build workspace materializes the source font temporarily.
-- The Windows C runtime is statically linked with `crt-static`; other Windows system libraries remain OS dependencies.
-- The Windows artifact contains only `gc-launcher.exe`; the font is not a runtime sidecar.
-- Hotlap includes a visual opponent/ghost list as requested. This is an intentional deviation from Content Manager's original solo Hotlap layout, which focuses on ghost laps rather than an AI race grid.
-- GitHub Actions and the public repository retain normal platform metadata and build logs.
+GitHub Actions executa formatação, verificação de compilação no Linux e build Windows x64. O artefato `gc-launcher-windows-x64` contém o .exe.
 
-Roboto Regular is distributed under Apache License 2.0. Its license and copyright notice are in `assets/fonts/`.
+## Privacidade
 
-See [PRIVACY.md](PRIVACY.md) and [SECURITY.md](SECURITY.md). Requirements are not proof of completed audits.
+O app visual não implementa telemetria, analytics, sincronização na nuvem, envio de crash reports ou requisições de rede em runtime. Os workflows usam permissões mínimas e não precisam de secrets. O repositório público e o GitHub Actions ainda retêm metadados normais de commit e execução.
+
+Consulte [PRIVACY.md](PRIVACY.md) e [SECURITY.md](SECURITY.md).

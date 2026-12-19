@@ -1,158 +1,353 @@
 import { Theme } from "theme.slint";
 
 export component CmButton inherits Rectangle {
-    in property <string> label: "Button";
+    in property <string> label: "";
     in property <bool> primary: false;
-    background: Theme.button-background;
-    border-radius: Theme.radius-sm;
+    in property <bool> disabled: false;
+    in-out property <bool> selected: false;
+    callback clicked();
+    border-radius: Theme.p0;
     border-width: Theme.p1;
-    border-color: primary ? Theme.go : Theme.border;
+    border-color: root.primary ? Theme.go-border : (root.selected ? Theme.accent-primary : Theme.control-border);
+    background: root.disabled ? Theme.control-disabled : (area.pressed ? Theme.control-pressed : (area.has-hover ? Theme.control-hover : (root.primary ? Theme.go-background : Theme.control)));
     Text {
-        text: parent.label;
-        color: primary ? Theme.go : Theme.text-primary;
-        font-size: Theme.font-md;
+        text: root.label;
+        color: root.disabled ? Theme.text-disabled : (root.primary ? Theme.go-text : Theme.text-primary);
+        font-family: Theme.font-label;
+        font-size: Theme.font-control;
+        font-weight: Theme.font-semibold;
         horizontal-alignment: center;
         vertical-alignment: center;
+    }
+    area := TouchArea {
+        enabled: !root.disabled;
+        clicked => { root.clicked(); }
     }
 }
 
 export component CmTab inherits Rectangle {
     in property <string> label: "";
     in property <bool> selected: false;
-    background: selected ? Theme.selected : Theme.transparent-color;
-    border-width: Theme.p0;
+    in property <bool> muted: false;
+    callback clicked();
+    background: Theme.transparent-color;
     Rectangle {
-        height: Theme.p2;
-        y: parent.height - self.height;
+        x: Theme.p0;
+        y: parent.height - Theme.p2;
         width: parent.width;
-        background: parent.selected ? Theme.accent : Theme.transparent-color;
+        height: Theme.p2;
+        background: root.selected ? Theme.accent-primary : Theme.transparent-color;
     }
     Text {
-        text: parent.label;
-        color: parent.selected ? Theme.text-primary : Theme.text-secondary;
-        font-size: Theme.font-md;
-        horizontal-alignment: center;
+        text: root.label;
+        color: root.selected ? Theme.text-primary : (root.muted ? Theme.text-deep-muted : Theme.text-muted);
+        font-family: Theme.font-label;
+        font-size: Theme.font-tab;
+        font-weight: root.selected ? Theme.font-semibold : Theme.font-regular;
         vertical-alignment: center;
+        horizontal-alignment: center;
     }
+    area := TouchArea { clicked => { root.clicked(); } }
 }
 
 export component CmField inherits Rectangle {
-    in property <string> label: "";
     in property <string> value: "";
-    background: Theme.field;
+    in property <bool> disabled: false;
+    in property <bool> italic: false;
+    in property <bool> compact: false;
+    callback clicked();
     border-width: Theme.p1;
-    border-color: Theme.border;
-    border-radius: Theme.radius-xs;
+    border-color: area.has-hover ? Theme.accent-hover : Theme.control-border;
+    background: root.disabled ? Theme.control-disabled : (area.pressed ? Theme.control-pressed : (area.has-hover ? Theme.control-hover : Theme.control));
     Text {
-        x: Theme.gap-sm;
-        text: parent.value;
-        color: Theme.text-primary;
-        font-size: Theme.font-md;
+        x: Theme.p6;
+        width: parent.width - Theme.p24;
+        text: root.value;
+        color: root.disabled ? Theme.text-disabled : (root.italic ? Theme.none-text : Theme.text-primary);
+        font-family: Theme.font-label;
+        font-size: Theme.font-control;
+        font-italic: root.italic;
         vertical-alignment: center;
+        overflow: elide;
     }
     Text {
-        x: parent.width - self.width - Theme.gap-sm;
-        text: "⌄";
-        color: Theme.text-secondary;
-        font-size: Theme.font-lg;
+        x: parent.width - Theme.p18;
+        width: Theme.p14;
+        text: "▾";
+        color: root.disabled ? Theme.text-disabled : Theme.text-secondary;
+        font-size: Theme.font-control;
         vertical-alignment: center;
+        horizontal-alignment: center;
+    }
+    area := TouchArea {
+        enabled: !root.disabled;
+        clicked => { root.clicked(); }
     }
 }
 
 export component CmCheckBox inherits Rectangle {
     in property <string> label: "";
-    in property <bool> checked: false;
+    in-out property <bool> checked: false;
+    in property <bool> disabled: false;
+    in property <bool> muted: false;
+    callback changed(bool);
     background: Theme.transparent-color;
     Rectangle {
         x: Theme.p0;
-        y: (parent.height - Theme.p14) / 2;
-        width: Theme.p14;
-        height: Theme.p14;
+        y: (parent.height - Theme.p15) / 2;
+        width: Theme.p15;
+        height: Theme.p15;
         border-width: Theme.p1;
-        border-color: Theme.text-muted;
-        border-radius: Theme.radius-xs;
-        background: parent.checked ? Theme.accent : Theme.field;
+        border-color: area.has-hover ? Theme.accent-primary : Theme.checkbox-border;
+        background: root.disabled ? Theme.control-disabled : Theme.control;
         Text {
             text: root.checked ? "✓" : "";
-            color: Theme.white;
-            font-size: Theme.font-xs;
+            color: root.disabled ? Theme.text-disabled : Theme.text-primary;
+            font-size: Theme.font-small;
+            font-weight: Theme.font-bold;
             horizontal-alignment: center;
             vertical-alignment: center;
         }
     }
     Text {
         x: Theme.p22;
-        text: parent.label;
-        color: Theme.text-secondary;
-        font-size: Theme.font-md;
+        width: parent.width - Theme.p22;
+        text: root.label;
+        color: root.disabled ? Theme.text-disabled : (root.muted ? Theme.text-muted : Theme.text-label);
+        font-family: Theme.font-label;
+        font-size: Theme.font-control;
+        font-weight: Theme.font-semibold;
         vertical-alignment: center;
+        overflow: elide;
+    }
+    area := TouchArea {
+        enabled: !root.disabled;
+        clicked => {
+            root.checked = !root.checked;
+            root.changed(root.checked);
+        }
     }
 }
 
-export component CmTickSlider inherits Rectangle {
-    in property <int> value: 50;
+export component CmSlider inherits Rectangle {
+    in-out property <int> value: 50;
+    in property <bool> dense: false;
+    in property <bool> disabled: false;
+    in property <bool> no-ticks: false;
+    in property <bool> brackets: false;
+    callback changed(int);
     background: Theme.transparent-color;
+
     Rectangle {
         x: Theme.p0;
-        y: (parent.height - Theme.p4) / 2;
+        y: (parent.height - Theme.p3) / 2;
         width: parent.width;
-        height: Theme.p4;
-        background: Theme.border;
-        border-radius: Theme.p2;
+        height: Theme.p3;
+        background: root.disabled ? Theme.control-disabled : Theme.slider-track;
     }
     Rectangle {
         x: Theme.p0;
-        y: (parent.height - Theme.p4) / 2;
-        width: parent.width * value / 100;
-        height: Theme.p4;
-        background: Theme.accent;
-        border-radius: Theme.p2;
+        y: (parent.height - Theme.p3) / 2;
+        width: parent.width * root.value / 100;
+        height: Theme.p3;
+        background: root.disabled ? Theme.control-disabled : Theme.slider-fill;
     }
-    for tick in 11: Rectangle {
-        x: parent.width * tick / 10 - Theme.p1;
+    if !root.no-ticks: Rectangle {
+        x: Theme.p0;
         y: (parent.height - Theme.p10) / 2;
         width: Theme.p1;
         height: Theme.p10;
-        background: Theme.text-muted;
+        background: Theme.slider-tick;
     }
+    if !root.no-ticks: Rectangle {
+        x: parent.width / 4;
+        y: (parent.height - Theme.p8) / 2;
+        width: Theme.p1;
+        height: Theme.p8;
+        background: Theme.slider-tick;
+    }
+    if !root.no-ticks: Rectangle {
+        x: parent.width / 2;
+        y: (parent.height - Theme.p10) / 2;
+        width: Theme.p1;
+        height: Theme.p10;
+        background: Theme.slider-tick;
+    }
+    if !root.no-ticks: Rectangle {
+        x: parent.width * 3 / 4;
+        y: (parent.height - Theme.p8) / 2;
+        width: Theme.p1;
+        height: Theme.p8;
+        background: Theme.slider-tick;
+    }
+    if !root.no-ticks: Rectangle {
+        x: parent.width - Theme.p1;
+        y: (parent.height - Theme.p10) / 2;
+        width: Theme.p1;
+        height: Theme.p10;
+        background: Theme.slider-tick;
+    }
+    if root.dense: Rectangle {
+        x: parent.width / 12;
+        y: (parent.height - Theme.p6) / 2;
+        width: Theme.p1;
+        height: Theme.p6;
+        background: Theme.slider-tick;
+    }
+    if root.dense: Rectangle {
+        x: parent.width / 6;
+        y: (parent.height - Theme.p6) / 2;
+        width: Theme.p1;
+        height: Theme.p6;
+        background: Theme.slider-tick;
+    }
+    if root.dense: Rectangle {
+        x: parent.width / 3;
+        y: (parent.height - Theme.p6) / 2;
+        width: Theme.p1;
+        height: Theme.p6;
+        background: Theme.slider-tick;
+    }
+    if root.dense: Rectangle {
+        x: parent.width * 5 / 12;
+        y: (parent.height - Theme.p6) / 2;
+        width: Theme.p1;
+        height: Theme.p6;
+        background: Theme.slider-tick;
+    }
+    if root.dense: Rectangle {
+        x: parent.width * 7 / 12;
+        y: (parent.height - Theme.p6) / 2;
+        width: Theme.p1;
+        height: Theme.p6;
+        background: Theme.slider-tick;
+    }
+    if root.dense: Rectangle {
+        x: parent.width * 2 / 3;
+        y: (parent.height - Theme.p6) / 2;
+        width: Theme.p1;
+        height: Theme.p6;
+        background: Theme.slider-tick;
+    }
+    if root.dense: Rectangle {
+        x: parent.width * 5 / 6;
+        y: (parent.height - Theme.p6) / 2;
+        width: Theme.p1;
+        height: Theme.p6;
+        background: Theme.slider-tick;
+    }
+    if root.brackets: Text { x: parent.width * 43 / 100; y: Theme.p0; text: "["; color: Theme.text-muted; font-size: Theme.font-control; }
+    if root.brackets: Text { x: parent.width * 56 / 100; y: Theme.p0; text: "]"; color: Theme.text-muted; font-size: Theme.font-control; }
     Rectangle {
-        x: parent.width * value / 100 - Theme.p6;
-        y: (parent.height - Theme.p12) / 2;
-        width: Theme.p12;
-        height: Theme.p12;
-        background: Theme.text-primary;
+        x: parent.width * root.value / 100 - Theme.p5;
+        y: (parent.height - Theme.p18) / 2;
+        width: Theme.p10;
+        height: Theme.p18;
+        background: root.disabled ? Theme.text-disabled : Theme.slider-thumb;
         border-width: Theme.p1;
-        border-color: Theme.accent;
-        border-radius: Theme.p6;
+        border-color: Theme.slider-thumb-border;
     }
+    area := TouchArea {
+        enabled: !root.disabled;
+        clicked => {
+            root.value = root.value < 50 ? 75 : 25;
+            root.changed(root.value);
+        }
+    }
+}
+
+export component CmMenuItem inherits Rectangle {
+    in property <string> label: "";
+    in property <string> shortcut: "";
+    in property <bool> selected: false;
+    in property <bool> disabled: false;
+    in property <bool> submenu: false;
+    callback clicked();
+    background: area.has-hover ? Theme.menu-hover : (root.selected ? Theme.menu-selected : Theme.menu-background);
+    Text {
+        x: Theme.p8;
+        width: parent.width - Theme.p16 - Theme.p56;
+        text: root.label;
+        color: root.disabled ? Theme.text-disabled : Theme.text-primary;
+        font-family: Theme.font-label;
+        font-size: Theme.font-menu;
+        font-weight: root.selected ? Theme.font-semibold : Theme.font-regular;
+        vertical-alignment: center;
+        overflow: elide;
+    }
+    Text {
+        x: parent.width - Theme.p54;
+        width: Theme.p34;
+        text: root.shortcut;
+        color: Theme.text-muted;
+        font-family: Theme.font-label;
+        font-size: Theme.font-small;
+        horizontal-alignment: right;
+        vertical-alignment: center;
+    }
+    Text {
+        x: parent.width - Theme.p16;
+        width: Theme.p12;
+        text: root.submenu ? "▸" : "";
+        color: Theme.text-primary;
+        vertical-alignment: center;
+    }
+    area := TouchArea {
+        enabled: !root.disabled;
+        clicked => { root.clicked(); }
+    }
+}
+
+export component CmCircleButton inherits Rectangle {
+    in property <string> glyph: "⋮";
+    in property <bool> red: false;
+    callback clicked();
+    width: Theme.p24;
+    height: Theme.p24;
+    border-radius: Theme.p12;
+    border-width: Theme.p1;
+    border-color: root.red ? Theme.accent-hover : Theme.text-secondary;
+    background: area.has-hover ? Theme.control-hover : Theme.control;
+    Text {
+        text: root.glyph;
+        color: Theme.text-primary;
+        font-size: Theme.font-control;
+        horizontal-alignment: center;
+        vertical-alignment: center;
+    }
+    area := TouchArea { clicked => { root.clicked(); } }
 }
 
 export component CmTooltip inherits Rectangle {
     in property <string> message: "";
-    background: Theme.header;
+    background: Theme.tooltip-background;
     border-width: Theme.p1;
-    border-color: Theme.border;
-    border-radius: Theme.radius-sm;
+    border-color: Theme.tooltip-border;
     Text {
-        x: Theme.gap-sm;
-        y: Theme.gap-xs;
-        text: parent.message;
+        x: Theme.p8;
+        y: Theme.p5;
+        width: parent.width - Theme.p16;
+        text: root.message;
         color: Theme.text-primary;
-        font-size: Theme.font-sm;
+        font-family: Theme.font-label;
+        font-size: Theme.font-small;
+        vertical-alignment: center;
+        wrap: word-wrap;
     }
 }
 
-export component CmPopup inherits Rectangle {
-    in property <string> title: "Menu";
-    background: Theme.surface-raised;
+export component CmPopupPanel inherits Rectangle {
+    in property <string> title: "";
+    background: Theme.menu-background;
     border-width: Theme.p1;
-    border-color: Theme.border;
-    border-radius: Theme.radius-sm;
+    border-color: Theme.accent-primary;
     Text {
-        x: Theme.gap-md;
-        y: Theme.gap-sm;
-        text: parent.title;
+        x: Theme.p8;
+        y: Theme.p5;
+        text: root.title;
         color: Theme.text-primary;
-        font-size: Theme.font-md;
+        font-family: Theme.font-label;
+        font-size: Theme.font-control;
+        font-weight: Theme.font-semibold;
     }
 }

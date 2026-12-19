@@ -15,12 +15,10 @@ fn main() {
         "ui/main.slint",
         "ui/theme.slint",
         "ui/components.slint",
-        "ui/menus.slint",
-        "ui/drive-header.slint",
-        "ui/drive-stats.slint",
-        "ui/screens/drive-practice.slint",
-        "ui/screens/drive-race.slint",
-        "ui/screens/drive-hotlap.slint",
+        "ui/screens/drive-quick.slint",
+        "assets/ui/background.jpg",
+        "assets/ui/car-preview.jpg",
+        "assets/ui/track-preview.jpg",
     ] {
         println!("cargo:rerun-if-changed={source}");
     }
@@ -41,5 +39,6 @@ fn main() {
     let config = slint_build::CompilerConfiguration::new()
         .embed_resources(slint_build::EmbedResourcesKind::EmbedFiles);
 
-    slint_build::compile_with_config("ui/main.slint", config).expect("Slint UI compilation failed");
+    slint_build::compile_with_config("ui/main.slint", config)
+        .expect("Slint UI compilation failed");
 }
