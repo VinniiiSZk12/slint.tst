@@ -75,7 +75,7 @@ export component DriveQuick inherits Rectangle {
     CmNavItem { x: Theme.p1259; y: Theme.p2; width: Theme.p144; height: Theme.p22; label: "SWITCH TO FULL VERSION"; accent: true; clicked => { root.active-section = 7; } }
     // Three-line menu icon beside the native-looking window controls.
     Rectangle {
-        x: Theme.p1440; y: Theme.p2; width: Theme.p24; height: Theme.p24;
+        x: Theme.p1434; y: Theme.p2; width: Theme.p24; height: Theme.p24;
         background: hamburger-area.has-hover ? Theme.control-hover : Theme.transparent-color;
         Rectangle { x: Theme.p5; y: Theme.p6; width: Theme.p14; height: Theme.p1; background: Theme.text-primary; }
         Rectangle { x: Theme.p5; y: Theme.p11; width: Theme.p14; height: Theme.p1; background: Theme.text-primary; }
@@ -86,7 +86,7 @@ export component DriveQuick inherits Rectangle {
     }
     // Window caption controls are vector-drawn controls with real window actions.
     Rectangle {
-        x: Theme.p1484; y: Theme.p0; width: Theme.p32; height: Theme.p32;
+        x: Theme.window-width - Theme.p131; y: Theme.p0; width: Theme.p44; height: Theme.p32;
         background: minimize-area.has-hover ? Theme.control-hover : Theme.transparent-color;
         Rectangle {
             x: (parent.width - Theme.p12) / 2;
@@ -97,7 +97,7 @@ export component DriveQuick inherits Rectangle {
         minimize-area := TouchArea { clicked => { root.minimize-requested(); } }
     }
     Rectangle {
-        x: Theme.p1516; y: Theme.p0; width: Theme.p32; height: Theme.p32;
+        x: Theme.window-width - Theme.p87; y: Theme.p0; width: Theme.p44; height: Theme.p32;
         background: maximize-area.has-hover ? Theme.control-hover : Theme.transparent-color;
         Rectangle {
             x: (parent.width - Theme.p10) / 2;
@@ -110,7 +110,7 @@ export component DriveQuick inherits Rectangle {
         maximize-area := TouchArea { clicked => { root.maximize-requested(); } }
     }
     Rectangle {
-        x: Theme.p1548; y: Theme.p0; width: Theme.p52; height: Theme.p32;
+        x: Theme.window-width - Theme.p40; y: Theme.p0; width: Theme.p40; height: Theme.p32;
         background: close-area.has-hover ? Theme.accent-primary : Theme.transparent-color;
         Text {
             text: "×";
@@ -170,19 +170,19 @@ export component DriveQuick inherits Rectangle {
 
     // Left-side statistics and assists.
     Text { x: Theme.p20; y: Theme.p264; text: "Best lap:"; color: Theme.text-label; font-family: Theme.font-label; font-size: Theme.font-control; }
-    Text { x: Theme.p214; y: Theme.p264; text: "None"; color: Theme.none-text; font-size: Theme.font-control; font-italic: true; }
+    Text { x: Theme.p260; y: Theme.p264; text: "None"; color: Theme.none-text; font-size: Theme.font-control; font-italic: true; }
     Text { x: Theme.p20; y: Theme.p290; text: "Best lap on this track:"; color: Theme.text-label; font-family: Theme.font-label; font-size: Theme.font-control; }
     Text { x: Theme.p20; y: Theme.p314; text: "None"; color: Theme.none-text; font-size: Theme.font-control; font-italic: true; }
     Text { x: Theme.p20; y: Theme.p362; text: "Driven in car:"; color: Theme.text-label; font-family: Theme.font-label; font-size: Theme.font-control; }
     Text { x: Theme.p180; y: Theme.p362; text: "0.0 km"; color: Theme.text-primary; font-size: Theme.font-control; }
     Text { x: Theme.p20; y: Theme.p388; text: "Driven on track:"; color: Theme.text-label; font-family: Theme.font-label; font-size: Theme.font-control; }
     Text { x: Theme.p180; y: Theme.p388; text: "0.0 km"; color: Theme.text-primary; font-size: Theme.font-control; }
-    assist_field := CmField { x: Theme.p20; y: Theme.p425; width: Theme.p212; height: Theme.p23; value: root.assist-preset; clicked => { root.open-popup = 5; } }
+    assist_field := CmField { x: Theme.p20; y: Theme.p425; width: Theme.p240; height: Theme.p23; value: root.assist-preset; clicked => { root.open-popup = 5; } }
     CmCheckBox { x: Theme.p20; y: Theme.p463; width: Theme.p220; height: Theme.p22; label: "Tyre blankets"; checked: true; }
-    CmCircleButton { x: Theme.p236; y: Theme.p462; glyph: "⋮"; width: Theme.p20; height: Theme.p20; clicked => { root.open-popup = 5; } }
+    CmCircleButton { x: Theme.p252; y: Theme.p462; glyph: "⋮"; width: Theme.p20; height: Theme.p20; clicked => { root.open-popup = 5; } }
     CmCheckBox { x: Theme.p20; y: Theme.p507; width: Theme.p235; height: Theme.p22; label: "Car-specific controls"; }
     CmCheckBox { x: Theme.p20; y: Theme.p533; width: Theme.p220; height: Theme.p22; label: "Use extended physics"; }
-    CmCircleButton { x: Theme.p236; y: Theme.p532; glyph: "⋮"; width: Theme.p20; height: Theme.p20; clicked => { root.open-popup = 6; } }
+    CmCircleButton { x: Theme.p252; y: Theme.p532; glyph: "⋮"; width: Theme.p20; height: Theme.p20; clicked => { root.open-popup = 6; } }
 
     // Conditions row.
     Text { x: Theme.p480; y: Theme.p96; text: root.real-conditions ? "Time: 05:29" : "Time: 12:00"; color: root.real-conditions ? Theme.text-disabled : Theme.text-label; font-family: Theme.font-label; font-size: Theme.font-control; }

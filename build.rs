@@ -58,11 +58,8 @@ fn main() {
     // Slint software renderer under Wine/GameHub as well as on Windows.
     let background_image =
         image::open(&background_source).expect("Could not decode Content Manager background");
-    let background_image = background_image.resize_to_fill(
-        1600,
-        739,
-        image::imageops::FilterType::Lanczos3,
-    );
+    let background_image =
+        background_image.resize_to_fill(1600, 739, image::imageops::FilterType::Lanczos3);
     let background_image = background_image.blur(20.0);
     background_image
         .save_with_format(&background_processed, image::ImageFormat::Jpeg)
