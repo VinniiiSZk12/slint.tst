@@ -2,7 +2,14 @@
 
 slint::include_modules!();
 
-fn main() -> Result<(), Box<dyn std::error::Error>> {
+fn main() {
+    if let Err(error) = run() {
+        report_error(&error.to_string());
+        std::process::exit(1);
+    }
+}
+
+fn run() -> Result<(), Box<dyn std::error::Error>> {
     let args: Vec<String> = std::env::args().skip(1).collect();
 
     let renderer = args
@@ -14,10 +21,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         "software" => "software",
         "femtovg" | "gpu" => "femtovg",
         other => {
-            eprintln!(
+            return Err(format!(
                 "Renderer desconhecido: {other}. Use --renderer=software ou --renderer=femtovg."
-            );
-            return Err("invalid renderer".into());
+            )
+            .into());
         }
     };
 
@@ -31,10 +38,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         "race" => 1,
         "hotlap" => 2,
         other => {
-            eprintln!(
+            return Err(format!(
                 "Modo desconhecido: {other}. Use --mode=practice, --mode=race ou --mode=hotlap."
-            );
-            return Err("invalid mode".into());
+            )
+            .into());
         }
     };
 
@@ -48,4 +55,37 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     app.set_renderer_label(renderer.into());
     app.run()?;
     Ok(())
+}
+
+#[cfg(windows)]
+fn report_error(message: &str) {
+    use std::os::windows::ffi::OsStrExt;
+
+    #[link(name = "user32")]
+    extern "system" {
+        fn MessageBoxW(
+            window: *mut std::ffi::c_void,
+            text: *const u16,
+            caption: *const u16,
+            kind: u32,
+        ) -> i32;
+    }
+
+    let text: Vec<u16> = std::ffi::OsStr::new(message)
+        .encode_wide()
+        .chain(std::iter::once(0))
+        .collect();
+    let caption: Vec<u16> = std::ffi::OsStr::new("GC Launcher - erro")
+        .encode_wide()
+        .chain(std::iter::once(0))
+        .collect();
+
+    unsafe {
+        MessageBoxW(std::ptr::null_mut(), text.as_ptr(), caption.as_ptr(), 0x10);
+    }
+}
+
+#[cfg(not(windows))]
+fn report_error(message: &str) {
+    eprintln!("GC Launcher: {message}");
 }
