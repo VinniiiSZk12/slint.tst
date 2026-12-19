@@ -26,7 +26,7 @@ These are test notes, not hard runtime dependencies.
 - `ui/drive-header.slint`: shared car/track preview cards and time/weather/track controls.
 - `ui/drive-stats.slint`: best-lap, distance, preset and assist sidebar.
 - `ui/main.slint`: fixed-size 1600 × 739 application shell, horizontal navigation, renderer status and screen composition.
-- `src/main.rs`: renderer and screen selection only; Windows GUI subsystem (no console window).
+- ``src/main.rs`: renderer and screen selection, plus native startup error dialogs; Windows GUI subsystem (no console window).
 - `build.rs`: Slint compilation.
 
 The dark palette is aligned to Content Manager's default resource colors. The layout is based on its Quick Drive XAML structure and available reference captures, but it is not a verified pixel match. Car and track preview images are still text placeholders; no external image sidecars are required. Roboto Regular is imported by the Slint UI and embedded into the executable through `EmbedFiles`; the build script materializes the source font only inside the build workspace.
@@ -75,7 +75,7 @@ The workflow runs a Linux compile check and builds the Windows x64 executable wi
 - Roboto Regular is referenced by the Slint source and embedded into the executable using `EmbedFiles`; the build workspace materializes the source font temporarily.
 - The Windows C runtime is statically linked with `crt-static`; other Windows system libraries remain OS dependencies.
 - The Windows artifact contains only `gc-launcher.exe`; the font is not a runtime sidecar.
-- Hotlap follows Content Manager's ghost-car controls; the original Hotlap page does not expose the same AI opponent grid as Race.
+- Hotlap includes a visual opponent/ghost list as requested. This is an intentional deviation from Content Manager's original solo Hotlap layout, which focuses on ghost laps rather than an AI race grid.
 - GitHub Actions and the public repository retain normal platform metadata and build logs.
 
 Roboto Regular is distributed under Apache License 2.0. Its license and copyright notice are in `assets/fonts/`.
