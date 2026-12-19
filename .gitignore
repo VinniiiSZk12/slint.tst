@@ -43,3 +43,6 @@ Thumbs.db
 # User-specific test data
 test-data/local/
 screenshots/private/
+
+# Generated during Slint compilation; the encoded source is tracked.
+/ui/assets/Roboto-Regular.ttf
