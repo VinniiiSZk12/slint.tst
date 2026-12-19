@@ -14,39 +14,71 @@ export component MainWindow inherits Window {
     max-height: Theme.window-height;
     background: Theme.background;
     default-font-family: "Arial";
-    in-out property <int> active-mode: 0; // 0 Practice, 1 Race, 2 Hotlap
+    in-out property <int> active-mode: 0;
 
-    // Top application bar.
     Rectangle {
-        x: Theme.p0; y: Theme.p0; width: parent.width; height: Theme.topbar-height;
+        x: Theme.p0;
+        y: Theme.p0;
+        width: parent.width;
+        height: Theme.topbar-height;
         background: Theme.header;
-        Text { x: Theme.p15; y: Theme.p0; text: "CONTENT MANAGER"; color: Theme.text-primary; font-size: Theme.font-md; font-weight: 700; vertical-alignment: center; }
-        Text { x: parent.width - Theme.p310; y: Theme.p0; text: "GC LAUNCHER  |  SLINT TEST"; color: Theme.text-muted; font-size: Theme.font-xs; vertical-alignment: center; }
-        Text { x: parent.width - Theme.p24; y: Theme.p0; text: "⋮"; color: Theme.text-secondary; font-size: Theme.font-lg; vertical-alignment: center; }
+        Text {
+            x: Theme.p15;
+            y: Theme.p0;
+            text: "CONTENT MANAGER";
+            color: Theme.text-primary;
+            font-size: Theme.font-md;
+            font-weight: 700;
+            vertical-alignment: center;
+        }
+        Text {
+            x: parent.width - Theme.p310;
+            y: Theme.p0;
+            text: "GC LAUNCHER  |  SLINT TEST";
+            color: Theme.text-muted;
+            font-size: Theme.font-xs;
+            vertical-alignment: center;
+        }
+        Text {
+            x: parent.width - Theme.p24;
+            y: Theme.p0;
+            text: "⋮";
+            color: Theme.text-secondary;
+            font-size: Theme.font-lg;
+            vertical-alignment: center;
+        }
     }
 
-    // Left navigation.
     Rectangle {
-        x: Theme.p0; y: Theme.topbar-height; width: Theme.sidebar-width;
+        x: Theme.p0;
+        y: Theme.topbar-height;
+        width: Theme.sidebar-width;
         height: parent.height - Theme.topbar-height - Theme.footer-height;
         background: Theme.sidebar;
+
         Text { x: Theme.p18; y: Theme.p20; text: "DRIVE"; color: Theme.text-muted; font-size: Theme.font-xs; font-weight: 700; }
         Rectangle { x: Theme.p8; y: Theme.p43; width: Theme.p180; height: Theme.p32; background: Theme.selected; border-radius: Theme.radius-xs; }
         Rectangle { x: Theme.p8; y: Theme.p43; width: Theme.p3; height: Theme.p32; background: Theme.accent; }
         Text { x: Theme.p22; y: Theme.p43; text: "Quick Drive"; color: Theme.text-primary; font-size: Theme.font-md; vertical-alignment: center; }
         Text { x: Theme.p22; y: Theme.p84; text: "Race"; color: Theme.text-secondary; font-size: Theme.font-md; vertical-alignment: center; }
         Text { x: Theme.p22; y: Theme.p116; text: "Hotlap"; color: Theme.text-secondary; font-size: Theme.font-md; vertical-alignment: center; }
+
         Rectangle { x: Theme.p16; y: Theme.p158; width: Theme.p164; height: Theme.p1; background: Theme.divider; }
         Text { x: Theme.p18; y: Theme.p176; text: "CONTENT"; color: Theme.text-muted; font-size: Theme.font-xs; font-weight: 700; }
         Text { x: Theme.p22; y: Theme.p204; text: "Cars"; color: Theme.text-secondary; font-size: Theme.font-md; }
         Text { x: Theme.p22; y: Theme.p236; text: "Tracks"; color: Theme.text-secondary; font-size: Theme.font-md; }
         Text { x: Theme.p22; y: Theme.p268; text: "Weather"; color: Theme.text-secondary; font-size: Theme.font-md; }
+
         Rectangle { x: Theme.p16; y: Theme.p310; width: Theme.p164; height: Theme.p1; background: Theme.divider; }
         Text { x: Theme.p18; y: Theme.p328; text: "SETTINGS"; color: Theme.text-muted; font-size: Theme.font-xs; font-weight: 700; }
         Text { x: Theme.p22; y: Theme.p356; text: "Settings"; color: Theme.text-secondary; font-size: Theme.font-md; }
+
+        Rectangle { x: Theme.p16; y: Theme.p390; width: Theme.p164; height: Theme.p1; background: Theme.divider; }
+        Text { x: Theme.p18; y: Theme.p410; text: "MORE"; color: Theme.text-muted; font-size: Theme.font-xs; font-weight: 700; }
+        Text { x: Theme.p22; y: Theme.p438; text: "Content"; color: Theme.text-secondary; font-size: Theme.font-md; vertical-alignment: center; }
+        Text { x: Theme.p22; y: Theme.p470; text: "Tools"; color: Theme.text-secondary; font-size: Theme.font-md; vertical-alignment: center; }
     }
 
-    // Main Drive surface.
     if root.active-mode == 0: DrivePractice {
         x: Theme.sidebar-width;
         y: Theme.topbar-height;
@@ -66,10 +98,23 @@ export component MainWindow inherits Window {
         height: parent.height - Theme.topbar-height - Theme.footer-height;
     }
 
-    // Popup layers are present but remain closed in this visual-only milestone.\n    CmMoreMenu { x: parent.width - Theme.p260 - Theme.p10; y: Theme.topbar-height; opened: false; }\n    CmOverflowMenu { x: parent.width - Theme.p230 - Theme.p10; y: Theme.topbar-height + Theme.p20; opened: false; }\n\n    // Footer / status strip.
+    // Popup layers are closed by default; Rust can expose their state later.
+    CmMoreMenu {
+        x: Theme.window-width - Theme.p260 - Theme.p10;
+        y: Theme.topbar-height;
+        opened: false;
+    }
+    CmOverflowMenu {
+        x: Theme.window-width - Theme.p230 - Theme.p10;
+        y: Theme.topbar-height + Theme.p20;
+        opened: false;
+    }
+
     Rectangle {
-        x: Theme.p0; y: parent.height - Theme.footer-height;
-        width: parent.width; height: Theme.footer-height;
+        x: Theme.p0;
+        y: parent.height - Theme.footer-height;
+        width: parent.width;
+        height: Theme.footer-height;
         background: Theme.footer;
         Rectangle { x: Theme.p0; y: Theme.p0; width: parent.width; height: Theme.p1; background: Theme.border; }
         Text { x: Theme.p12; y: Theme.p0; text: "Assetto Corsa"; color: Theme.text-muted; font-size: Theme.font-xs; vertical-alignment: center; }
