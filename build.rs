@@ -4,9 +4,8 @@ use std::fs;
 use std::path::PathBuf;
 
 fn main() {
-    let manifest_dir = PathBuf::from(
-        env::var("CARGO_MANIFEST_DIR").expect("CARGO_MANIFEST_DIR is not set"),
-    );
+    let manifest_dir =
+        PathBuf::from(env::var("CARGO_MANIFEST_DIR").expect("CARGO_MANIFEST_DIR is not set"));
     let encoded_font = manifest_dir.join("assets/fonts/Roboto-Regular.ttf.b64");
     let ui_font_dir = manifest_dir.join("ui/assets");
     let ui_font = ui_font_dir.join("Roboto-Regular.ttf");
@@ -14,8 +13,8 @@ fn main() {
     println!("cargo:rerun-if-changed={}", encoded_font.display());
     println!("cargo:rerun-if-changed=ui/main.slint");
 
-    let encoded = fs::read_to_string(&encoded_font)
-        .expect("Could not read embedded Roboto font source");
+    let encoded =
+        fs::read_to_string(&encoded_font).expect("Could not read embedded Roboto font source");
     let font_bytes = base64::engine::general_purpose::STANDARD
         .decode(encoded.trim())
         .expect("Embedded Roboto font is not valid base64");
@@ -26,6 +25,5 @@ fn main() {
     let config = slint_build::CompilerConfiguration::new()
         .embed_resources(slint_build::EmbedResourcesKind::EmbedFiles);
 
-    slint_build::compile_with_config("ui/main.slint", config)
-        .expect("Slint UI compilation failed");
+    slint_build::compile_with_config("ui/main.slint", config).expect("Slint UI compilation failed");
 }
