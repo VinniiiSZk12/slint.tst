@@ -29,7 +29,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         "race" => 1,
         "hotlap" => 2,
         other => {
-            eprintln!("Modo desconhecido: {other}. Use --mode=practice, --mode=race ou --mode=hotlap.");
+            eprintln!(
+                "Modo desconhecido: {other}. Use --mode=practice, --mode=race ou --mode=hotlap."
+            );
             return Err("invalid mode".into());
         }
     };
