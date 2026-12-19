@@ -2,7 +2,7 @@ import { Theme } from "theme.slint";
 import { CmField, CmCheckBox } from "components.slint";
 
 export component DriveStats inherits Rectangle {
-    background: transparent;
+    background: Theme.transparent-color;
 
     Text { x: Theme.p0; y: Theme.p0; text: "Best lap"; color: Theme.text-secondary; font-size: Theme.font-sm; }
     Text { x: Theme.p0; y: Theme.p20; text: "—"; color: Theme.text-primary; font-size: Theme.font-md; }
