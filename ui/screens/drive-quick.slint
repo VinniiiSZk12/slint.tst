@@ -14,8 +14,7 @@ export component DriveQuick inherits Rectangle {
     out property <string> hovered-assist-preset:
         gamer_assist_item.hovered ? "Gamer" :
         (intermediate_assist_item.hovered ? "Intermediate" :
-        (pro_assist_item.hovered ? "Pro" :
-        (custom_assist_item.hovered ? "Custom" : "")));
+        (pro_assist_item.hovered ? "Pro" : ""));
     in-out property <string> start-from: "Hotlap Start";
     in-out property <string> jump-penalty: "Disabled";
     in-out property <string> preset-name: "teste";
@@ -169,20 +168,20 @@ export component DriveQuick inherits Rectangle {
     CmField { x: Theme.p305; y: Theme.p212; width: Theme.p147; height: Theme.p24; value: "No skins found"; disabled: true; }
 
     // Left-side statistics and assists.
-    Text { x: Theme.p20; y: Theme.p264; text: "Best lap:"; color: Theme.text-label; font-family: Theme.font-label; font-size: Theme.font-control; }
-    Text { x: Theme.p260; y: Theme.p264; text: "None"; color: Theme.none-text; font-size: Theme.font-control; font-italic: true; }
-    Text { x: Theme.p20; y: Theme.p290; text: "Best lap on this track:"; color: Theme.text-label; font-family: Theme.font-label; font-size: Theme.font-control; }
-    Text { x: Theme.p20; y: Theme.p314; text: "None"; color: Theme.none-text; font-size: Theme.font-control; font-italic: true; }
-    Text { x: Theme.p20; y: Theme.p362; text: "Driven in car:"; color: Theme.text-label; font-family: Theme.font-label; font-size: Theme.font-control; }
-    Text { x: Theme.p180; y: Theme.p362; text: "0.0 km"; color: Theme.text-primary; font-size: Theme.font-control; }
+    Text { x: Theme.p20; y: Theme.p265; text: "Best lap:"; color: Theme.text-label; font-family: Theme.font-label; font-size: Theme.font-control; }
+    Text { x: Theme.p260; y: Theme.p265; text: "None"; color: Theme.none-text; font-size: Theme.font-control; font-italic: true; }
+    Text { x: Theme.p20; y: Theme.p291; text: "Best lap on this track:"; color: Theme.text-label; font-family: Theme.font-label; font-size: Theme.font-control; }
+    Text { x: Theme.p20; y: Theme.p316; text: "None"; color: Theme.none-text; font-size: Theme.font-control; font-italic: true; }
+    Text { x: Theme.p20; y: Theme.p363; text: "Driven in car:"; color: Theme.text-label; font-family: Theme.font-label; font-size: Theme.font-control; }
+    Text { x: Theme.p180; y: Theme.p363; text: "0.0 km"; color: Theme.text-primary; font-size: Theme.font-control; }
     Text { x: Theme.p20; y: Theme.p388; text: "Driven on track:"; color: Theme.text-label; font-family: Theme.font-label; font-size: Theme.font-control; }
     Text { x: Theme.p180; y: Theme.p388; text: "0.0 km"; color: Theme.text-primary; font-size: Theme.font-control; }
     assist_field := CmField { x: Theme.p20; y: Theme.p425; width: Theme.p240; height: Theme.p23; value: root.assist-preset; clicked => { root.open-popup = 5; } }
-    CmCheckBox { x: Theme.p20; y: Theme.p463; width: Theme.p220; height: Theme.p22; label: "Tyre blankets"; checked: true; }
-    CmCircleButton { x: Theme.p252; y: Theme.p462; glyph: "⋮"; width: Theme.p20; height: Theme.p20; clicked => { root.open-popup = 5; } }
-    CmCheckBox { x: Theme.p20; y: Theme.p507; width: Theme.p235; height: Theme.p22; label: "Car-specific controls"; }
-    CmCheckBox { x: Theme.p20; y: Theme.p533; width: Theme.p220; height: Theme.p22; label: "Use extended physics"; }
-    CmCircleButton { x: Theme.p252; y: Theme.p532; glyph: "⋮"; width: Theme.p20; height: Theme.p20; clicked => { root.open-popup = 6; } }
+    CmCheckBox { x: Theme.p20; y: Theme.p464; width: Theme.p220; height: Theme.p22; label: "Tyre blankets"; checked: true; }
+    CmCircleButton { x: Theme.p252; y: Theme.p464; glyph: "⋮"; width: Theme.p20; height: Theme.p20; clicked => { root.open-popup = 5; } }
+    CmCheckBox { x: Theme.p20; y: Theme.p509; width: Theme.p235; height: Theme.p22; label: "Car-specific controls"; }
+    CmCheckBox { x: Theme.p20; y: Theme.p534; width: Theme.p220; height: Theme.p22; label: "Use extended physics"; }
+    CmCircleButton { x: Theme.p252; y: Theme.p534; glyph: "⋮"; width: Theme.p20; height: Theme.p20; clicked => { root.open-popup = 6; } }
 
     // Conditions row.
     Text { x: Theme.p480; y: Theme.p96; text: root.real-conditions ? "Time: 05:29" : "Time: 12:00"; color: root.real-conditions ? Theme.text-disabled : Theme.text-label; font-family: Theme.font-label; font-size: Theme.font-control; }
@@ -328,20 +327,19 @@ export component DriveQuick inherits Rectangle {
     if root.open-popup == 2: CmPopupPanel { x: Theme.p253; y: Theme.p236; width: Theme.p214; height: Theme.p110; title: ""; }
     if root.open-popup == 2: CmMenuItem { x: Theme.p254; y: Theme.p259 - Theme.popup-title-height; width: Theme.p212; height: Theme.p22; label: "Nordschleife"; selected: root.track-layout == "Nordschleife"; clicked => { root.track-layout = "Nordschleife"; root.open-popup = 0; } }
     if root.open-popup == 2: CmMenuItem { x: Theme.p254; y: Theme.p281 - Theme.popup-title-height; width: Theme.p212; height: Theme.p22; label: "Nordschleife - Endurance"; clicked => { root.track-layout = "Nordschleife - Endurance"; root.open-popup = 0; } }
-    if root.open-popup == 2: CmMenuItem { x: Theme.p254; y: Theme.p325 - Theme.popup-title-height; width: Theme.p212; height: Theme.p22; label: "Nordschleife - Endurance Cup"; clicked => { root.track-layout = "Nordschleife - Endurance Cup"; root.open-popup = 0; } }
-    if root.open-popup == 2: CmMenuItem { x: Theme.p254; y: Theme.p303 - Theme.popup-title-height; width: Theme.p212; height: Theme.p22; label: "Nordschleife - Tourist"; clicked => { root.track-layout = "Nordschleife - Tourist"; root.open-popup = 0; } }
+    if root.open-popup == 2: CmMenuItem { x: Theme.p254; y: Theme.p303 - Theme.popup-title-height; width: Theme.p212; height: Theme.p22; label: "Nordschleife - Endurance Cup"; clicked => { root.track-layout = "Nordschleife - Endurance Cup"; root.open-popup = 0; } }
+    if root.open-popup == 2: CmMenuItem { x: Theme.p254; y: Theme.p325 - Theme.popup-title-height; width: Theme.p212; height: Theme.p22; label: "Nordschleife - Tourist"; clicked => { root.track-layout = "Nordschleife - Tourist"; root.open-popup = 0; } }
 
     if root.open-popup == 3: CmPopupPanel { x: Theme.p20; y: Theme.p236; width: Theme.p213; height: Theme.p66; title: ""; }
     if root.open-popup == 3: CmMenuItem { x: Theme.p21; y: Theme.p259 - Theme.popup-title-height; width: Theme.p211; height: Theme.p22; label: "Yuki Tsunoda"; selected: root.driver-name == "Yuki Tsunoda"; clicked => { root.driver-name = "Yuki Tsunoda"; root.open-popup = 0; } }
     if root.open-popup == 3: CmMenuItem { x: Theme.p21; y: Theme.p281 - Theme.popup-title-height; width: Theme.p211; height: Theme.p22; label: "Max Verstappen"; selected: root.driver-name == "Max Verstappen"; clicked => { root.driver-name = "Max Verstappen"; root.open-popup = 0; } }
 
-    if root.open-popup == 5: CmPopupPanel { x: Theme.p20; y: Theme.p449; width: Theme.p240; height: Theme.p89; title: ""; }
-    gamer_assist_item := CmMenuItem { visible: root.open-popup == 5; x: Theme.p21; y: Theme.p450; width: Theme.p238; height: Theme.p21; label: "Gamer"; selected: root.assist-preset == "Gamer"; clicked => { root.assist-preset = "Gamer"; root.open-popup = 0; } }
-    intermediate_assist_item := CmMenuItem { visible: root.open-popup == 5; x: Theme.p21; y: Theme.p471; width: Theme.p238; height: Theme.p21; label: "Intermediate"; selected: root.assist-preset == "Intermediate"; clicked => { root.assist-preset = "Intermediate"; root.open-popup = 0; } }
-    pro_assist_item := CmMenuItem { visible: root.open-popup == 5; x: Theme.p21; y: Theme.p492; width: Theme.p238; height: Theme.p21; label: "Pro"; selected: root.assist-preset == "Pro"; clicked => { root.assist-preset = "Pro"; root.open-popup = 0; } }
-    custom_assist_item := CmMenuItem { visible: root.open-popup == 5; x: Theme.p21; y: Theme.p513; width: Theme.p238; height: Theme.p21; label: "Custom"; selected: root.assist-preset == "Custom"; clicked => { root.assist-preset = "Custom"; root.dialog-kind = 1; root.open-popup = 0; } }
+    if root.open-popup == 5: CmPopupPanel { x: Theme.p20; y: Theme.p459; width: Theme.p240; height: Theme.p66; title: ""; }
+    gamer_assist_item := CmMenuItem { visible: root.open-popup == 5; x: Theme.p21; y: Theme.p460; width: Theme.p238; height: Theme.p21; label: "Gamer"; selected: root.assist-preset == "Gamer"; clicked => { root.assist-preset = "Gamer"; root.open-popup = 0; } }
+    intermediate_assist_item := CmMenuItem { visible: root.open-popup == 5; x: Theme.p21; y: Theme.p481; width: Theme.p238; height: Theme.p21; label: "Intermediate"; selected: root.assist-preset == "Intermediate"; clicked => { root.assist-preset = "Intermediate"; root.open-popup = 0; } }
+    pro_assist_item := CmMenuItem { visible: root.open-popup == 5; x: Theme.p21; y: Theme.p502; width: Theme.p238; height: Theme.p21; label: "Pro"; selected: root.assist-preset == "Pro"; clicked => { root.assist-preset = "Pro"; root.open-popup = 0; } }
 
-    if root.open-popup == 5 && root.hovered-assist-preset != "": CmPopupPanel { x: Theme.p97; y: Theme.p477; width: Theme.p172; height: Theme.p237; title: "Assists:"; }
+    if root.open-popup == 5 && root.hovered-assist-preset != "": CmPopupPanel { x: Theme.p97; y: Theme.p478; width: Theme.p223; height: Theme.p252; title: "Assists:"; }
     if root.open-popup == 5 && root.hovered-assist-preset != "": Text { x: Theme.p105; y: Theme.p503; text: "Ideal line"; color: Theme.text-label; font-size: Theme.font-small; }
     if root.open-popup == 5 && root.hovered-assist-preset != "": Text { x: Theme.p226; y: Theme.p503; text: root.hovered-assist-preset == "Custom" ? "Custom" : (root.hovered-assist-preset == "Gamer" ? "Yes" : "No"); color: root.hovered-assist-preset == "Custom" ? Theme.text-muted : (root.hovered-assist-preset == "Gamer" ? Theme.assist-warning : Theme.assist-safe); font-size: Theme.font-small; }
     if root.open-popup == 5 && root.hovered-assist-preset != "": Text { x: Theme.p105; y: Theme.p525; text: "Auto shifter"; color: Theme.text-label; font-size: Theme.font-small; }
@@ -361,7 +359,7 @@ export component DriveQuick inherits Rectangle {
     if root.open-popup == 5 && root.hovered-assist-preset != "": Text { x: Theme.p105; y: Theme.p679; text: "Tyre wear"; color: Theme.text-label; font-size: Theme.font-small; }
     if root.open-popup == 5 && root.hovered-assist-preset != "": Text { x: Theme.p226; y: Theme.p679; text: root.hovered-assist-preset == "Custom" ? "Custom" : "1×"; color: root.hovered-assist-preset == "Custom" ? Theme.text-muted : Theme.assist-safe; font-size: Theme.font-small; }
 
-    if root.open-popup == 6: CmPopupPanel { x: Theme.p245; y: Theme.p543; width: Theme.p266; height: Theme.p70; title: ""; }
+    if root.open-popup == 6: CmPopupPanel { x: Theme.p245; y: Theme.p543; width: Theme.p266; height: Theme.p44; title: ""; }
     if root.open-popup == 6: CmMenuItem { x: Theme.p246; y: Theme.p566 - Theme.popup-title-height; width: Theme.p264; height: Theme.p22; label: "Use extended physics (global)"; selected: true; }
     if root.open-popup == 6: CmMenuItem { x: Theme.p246; y: Theme.p588 - Theme.popup-title-height; width: Theme.p264; height: Theme.p22; label: "Reset car-specific flag"; disabled: true; }
 
@@ -410,11 +408,11 @@ export component DriveQuick inherits Rectangle {
     if root.open-popup == 12: CmMenuItem { x: Theme.p1290; y: Theme.p181 - Theme.popup-title-height; width: Theme.p281; height: Theme.p22; label: "Fast"; clicked => { root.track-state-name = "Fast"; root.open-popup = 0; } }
     if root.open-popup == 12: CmMenuItem { x: Theme.p1290; y: Theme.p203 - Theme.popup-title-height; width: Theme.p281; height: Theme.p22; label: "Optimum"; clicked => { root.track-state-name = "Optimum"; root.open-popup = 0; } }
 
-    if root.open-popup == 13: CmPopupPanel { x: Theme.p482; y: Theme.p280; width: Theme.p120; height: Theme.p255; title: ""; }
+    if root.open-popup == 13: CmPopupPanel { x: Theme.p483; y: Theme.p277; width: Theme.p119; height: Theme.p255; title: ""; }
     more_modes_view := Flickable {
         visible: root.open-popup == 13;
-        x: Theme.p483; y: Theme.p287; width: Theme.p118; height: Theme.p247;
-        content-height: Theme.p414;
+        x: Theme.p484; y: Theme.p284; width: Theme.p116; height: Theme.p247;
+        content-height: Theme.p375;
         Rectangle {
             x: Theme.p0; y: Theme.p0; width: parent.width; height: Theme.p414;
             background: Theme.transparent-color;
@@ -438,12 +436,12 @@ export component DriveQuick inherits Rectangle {
             CmMenuItem { x: Theme.p0; y: Theme.p354; width: parent.width; height: Theme.p21; label: "Walking Out"; selected: root.selected-more-mode == 16; clicked => { root.selected-more-mode = 16; root.open-popup = 0; } }
         }
     }
-    if root.open-popup == 13: Rectangle { x: Theme.p600; y: Theme.p287; width: Theme.p2; height: Theme.p247; background: Theme.slider-track; }
+    if root.open-popup == 13: Rectangle { x: Theme.p600; y: Theme.p284; width: Theme.p2; height: Theme.p247; background: Theme.slider-track; }
     if root.open-popup == 13: Rectangle {
         x: Theme.p600;
-        y: Theme.p287 + ((Theme.p0 - more_modes_view.content-y) / (more_modes_view.content-height - more_modes_view.height)) * (Theme.p247 - Theme.p137);
+        y: Theme.p284 + ((Theme.p0 - more_modes_view.content-y) / (more_modes_view.content-height - more_modes_view.height)) * (Theme.p247 - Theme.p163);
         width: Theme.p2;
-        height: Theme.p137;
+        height: Theme.p163;
         background: Theme.slider-thumb;
     }
     if root.open-popup == 13: CmTooltip { x: Theme.p665; y: Theme.p340; width: Theme.p235; height: Theme.p58; message: "Additional racing modes have been moved here. Please pin the ones you're using often."; }
