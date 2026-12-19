@@ -1,0 +1,158 @@
+import { Theme } from "theme.slint";
+
+export component CmButton inherits Rectangle {
+    in property <string> label: "Button";
+    in property <bool> primary: false;
+    background: primary ? Theme.accent : Theme.surface-raised;
+    border-radius: Theme.radius-sm;
+    border-width: 1px;
+    border-color: primary ? Theme.accent : Theme.border;
+    Text {
+        text: parent.label;
+        color: Theme.text-primary;
+        font-size: Theme.font-md;
+        horizontal-alignment: center;
+        vertical-alignment: center;
+    }
+}
+
+export component CmTab inherits Rectangle {
+    in property <string> label: "";
+    in property <bool> selected: false;
+    background: selected ? Theme.selected : transparent;
+    border-width: 0px;
+    Rectangle {
+        height: 2px;
+        y: parent.height - height;
+        width: parent.width;
+        background: parent.selected ? Theme.accent : transparent;
+    }
+    Text {
+        text: parent.label;
+        color: parent.selected ? Theme.text-primary : Theme.text-secondary;
+        font-size: Theme.font-md;
+        horizontal-alignment: center;
+        vertical-alignment: center;
+    }
+}
+
+export component CmField inherits Rectangle {
+    in property <string> label: "";
+    in property <string> value: "";
+    background: Theme.field;
+    border-width: 1px;
+    border-color: Theme.border;
+    border-radius: Theme.radius-xs;
+    Text {
+        x: Theme.gap-sm;
+        text: parent.value;
+        color: Theme.text-primary;
+        font-size: Theme.font-md;
+        vertical-alignment: center;
+    }
+    Text {
+        x: parent.width - self.width - Theme.gap-sm;
+        text: "⌄";
+        color: Theme.text-secondary;
+        font-size: Theme.font-lg;
+        vertical-alignment: center;
+    }
+}
+
+export component CmCheckBox inherits Rectangle {
+    in property <string> label: "";
+    in property <bool> checked: false;
+    background: transparent;
+    Rectangle {
+        x: 0px;
+        y: (parent.height - 14px) / 2;
+        width: 14px;
+        height: 14px;
+        border-width: 1px;
+        border-color: Theme.text-muted;
+        border-radius: Theme.radius-xs;
+        background: parent.checked ? Theme.accent : Theme.field;
+        Text {
+            text: parent.parent.checked ? "✓" : "";
+            color: Theme.white;
+            font-size: Theme.font-xs;
+            horizontal-alignment: center;
+            vertical-alignment: center;
+        }
+    }
+    Text {
+        x: 22px;
+        text: parent.label;
+        color: Theme.text-secondary;
+        font-size: Theme.font-md;
+        vertical-alignment: center;
+    }
+}
+
+export component CmTickSlider inherits Rectangle {
+    in property <int> value: 50;
+    background: transparent;
+    Rectangle {
+        x: 0px;
+        y: (parent.height - 4px) / 2;
+        width: parent.width;
+        height: 4px;
+        background: Theme.border;
+        border-radius: 2px;
+    }
+    Rectangle {
+        x: 0px;
+        y: (parent.height - 4px) / 2;
+        width: parent.width * value / 100;
+        height: 4px;
+        background: Theme.accent;
+        border-radius: 2px;
+    }
+    for tick in 0:11: Rectangle {
+        x: parent.width * tick / 10 - 1px;
+        y: (parent.height - 10px) / 2;
+        width: 1px;
+        height: 10px;
+        background: Theme.text-muted;
+    }
+    Rectangle {
+        x: parent.width * value / 100 - 6px;
+        y: (parent.height - 12px) / 2;
+        width: 12px;
+        height: 12px;
+        background: Theme.text-primary;
+        border-width: 1px;
+        border-color: Theme.accent;
+        border-radius: 6px;
+    }
+}
+
+export component CmTooltip inherits Rectangle {
+    in property <string> message: "";
+    background: Theme.header;
+    border-width: 1px;
+    border-color: Theme.border;
+    border-radius: Theme.radius-sm;
+    Text {
+        x: Theme.gap-sm;
+        y: Theme.gap-xs;
+        text: parent.message;
+        color: Theme.text-primary;
+        font-size: Theme.font-sm;
+    }
+}
+
+export component CmPopup inherits Rectangle {
+    in property <string> title: "Menu";
+    background: Theme.surface-raised;
+    border-width: 1px;
+    border-color: Theme.border;
+    border-radius: Theme.radius-sm;
+    Text {
+        x: Theme.gap-md;
+        y: Theme.gap-sm;
+        text: parent.title;
+        color: Theme.text-primary;
+        font-size: Theme.font-md;
+    }
+}
