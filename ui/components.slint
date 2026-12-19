@@ -88,6 +88,80 @@ export component CmField inherits Rectangle {
 }
 
 
+
+export component CmNavItem inherits Rectangle {
+    in property <string> label: "";
+    in property <bool> active: false;
+    in property <bool> accent: false;
+    callback clicked();
+
+    background: area.has-hover ? Theme.control-hover : Theme.transparent-color;
+
+    Text {
+        width: parent.width;
+        height: parent.height;
+        text: root.label;
+        color: root.accent ? Theme.link-text : (root.active ? Theme.text-primary : (area.has-hover ? Theme.text-label : Theme.text-muted));
+        font-family: Theme.font-label;
+        font-size: Theme.font-nav;
+        font-weight: root.active || root.accent ? Theme.font-semibold : Theme.font-regular;
+        horizontal-alignment: center;
+        vertical-alignment: center;
+    }
+
+    area := TouchArea {
+        clicked => { root.clicked(); }
+    }
+}
+
+export component CmMoreTab inherits Rectangle {
+    in property <bool> selected: false;
+    callback clicked();
+
+    background: Theme.transparent-color;
+
+    Rectangle {
+        x: Theme.p6;
+        y: Theme.p9;
+        width: Theme.p12;
+        height: Theme.p9;
+        background: Theme.transparent-color;
+        border-width: Theme.p1;
+        border-color: root.selected ? Theme.text-primary : Theme.text-muted;
+    }
+    Rectangle {
+        x: Theme.p6;
+        y: Theme.p6;
+        width: Theme.p6;
+        height: Theme.p3;
+        background: Theme.transparent-color;
+        border-width: Theme.p1;
+        border-color: root.selected ? Theme.text-primary : Theme.text-muted;
+    }
+    Text {
+        x: Theme.p23;
+        y: Theme.p0;
+        width: parent.width - Theme.p23;
+        height: parent.height - Theme.p2;
+        text: "MORE ▾";
+        color: root.selected ? Theme.text-primary : Theme.text-muted;
+        font-family: Theme.font-label;
+        font-size: Theme.font-tab;
+        font-weight: root.selected ? Theme.font-semibold : Theme.font-regular;
+        vertical-alignment: center;
+    }
+    Rectangle {
+        x: Theme.p0;
+        y: parent.height - Theme.p2;
+        width: parent.width;
+        height: Theme.p2;
+        background: root.selected ? Theme.accent-primary : Theme.transparent-color;
+    }
+    area := TouchArea {
+        clicked => { root.clicked(); }
+    }
+}
+
 export component CmValueField inherits Rectangle {
     in-out property <string> value: "";
     in property <bool> italic: false;

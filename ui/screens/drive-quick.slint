@@ -1,8 +1,9 @@
 import { Theme } from "../theme.slint";
-import { CmButton, CmTab, CmField, CmCheckBox, CmSlider, CmMenuItem, CmCircleButton, CmTooltip, CmPopupPanel, CmPresetBar, CmValueField } from "../components.slint";
+import { CmButton, CmTab, CmField, CmCheckBox, CmSlider, CmMenuItem, CmCircleButton, CmTooltip, CmPopupPanel, CmPresetBar, CmValueField, CmNavItem, CmMoreTab } from "../components.slint";
 
 export component DriveQuick inherits Rectangle {
     in-out property <int> active-mode: 0;
+    in-out property <int> active-section: 0;
     in-out property <int> open-popup: 0;
     in-out property <int> dialog-kind: 0;
     in-out property <string> driver-name: "Max Verstappen";
@@ -63,14 +64,14 @@ export component DriveQuick inherits Rectangle {
     CmTab { x: Theme.p96; y: Theme.p34; width: Theme.p52; height: Theme.p22; label: "CAREER"; muted: true; }
     CmTab { x: Theme.p154; y: Theme.p34; width: Theme.p100; height: Theme.p22; label: "CHAMPIONSHIPS"; muted: true; }
 
-    Text { x: Theme.p873; y: Theme.p8; text: "DRIVE"; color: Theme.text-primary; font-family: Theme.font-label; font-size: Theme.font-nav; font-weight: Theme.font-semibold; }
-    Text { x: Theme.p917; y: Theme.p8; text: "LAP TIMES"; color: Theme.text-muted; font-family: Theme.font-label; font-size: Theme.font-nav; }
-    Text { x: Theme.p982; y: Theme.p8; text: "RESULTS"; color: Theme.text-muted; font-family: Theme.font-label; font-size: Theme.font-nav; }
-    Text { x: Theme.p1038; y: Theme.p8; text: "MEDIA"; color: Theme.text-muted; font-family: Theme.font-label; font-size: Theme.font-nav; }
-    Text { x: Theme.p1085; y: Theme.p8; text: "CONTENT"; color: Theme.text-muted; font-family: Theme.font-label; font-size: Theme.font-nav; }
-    Text { x: Theme.p1148; y: Theme.p8; text: "SETTINGS"; color: Theme.text-muted; font-family: Theme.font-label; font-size: Theme.font-nav; }
-    Text { x: Theme.p1210; y: Theme.p8; text: "ABOUT"; color: Theme.text-muted; font-family: Theme.font-label; font-size: Theme.font-nav; }
-    Text { x: Theme.p1259; y: Theme.p8; text: "SWITCH TO FULL VERSION"; color: Theme.link-text; font-family: Theme.font-label; font-size: Theme.font-nav; font-weight: Theme.font-bold; }
+    CmNavItem { x: Theme.p873; y: Theme.p2; width: Theme.p40; height: Theme.p22; label: "DRIVE"; active: root.active-section == 0; clicked => { root.active-section = 0; } }
+    CmNavItem { x: Theme.p917; y: Theme.p2; width: Theme.p56; height: Theme.p22; label: "LAP TIMES"; active: root.active-section == 1; clicked => { root.active-section = 1; } }
+    CmNavItem { x: Theme.p982; y: Theme.p2; width: Theme.p50; height: Theme.p22; label: "RESULTS"; active: root.active-section == 2; clicked => { root.active-section = 2; } }
+    CmNavItem { x: Theme.p1038; y: Theme.p2; width: Theme.p42; height: Theme.p22; label: "MEDIA"; active: root.active-section == 3; clicked => { root.active-section = 3; } }
+    CmNavItem { x: Theme.p1085; y: Theme.p2; width: Theme.p56; height: Theme.p22; label: "CONTENT"; active: root.active-section == 4; clicked => { root.active-section = 4; } }
+    CmNavItem { x: Theme.p1148; y: Theme.p2; width: Theme.p56; height: Theme.p22; label: "SETTINGS"; active: root.active-section == 5; clicked => { root.active-section = 5; } }
+    CmNavItem { x: Theme.p1210; y: Theme.p2; width: Theme.p42; height: Theme.p22; label: "ABOUT"; active: root.active-section == 6; clicked => { root.active-section = 6; } }
+    CmNavItem { x: Theme.p1259; y: Theme.p2; width: Theme.p144; height: Theme.p22; label: "SWITCH TO FULL VERSION"; accent: true; clicked => { root.active-section = 7; } }
     // Three-line menu icon beside the native-looking window controls.
     Rectangle {
         x: Theme.p1440; y: Theme.p2; width: Theme.p24; height: Theme.p24;
@@ -151,7 +152,7 @@ export component DriveQuick inherits Rectangle {
     // Track preview card.
     Rectangle {
         x: Theme.p253; y: Theme.p84; width: Theme.p199; height: Theme.p120;
-        background: Theme.card-photo;
+        background: Theme.control;
         border-width: Theme.p1; border-color: Theme.card-border;
         track_area := TouchArea { x: Theme.p0; y: Theme.p0; width: parent.width; height: Theme.p96; }
         Rectangle { x: Theme.p0; y: Theme.p96; width: parent.width; height: Theme.p24; background: Theme.card-caption; }
@@ -211,7 +212,7 @@ export component DriveQuick inherits Rectangle {
     CmTab { x: Theme.p280; y: Theme.p266; width: Theme.p78; height: Theme.p26; label: "PRACTICE"; selected: root.active-mode == 0; clicked => { root.active-mode = 0; root.open-popup = 0; } }
     CmTab { x: Theme.p360; y: Theme.p266; width: Theme.p68; height: Theme.p26; label: "HOTLAP"; selected: root.active-mode == 1; clicked => { root.active-mode = 1; root.open-popup = 0; } }
     CmTab { x: Theme.p430; y: Theme.p266; width: Theme.p52; height: Theme.p26; label: "RACE"; selected: root.active-mode == 2; clicked => { root.active-mode = 2; root.open-popup = 0; } }
-    CmTab { x: Theme.p486; y: Theme.p266; width: Theme.p82; height: Theme.p26; label: "▣ MORE ▾"; clicked => { root.open-popup = root.open-popup == 13 ? 0 : 13; } }
+    CmMoreTab { x: Theme.p486; y: Theme.p266; width: Theme.p82; height: Theme.p26; selected: root.open-popup == 13 || root.selected-more-mode > 0; clicked => { root.open-popup = root.open-popup == 13 ? 0 : 13; } }
 
     if root.active-mode == 0: Rectangle {
         x: Theme.p284; y: Theme.p300; width: Theme.p1296; height: Theme.p300;
@@ -294,29 +295,29 @@ export component DriveQuick inherits Rectangle {
     }
 
     // Dropdowns and context menus.
-    if root.open-popup == 1: CmPopupPanel { x: Theme.p214; y: Theme.p205; width: Theme.p313; height: Theme.p362; title: "CAR OPTIONS"; }
-    if root.open-popup == 1: CmMenuItem { x: Theme.p215; y: Theme.p228; width: Theme.p311; height: Theme.p22; label: "Change car"; clicked => { root.dialog-kind = 2; root.open-popup = 0; } }
-    if root.open-popup == 1: CmMenuItem { x: Theme.p215; y: Theme.p250; width: Theme.p311; height: Theme.p22; label: "Change car to random"; shortcut: "Ctrl+Alt+1"; }
-    if root.open-popup == 1: CmMenuItem { x: Theme.p215; y: Theme.p272; width: Theme.p311; height: Theme.p22; label: "Change skin to random"; shortcut: "Ctrl+Alt+R"; }
-    if root.open-popup == 1: CmMenuItem { x: Theme.p215; y: Theme.p294; width: Theme.p311; height: Theme.p22; label: "Randomize everything"; shortcut: "Alt+R"; }
-    if root.open-popup == 1: Rectangle { x: Theme.p220; y: Theme.p319; width: Theme.p300; height: Theme.p1; background: Theme.menu-divider; }
-    if root.open-popup == 1: CmMenuItem { x: Theme.p215; y: Theme.p324; width: Theme.p311; height: Theme.p22; label: "Manage setups"; }
-    if root.open-popup == 1: CmMenuItem { x: Theme.p215; y: Theme.p346; width: Theme.p311; height: Theme.p22; label: "Manage skins"; }
-    if root.open-popup == 1: Rectangle { x: Theme.p220; y: Theme.p370; width: Theme.p300; height: Theme.p1; background: Theme.menu-divider; }
-    if root.open-popup == 1: CmMenuItem { x: Theme.p215; y: Theme.p375; width: Theme.p311; height: Theme.p22; label: "Open in showroom"; shortcut: "Alt"; }
-    if root.open-popup == 1: CmMenuItem { x: Theme.p215; y: Theme.p397; width: Theme.p311; height: Theme.p22; label: "Showroom presets"; }
-    if root.open-popup == 1: CmMenuItem { x: Theme.p215; y: Theme.p419; width: Theme.p311; height: Theme.p22; label: "Settings"; shortcut: "Shift"; }
-    if root.open-popup == 1: Rectangle { x: Theme.p220; y: Theme.p443; width: Theme.p300; height: Theme.p1; background: Theme.menu-divider; }
-    if root.open-popup == 1: CmMenuItem { x: Theme.p215; y: Theme.p448; width: Theme.p311; height: Theme.p22; label: "Open in Custom Showroom"; }
-    if root.open-popup == 1: CmMenuItem { x: Theme.p215; y: Theme.p470; width: Theme.p311; height: Theme.p22; label: "Custom showroom presets"; submenu: true; }
-    if root.open-popup == 1: Rectangle { x: Theme.p220; y: Theme.p494; width: Theme.p300; height: Theme.p1; background: Theme.menu-divider; }
-    if root.open-popup == 1: CmMenuItem { x: Theme.p215; y: Theme.p499; width: Theme.p311; height: Theme.p22; label: "Rating: ★★★★★"; }
-    if root.open-popup == 1: CmMenuItem { x: Theme.p215; y: Theme.p521; width: Theme.p311; height: Theme.p22; label: "Notes: None"; }
-    if root.open-popup == 1: CmMenuItem { x: Theme.p215; y: Theme.p573; width: Theme.p311; height: Theme.p22; label: "Reset rating"; }
-    if root.open-popup == 1: Rectangle { x: Theme.p220; y: Theme.p545; width: Theme.p300; height: Theme.p1; background: Theme.menu-divider; }
-    if root.open-popup == 1: CmMenuItem { x: Theme.p215; y: Theme.p550; width: Theme.p311; height: Theme.p22; label: "Open car in Content tab"; }
+    // Car context menu: order and row spacing match the supplied Content Manager reference.
+    if root.open-popup == 1: CmPopupPanel { x: Theme.p214; y: Theme.p205; width: Theme.p313; height: Theme.p370; title: ""; }
+    if root.open-popup == 1: CmMenuItem { x: Theme.p215; y: Theme.p206; width: Theme.p311; height: Theme.p22; label: "Change car"; clicked => { root.dialog-kind = 2; root.open-popup = 0; } }
+    if root.open-popup == 1: CmMenuItem { x: Theme.p215; y: Theme.p228; width: Theme.p311; height: Theme.p22; label: "Change car to random"; shortcut: "Ctrl+Alt+1"; }
+    if root.open-popup == 1: CmMenuItem { x: Theme.p215; y: Theme.p250; width: Theme.p311; height: Theme.p22; label: "Change skin to random"; shortcut: "Ctrl+Alt+R"; }
+    if root.open-popup == 1: CmMenuItem { x: Theme.p215; y: Theme.p272; width: Theme.p311; height: Theme.p22; label: "Randomize everything"; shortcut: "Alt+R"; }
+    if root.open-popup == 1: Rectangle { x: Theme.p220; y: Theme.p296; width: Theme.p300; height: Theme.p1; background: Theme.menu-divider; }
+    if root.open-popup == 1: CmMenuItem { x: Theme.p215; y: Theme.p300; width: Theme.p311; height: Theme.p22; label: "Manage setups"; }
+    if root.open-popup == 1: CmMenuItem { x: Theme.p215; y: Theme.p322; width: Theme.p311; height: Theme.p22; label: "Manage skins"; }
+    if root.open-popup == 1: Rectangle { x: Theme.p220; y: Theme.p346; width: Theme.p300; height: Theme.p1; background: Theme.menu-divider; }
+    if root.open-popup == 1: CmMenuItem { x: Theme.p215; y: Theme.p350; width: Theme.p311; height: Theme.p22; label: "Open in showroom"; shortcut: "Alt"; }
+    if root.open-popup == 1: CmMenuItem { x: Theme.p215; y: Theme.p372; width: Theme.p311; height: Theme.p22; label: "Showroom presets"; }
+    if root.open-popup == 1: CmMenuItem { x: Theme.p215; y: Theme.p394; width: Theme.p311; height: Theme.p22; label: "Settings"; shortcut: "Shift"; }
+    if root.open-popup == 1: Rectangle { x: Theme.p220; y: Theme.p418; width: Theme.p300; height: Theme.p1; background: Theme.menu-divider; }
+    if root.open-popup == 1: CmMenuItem { x: Theme.p215; y: Theme.p422; width: Theme.p311; height: Theme.p22; label: "Open in Custom Showroom"; }
+    if root.open-popup == 1: CmMenuItem { x: Theme.p215; y: Theme.p444; width: Theme.p311; height: Theme.p22; label: "Custom showroom presets"; submenu: true; }
+    if root.open-popup == 1: Rectangle { x: Theme.p220; y: Theme.p468; width: Theme.p300; height: Theme.p1; background: Theme.menu-divider; }
+    if root.open-popup == 1: CmMenuItem { x: Theme.p215; y: Theme.p472; width: Theme.p311; height: Theme.p22; label: "Rating: ★★★★★"; }
+    if root.open-popup == 1: CmMenuItem { x: Theme.p215; y: Theme.p494; width: Theme.p311; height: Theme.p22; label: "Notes: None"; }
+    if root.open-popup == 1: Rectangle { x: Theme.p220; y: Theme.p518; width: Theme.p300; height: Theme.p1; background: Theme.menu-divider; }
+    if root.open-popup == 1: CmMenuItem { x: Theme.p215; y: Theme.p522; width: Theme.p311; height: Theme.p22; label: "Open car in Content tab"; }
+    if root.open-popup == 1: CmMenuItem { x: Theme.p215; y: Theme.p544; width: Theme.p311; height: Theme.p22; label: "Folder"; }
 
-    
     if root.open-popup == 20: CmPopupPanel { x: Theme.p253; y: Theme.p205; width: Theme.p286; height: Theme.p143; title: "TRACK OPTIONS"; }
     if root.open-popup == 20: CmMenuItem { x: Theme.p254; y: Theme.p228; width: Theme.p284; height: Theme.p22; label: "Change track"; clicked => { root.open-popup = 0; } }
     if root.open-popup == 20: CmMenuItem { x: Theme.p254; y: Theme.p250; width: Theme.p284; height: Theme.p22; label: "Change layout"; clicked => { root.open-popup = 2; } }
