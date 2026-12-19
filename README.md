@@ -23,15 +23,17 @@ These are test notes, not hard runtime dependencies.
 - `ui/screens/drive-practice.slint`: Practice mockup.
 - `ui/screens/drive-race.slint`: Race mockup with opponent rows.
 - `ui/screens/drive-hotlap.slint`: Hotlap mockup with opponent rows.
-- `ui/main.slint`: fixed-size application shell, navigation, status bar and screen composition.
-- `src/main.rs`: renderer and screen selection only.
+- `ui/drive-header.slint`: shared car/track preview cards and time/weather/track controls.
+- `ui/drive-stats.slint`: best-lap, distance, preset and assist sidebar.
+- `ui/main.slint`: fixed-size 1600 × 739 application shell, horizontal navigation, renderer status and screen composition.
+- `src/main.rs`: renderer and screen selection only; Windows GUI subsystem (no console window).
 - `build.rs`: Slint compilation.
 
-The palette and layout are currently estimates. This is not yet a verified pixel match to Content Manager. The custom font is also not embedded yet; the current UI uses the host's Arial-compatible font fallback. This must be corrected before calling the portable single-file requirement complete.
+The dark palette is aligned to Content Manager's default resource colors. The layout is based on its Quick Drive XAML structure and available reference captures, but it is not a verified pixel match. Car and track preview images are still text placeholders; no external image sidecars are required. The custom font is also not embedded yet; the current UI uses the host's Arial-compatible font fallback. This must be corrected before calling the portable single-file requirement complete.
 
 ## Renderer comparison
 
-The executable includes Slint's software renderer and FemtoVG GPU renderer. Renderer selection is made at process startup (restart required):
+The executable includes Slint's software renderer and FemtoVG GPU renderer. The active renderer is shown in the header. Selection is made at process startup (restart required):
 
 ```powershell
 .gc-launcher.exe --renderer=software
@@ -72,6 +74,8 @@ The workflow runs a Linux compile check and builds the Windows x64 executable wi
 - The MSVC C runtime is requested statically for the Windows build.
 - Font embedding is configured, but the resulting executable still needs an artifact inspection and clean Windows/GameHub runtime test.
 - The Windows C runtime is statically linked with `crt-static`; other Windows system libraries remain OS dependencies.
+- The current Windows artifact contains only `gc-launcher.exe` (11,052,544 bytes in the first successful build); the embedded Roboto font is not a runtime sidecar.
+- Hotlap follows Content Manager's ghost-car controls; the original Hotlap page does not expose the same AI opponent grid as Race.
 - GitHub Actions and the public repository retain normal platform metadata and build logs.
 
 Roboto Regular is distributed under Apache License 2.0. Its license and copyright notice are in `assets/fonts/`.
