@@ -14,7 +14,7 @@ export component DriveRace inherits Rectangle {
         Text { x: Theme.card-padding; y: 48px; text: "Opponent"; color: Theme.text-secondary; font-size: Theme.font-sm; }
         Text { x: 500px; y: 48px; text: "Skill"; color: Theme.text-secondary; font-size: Theme.font-sm; }
         Text { x: 690px; y: 48px; text: "Aggression"; color: Theme.text-secondary; font-size: Theme.font-sm; }
-        for opponent in 0:12: Rectangle {
+        for opponent in 12: Rectangle {
             x: Theme.card-padding; y: 78px + opponent * 31px; width: 875px; height: 27px;
             background: opponent % 2 == 0 ? Theme.field : Theme.surface-raised;
             Text { x: Theme.gap-sm; text: opponent == 0 ? "ks_ferrari_488_gt3" : opponent == 1 ? "ks_porsche_911_gt3_r" : opponent == 2 ? "ks_lamborghini_huracan_gt3" : "Opponent"; color: Theme.text-primary; font-size: Theme.font-sm; vertical-alignment: center; }
