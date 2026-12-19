@@ -1,37 +1,64 @@
 import { Theme } from "../theme.slint";
-import { CmButton, CmTab, CmField, CmCheckBox } from "../components.slint";
+import { CmButton, CmTab, CmField, CmCheckBox, CmTickSlider } from "../components.slint";
+import { DriveHeader } from "../drive-header.slint";
+import { DriveStats } from "../drive-stats.slint";
 
 export component DriveHotlap inherits Rectangle {
     background: Theme.background;
-    Text { x: Theme.page-left; y: Theme.page-top; text: "Quick Drive"; color: Theme.text-primary; font-size: Theme.font-title; font-weight: Theme.font-weight-bold; }
-    CmTab { x: Theme.page-left; y: Theme.p86; width: Theme.p105; height: Theme.p36; label: "Practice"; }
-    CmTab { x: Theme.p130; y: Theme.p86; width: Theme.p105; height: Theme.p36; label: "Race"; }
-    CmTab { x: Theme.p235; y: Theme.p86; width: Theme.p105; height: Theme.p36; label: "Hotlap"; selected: true; }
+
+    DriveHeader { x: Theme.p0; y: Theme.p0; width: parent.width; height: Theme.p160; }
+    DriveStats { x: Theme.p0; y: Theme.p180; width: Theme.p180; height: parent.height - Theme.p230; }
+
+    CmTab { x: Theme.p200; y: Theme.p180; width: Theme.p86; height: Theme.p32; label: "Practice"; }
+    CmTab { x: Theme.p290; y: Theme.p180; width: Theme.p86; height: Theme.p32; label: "Hotlap"; selected: true; }
+    CmTab { x: Theme.p380; y: Theme.p180; width: Theme.p86; height: Theme.p32; label: "Time Attack"; }
+    CmTab { x: Theme.p470; y: Theme.p180; width: Theme.p86; height: Theme.p32; label: "Race"; }
+    CmTab { x: Theme.p560; y: Theme.p180; width: Theme.p86; height: Theme.p32; label: "Track Day"; }
+    CmTab { x: Theme.p650; y: Theme.p180; width: Theme.p86; height: Theme.p32; label: "Weekend"; }
+    CmTab { x: Theme.p740; y: Theme.p180; width: Theme.p86; height: Theme.p32; label: "Drift"; }
+    CmTab { x: Theme.p830; y: Theme.p180; width: Theme.p100; height: Theme.p32; label: "Drag Race"; }
+
     Rectangle {
-        x: Theme.page-left; y: Theme.p137; width: Theme.p925; height: Theme.p500;
-        background: Theme.surface; border-width: Theme.p1; border-color: Theme.border; border-radius: Theme.radius-sm;
-        Text { x: Theme.card-padding; y: Theme.card-padding; text: "HOTLAP OPPONENTS"; color: Theme.text-muted; font-size: Theme.font-xs; font-weight: Theme.font-weight-bold; }
-        Text { x: Theme.card-padding; y: Theme.p50; text: "Driver"; color: Theme.text-secondary; font-size: Theme.font-sm; }
-        Text { x: Theme.p510; y: Theme.p50; text: "Car"; color: Theme.text-secondary; font-size: Theme.font-sm; }
-        Text { x: Theme.p760; y: Theme.p50; text: "Best lap"; color: Theme.text-secondary; font-size: Theme.font-sm; }
-        for opponent in 10: Rectangle {
-            x: Theme.card-padding; y: Theme.p80 + opponent * Theme.p35; width: Theme.p875; height: Theme.p30;
-            background: Math.mod(opponent, 2) == 0 ? Theme.field : Theme.surface-raised;
-            Text { x: Theme.gap-sm; text: opponent == 0 ? "AI Driver 01" : opponent == 1 ? "AI Driver 02" : "AI Driver"; color: Theme.text-primary; font-size: Theme.font-sm; vertical-alignment: center; }
-            Text { x: Theme.p510; text: "GT3"; color: Theme.text-secondary; font-size: Theme.font-sm; vertical-alignment: center; }
-            Text { x: Theme.p760; text: "1:58.420"; color: Theme.text-secondary; font-size: Theme.font-sm; vertical-alignment: center; }
+        x: Theme.p200;
+        y: Theme.p220;
+        width: parent.width - Theme.p220;
+        height: parent.height - Theme.p280;
+        background: transparent;
+
+        CmCheckBox { x: Theme.p0; y: Theme.p10; width: Theme.p260; height: Theme.p24; label: "Penalties"; }
+        CmCheckBox { x: Theme.p0; y: Theme.p54; width: Theme.p260; height: Theme.p24; label: "Ghost car"; checked: true; }
+        CmCheckBox { x: Theme.p0; y: Theme.p98; width: Theme.p300; height: Theme.p24; label: "Do not record ghost car"; }
+
+        Text { x: Theme.p420; y: Theme.p10; text: "Ballast"; color: Theme.text-primary; font-size: Theme.font-sm; }
+        CmField { x: Theme.p420; y: Theme.p30; width: Theme.p100; height: Theme.control-height; value: "0 kg"; }
+        CmTickSlider { x: Theme.p530; y: Theme.p30; width: Theme.p260; height: Theme.p24; value: 0; }
+
+        Text { x: Theme.p420; y: Theme.p82; text: "Restrictor"; color: Theme.text-primary; font-size: Theme.font-sm; }
+        CmField { x: Theme.p420; y: Theme.p102; width: Theme.p100; height: Theme.control-height; value: "0%"; }
+        CmTickSlider { x: Theme.p530; y: Theme.p102; width: Theme.p260; height: Theme.p24; value: 0; }
+
+        Text { x: Theme.p420; y: Theme.p154; text: "Ghost car advantage"; color: Theme.text-primary; font-size: Theme.font-sm; }
+        CmField { x: Theme.p420; y: Theme.p174; width: Theme.p100; height: Theme.control-height; value: "0.00 s"; }
+        CmTickSlider { x: Theme.p530; y: Theme.p174; width: Theme.p260; height: Theme.p24; value: 0; }
+
+        Rectangle {
+            x: Theme.p850;
+            y: Theme.p0;
+            width: Theme.p240;
+            height: Theme.p220;
+            background: Theme.card-background;
+            border-width: Theme.p1;
+            border-color: Theme.border;
+            border-radius: Theme.radius-xs;
+            Text { x: Theme.gap-md; y: Theme.gap-md; text: "GHOST CAR"; color: Theme.text-muted; font-size: Theme.font-xs; font-weight: Theme.font-weight-bold; }
+            Text { x: Theme.gap-md; y: Theme.p42; text: "Personal best"; color: Theme.text-primary; font-size: Theme.font-sm; }
+            Text { x: Theme.gap-md; y: Theme.p72; text: "Last lap"; color: Theme.text-secondary; font-size: Theme.font-sm; }
+            Text { x: Theme.gap-md; y: Theme.p102; text: "No ghost selected"; color: Theme.text-muted; font-size: Theme.font-sm; }
         }
     }
-    Rectangle {
-        x: Theme.p970; y: Theme.p137; width: Theme.p385; height: Theme.p500;
-        background: Theme.surface; border-width: Theme.p1; border-color: Theme.border; border-radius: Theme.radius-sm;
-        Text { x: Theme.card-padding; y: Theme.card-padding; text: "HOTLAP SETTINGS"; color: Theme.text-muted; font-size: Theme.font-xs; font-weight: Theme.font-weight-bold; }
-        Text { x: Theme.card-padding; y: Theme.p54; text: "Opponents"; color: Theme.text-secondary; font-size: Theme.font-md; }
-        CmField { x: Theme.p150; y: Theme.p46; width: Theme.p200; height: Theme.control-height; value: "10"; }
-        Text { x: Theme.card-padding; y: Theme.p102; text: "Difficulty"; color: Theme.text-secondary; font-size: Theme.font-md; }
-        CmField { x: Theme.p150; y: Theme.p94; width: Theme.p200; height: Theme.control-height; value: "90%"; }
-        CmCheckBox { x: Theme.card-padding; y: Theme.p150; width: Theme.p330; height: Theme.p25; label: "Show opponents"; checked: true; }
-        CmCheckBox { x: Theme.card-padding; y: Theme.p182; width: Theme.p330; height: Theme.p25; label: "Record lap"; }
-    }
-    CmButton { x: Theme.p1150; y: Theme.p650; width: Theme.p205; height: Theme.p42; label: "HOTLAP"; primary: true; }
+
+    CmField { x: parent.width - Theme.p600; y: parent.height - Theme.p42; width: Theme.p240; height: Theme.p30; value: "Unsaved preset"; }
+    CmButton { x: parent.width - Theme.p340; y: parent.height - Theme.p42; width: Theme.p90; height: Theme.p36; label: "SHARE"; }
+    CmButton { x: parent.width - Theme.p240; y: parent.height - Theme.p42; width: Theme.p100; height: Theme.p36; label: "FIX CAR"; }
+    CmButton { x: parent.width - Theme.p130; y: parent.height - Theme.p42; width: Theme.p120; height: Theme.p36; label: "GO!"; primary: true; }
 }
