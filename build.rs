@@ -11,6 +11,8 @@ fn main() {
     let ui_font_dir = manifest_dir.join("ui/assets");
     let ui_font = ui_font_dir.join("Roboto-Regular.ttf");
     let ui_condensed_font = ui_font_dir.join("RobotoCondensed.ttf");
+    let background_source = manifest_dir.join("assets/ui/background.jpg");
+    let background_processed = ui_font_dir.join("background-blurred.jpg");
 
     println!("cargo:rerun-if-changed={}", encoded_font.display());
     println!(
@@ -51,6 +53,20 @@ fn main() {
     fs::write(&ui_font, font_bytes).expect("Could not materialize embedded Roboto font");
     fs::write(&ui_condensed_font, condensed_font_bytes)
         .expect("Could not materialize embedded Roboto Condensed font");
+
+    // Pre-process the Content Manager background so it works with the
+    // Slint software renderer under Wine/GameHub as well as on Windows.
+    let background_image =
+        image::open(&background_source).expect("Could not decode Content Manager background");
+    let background_image = background_image.resize_to_fill(
+        1600,
+        739,
+        image::imageops::FilterType::Lanczos3,
+    );
+    let background_image = background_image.blur(20.0);
+    background_image
+        .save_with_format(&background_processed, image::ImageFormat::Jpeg)
+        .expect("Could not generate the processed Content Manager background");
 
     let config = slint_build::CompilerConfiguration::new()
         .embed_resources(slint_build::EmbedResourcesKind::EmbedFiles);

@@ -38,19 +38,15 @@ export component DriveQuick inherits Rectangle {
     Image {
         x: Theme.p0; y: Theme.p0;
         width: parent.width; height: parent.height;
-        source: @image-url("../../assets/ui/background.jpg");
+        source: @image-url("../assets/background-blurred.jpg");
         image-fit: cover;
-    }
-    Rectangle {
-        x: Theme.p0; y: Theme.p0;
-        width: parent.width; height: parent.height;
-        background: Theme.background-overlay;
+        opacity: 0.22;
     }
 
     // Header: title, category tabs and navigation are aligned to the Content Manager layout.
     CmCircleButton {
-        x: Theme.p10; y: Theme.p7; glyph: "‹"; red: true;
-        width: Theme.p24; height: Theme.p24;
+        x: Theme.p10; y: Theme.p15; glyph: "‹"; red: true;
+        width: Theme.p22; height: Theme.p22;
     }
     Text {
         x: Theme.p44; y: Theme.p2;
@@ -135,21 +131,21 @@ export component DriveQuick inherits Rectangle {
         car_area := TouchArea { x: Theme.p0; y: Theme.p0; width: parent.width; height: Theme.p96; }
         Rectangle { x: Theme.p0; y: Theme.p96; width: parent.width; height: Theme.p24; background: Theme.card-caption; }
         Text { x: Theme.p5; y: Theme.p97; width: Theme.p178; text: "Red Bull RB21 S2"; color: Theme.text-primary; font-family: Theme.font-label; font-size: Theme.font-control; vertical-alignment: center; }
-        CmCircleButton { x: Theme.p184; y: Theme.p91; glyph: "⋮"; width: Theme.p24; height: Theme.p24; clicked => { root.open-popup = 1; } }
+        CmCircleButton { x: Theme.p191; y: Theme.p97; glyph: "⋮"; width: Theme.p24; height: Theme.p24; clicked => { root.open-popup = 1; } }
         if car_area.has-hover: Rectangle {
             x: Theme.p0; y: Theme.p0; width: parent.width; height: parent.height;
             background: Theme.photo-hover;
         }
         if car_area.has-hover: CmCircleButton {
-            x: Theme.p70; y: Theme.p28; glyph: "▣"; width: Theme.p62; height: Theme.p62;
+            x: Theme.p49; y: Theme.p30; glyph: "▣"; width: Theme.p62; height: Theme.p62;
             clicked => { root.dialog-kind = 2; root.open-popup = 0; }
         }
         if car_area.has-hover: CmCircleButton {
-            x: Theme.p150; y: Theme.p12; glyph: "↻"; width: Theme.p28; height: Theme.p28;
+            x: Theme.p123; y: Theme.p9; glyph: "↻"; width: Theme.p28; height: Theme.p28;
             clicked => { root.dialog-kind = 2; }
         }
         if car_area.has-hover: CmCircleButton {
-            x: Theme.p150; y: Theme.p78; glyph: "⚙"; width: Theme.p28; height: Theme.p28;
+            x: Theme.p123; y: Theme.p82; glyph: "⚙"; width: Theme.p28; height: Theme.p28;
             clicked => { root.open-popup = 1; }
         }
     }
@@ -162,15 +158,15 @@ export component DriveQuick inherits Rectangle {
         track_area := TouchArea { x: Theme.p0; y: Theme.p0; width: parent.width; height: Theme.p96; }
         Rectangle { x: Theme.p0; y: Theme.p96; width: parent.width; height: Theme.p24; background: Theme.card-caption; }
         Text { x: Theme.p5; y: Theme.p97; width: Theme.p164; text: "Nordschleife"; color: Theme.text-primary; font-family: Theme.font-label; font-size: Theme.font-control; vertical-alignment: center; }
-        CmCircleButton { x: Theme.p170; y: Theme.p91; glyph: "⋮"; width: Theme.p24; height: Theme.p24; clicked => { root.open-popup = 20; } }
+        CmCircleButton { x: Theme.p177; y: Theme.p97; glyph: "⋮"; width: Theme.p24; height: Theme.p24; clicked => { root.open-popup = 20; } }
         if track_area.has-hover: Rectangle { x: Theme.p0; y: Theme.p0; width: parent.width; height: parent.height; background: Theme.photo-hover; }
-        if track_area.has-hover: CmCircleButton { x: Theme.p44; y: Theme.p28; glyph: "☷"; width: Theme.p62; height: Theme.p62; clicked => { root.open-popup = 3; } }
-        if track_area.has-hover: CmCircleButton { x: Theme.p132; y: Theme.p44; glyph: "🔧"; width: Theme.p28; height: Theme.p28; clicked => { root.open-popup = 2; } }
+        if track_area.has-hover: CmCircleButton { x: Theme.p43; y: Theme.p29; glyph: "☷"; width: Theme.p62; height: Theme.p62; clicked => { root.open-popup = 3; } }
+        if track_area.has-hover: CmCircleButton { x: Theme.p129; y: Theme.p46; glyph: "⚙"; width: Theme.p28; height: Theme.p28; clicked => { root.open-popup = 2; } }
     }
     CmField { x: Theme.p40; y: Theme.p212; width: Theme.p193; height: Theme.p24; value: root.driver-name; clicked => { root.open-popup = root.open-popup == 3 ? 0 : 3; } }
     Rectangle { x: Theme.p20; y: Theme.p212; width: Theme.p20; height: Theme.p24; background: Theme.driver-number; Text { text: root.driver-name == "Yuki Tsunoda" ? "22" : "1"; color: Theme.text-primary; font-size: Theme.font-small; horizontal-alignment: center; vertical-alignment: center; } }
-    CmButton { x: Theme.p253; y: Theme.p212; width: Theme.p52; height: Theme.p24; label: "▤"; clicked => { root.open-popup = 2; } }
-    CmField { x: Theme.p313; y: Theme.p212; width: Theme.p139; height: Theme.p24; value: "No skins found"; disabled: true; }
+    CmButton { x: Theme.p253; y: Theme.p212; width: Theme.p44; height: Theme.p24; label: "▤"; clicked => { root.open-popup = 2; } }
+    CmField { x: Theme.p305; y: Theme.p212; width: Theme.p147; height: Theme.p24; value: "No skins found"; disabled: true; }
 
     // Left-side statistics and assists.
     Text { x: Theme.p20; y: Theme.p264; text: "Best lap:"; color: Theme.text-label; font-family: Theme.font-label; font-size: Theme.font-control; }
@@ -190,7 +186,7 @@ export component DriveQuick inherits Rectangle {
 
     // Conditions row.
     Text { x: Theme.p480; y: Theme.p96; text: root.real-conditions ? "Time: 05:29" : "Time: 12:00"; color: root.real-conditions ? Theme.text-disabled : Theme.text-label; font-family: Theme.font-label; font-size: Theme.font-control; }
-    CmSlider { x: Theme.p477; y: Theme.p116; width: Theme.p390; height: Theme.p22; value: 50; dense: true; disabled: root.real-conditions; }
+    CmSlider { x: Theme.p477; y: Theme.p110; width: Theme.p390; height: Theme.p22; value: 50; dense: true; disabled: root.real-conditions; }
     CmCircleButton { x: Theme.p855; y: Theme.p96; glyph: "⋮"; width: Theme.p20; height: Theme.p20; clicked => { root.open-popup = 7; } }
     CmCheckBox { x: Theme.p488; y: Theme.p178; width: Theme.p160; height: Theme.p22; label: "Real conditions"; checked <=> root.real-conditions; changed(value) => { if root.real-conditions { root.ideal-conditions = false; } } }
     CmCheckBox { x: Theme.p488; y: Theme.p207; width: Theme.p160; height: Theme.p22; label: "Ideal conditions"; checked <=> root.ideal-conditions; changed(value) => { if root.ideal-conditions { root.real-conditions = false; } } }
@@ -199,14 +195,14 @@ export component DriveQuick inherits Rectangle {
     Text { x: Theme.p881; y: Theme.p96; text: "Weather:"; color: Theme.text-label; font-family: Theme.font-label; font-size: Theme.font-control; }
     CmField { x: Theme.p881; y: Theme.p112; width: Theme.p399; height: Theme.p24; value: root.real-conditions ? "Overcast clouds" : root.weather-name; disabled: root.real-conditions; clicked => { root.open-popup = 9; } }
     Text { x: Theme.p881; y: Theme.p178; text: root.real-conditions ? "Temperature: 1.9 °C" : "Temperature: 12.0 °C"; color: root.real-conditions ? Theme.text-disabled : Theme.text-label; font-family: Theme.font-label; font-size: Theme.font-control; }
-    CmSlider { x: Theme.p885; y: Theme.p198; width: Theme.p390; height: Theme.p22; value: 42; disabled: root.real-conditions; }
+    CmSlider { x: Theme.p885; y: Theme.p194; width: Theme.p390; height: Theme.p22; value: 42; disabled: root.real-conditions; }
     CmCircleButton { x: Theme.p1135; y: Theme.p178; glyph: "⋮"; width: Theme.p20; height: Theme.p20; clicked => { root.open-popup = 10; } }
 
     Text { x: Theme.p1289; y: Theme.p96; text: "Track:"; color: Theme.text-label; font-family: Theme.font-label; font-size: Theme.font-control; }
     CmCircleButton { x: Theme.p1552; y: Theme.p94; glyph: "⋮"; width: Theme.p20; height: Theme.p20; clicked => { root.open-popup = 11; } }
     CmField { x: Theme.p1289; y: Theme.p112; width: Theme.p283; height: Theme.p24; value: root.track-state-name; italic: true; clicked => { root.open-popup = 12; } }
     Text { x: Theme.p1289; y: Theme.p172; text: "Wind: 10 km/h"; color: Theme.text-label; font-family: Theme.font-label; font-size: Theme.font-control; }
-    CmSlider { x: Theme.p1289; y: Theme.p191; width: Theme.p196; height: Theme.p22; value: 28; dense: true; }
+    CmSlider { x: Theme.p1289; y: Theme.p184; width: Theme.p196; height: Theme.p22; value: 28; dense: true; }
     Rectangle { x: Theme.p1506; y: Theme.p158; width: Theme.p64; height: Theme.p64; border-width: Theme.p1; border-color: Theme.compass-border; border-radius: Theme.p32; background: Theme.compass-background; }
     Text { x: Theme.p1530; y: Theme.p164; text: "N"; color: Theme.text-primary; font-size: Theme.font-small; horizontal-alignment: center; }
     Text { x: Theme.p1528; y: Theme.p184; text: "W"; color: Theme.text-muted; font-size: Theme.font-small; }
@@ -226,9 +222,9 @@ export component DriveQuick inherits Rectangle {
         Text { x: Theme.p5; y: Theme.p58; text: "Start from:"; color: Theme.text-label; font-family: Theme.font-label; font-size: Theme.font-control; }
         CmField { x: Theme.p0; y: Theme.p72; width: Theme.p633; height: Theme.p24; value: root.start-from; clicked => { root.open-popup = 14; } }
         Text { x: Theme.p653; y: Theme.p0; text: "Ballast: 24 kg"; color: Theme.text-label; font-family: Theme.font-label; font-size: Theme.font-control; }
-        CmSlider { x: Theme.p651; y: Theme.p25; width: Theme.p632; height: Theme.p22; value: 24; }
+        CmSlider { x: Theme.p651; y: Theme.p16; width: Theme.p632; height: Theme.p22; value: 24; }
         Text { x: Theme.p653; y: Theme.p58; text: "Restrictor: 0%"; color: Theme.text-label; font-family: Theme.font-label; font-size: Theme.font-control; }
-        CmSlider { x: Theme.p651; y: Theme.p82; width: Theme.p632; height: Theme.p22; value: 0; }
+        CmSlider { x: Theme.p651; y: Theme.p73; width: Theme.p632; height: Theme.p22; value: 0; }
     }
 
     if root.active-mode == 1: Rectangle {
@@ -238,29 +234,29 @@ export component DriveQuick inherits Rectangle {
         CmCheckBox { x: Theme.p5; y: Theme.p57; width: Theme.p200; height: Theme.p22; label: "Ghost car"; checked <=> root.ghost-car; }
         CmCheckBox { x: Theme.p5; y: Theme.p114; width: Theme.p240; height: Theme.p22; label: "Do not record ghost car"; disabled: !root.ghost-car; }
         Text { x: Theme.p653; y: Theme.p0; text: "Ballast: 0 kg"; color: Theme.text-label; font-family: Theme.font-label; font-size: Theme.font-control; }
-        CmSlider { x: Theme.p651; y: Theme.p20; width: Theme.p632; height: Theme.p22; value: 0; }
+        CmSlider { x: Theme.p651; y: Theme.p16; width: Theme.p632; height: Theme.p22; value: 0; }
         Text { x: Theme.p653; y: Theme.p57; text: "Restrictor: 0%"; color: Theme.text-label; font-family: Theme.font-label; font-size: Theme.font-control; }
-        CmSlider { x: Theme.p651; y: Theme.p82; width: Theme.p632; height: Theme.p22; value: 0; }
+        CmSlider { x: Theme.p651; y: Theme.p73; width: Theme.p632; height: Theme.p22; value: 0; }
         Text { x: Theme.p653; y: Theme.p114; text: "Ghost car advantage: 0.00 sec"; color: Theme.text-label; font-family: Theme.font-label; font-size: Theme.font-control; }
-        CmSlider { x: Theme.p651; y: Theme.p139; width: Theme.p632; height: Theme.p22; value: 0; disabled: !root.ghost-car; }
+        CmSlider { x: Theme.p651; y: Theme.p130; width: Theme.p632; height: Theme.p22; value: 0; disabled: !root.ghost-car; }
     }
 
     if root.active-mode == 2: Rectangle {
         x: Theme.p284; y: Theme.p300; width: Theme.p1296; height: Theme.p330;
         background: Theme.transparent-color;
         Text { x: Theme.p4; y: Theme.p0; text: "Race duration: 2 laps"; color: Theme.text-label; font-family: Theme.font-label; font-size: Theme.font-control; }
-        CmSlider { x: Theme.p0; y: Theme.p20; width: Theme.p455; height: Theme.p22; value: 18; no-ticks: true; }
+        CmSlider { x: Theme.p0; y: Theme.p16; width: Theme.p455; height: Theme.p22; value: 18; no-ticks: true; }
         Text { x: Theme.p477; y: Theme.p0; text: "Grid type:"; color: Theme.text-label; font-family: Theme.font-label; font-size: Theme.font-control; }
         CmField { x: Theme.p473; y: Theme.p16; width: Theme.p455; height: Theme.p24; value: root.grid-custom ? "Custom" : "Same car"; clicked => { root.grid-custom = !root.grid-custom; } }
         Text { x: Theme.p4; y: Theme.p78; text: "Opponents strength: 90±5%"; color: Theme.text-label; font-family: Theme.font-label; font-size: Theme.font-control; }
         CmCircleButton { x: Theme.p439; y: Theme.p74; glyph: "⋮"; width: Theme.p20; height: Theme.p20; clicked => { root.open-popup = 15; } }
-        CmSlider { x: Theme.p0; y: Theme.p98; width: Theme.p455; height: Theme.p22; value: 90; brackets: true; }
+        CmSlider { x: Theme.p0; y: Theme.p96; width: Theme.p455; height: Theme.p22; value: 90; brackets: true; }
         Text { x: Theme.p477; y: Theme.p78; text: "7 opponents"; color: Theme.text-label; font-family: Theme.font-label; font-size: Theme.font-control; }
-        CmSlider { x: Theme.p473; y: Theme.p98; width: Theme.p455; height: Theme.p22; value: 35; }
+        CmSlider { x: Theme.p473; y: Theme.p96; width: Theme.p455; height: Theme.p22; value: 35; }
         Text { x: Theme.p4; y: Theme.p158; text: "Opponents aggression: 0%"; color: Theme.text-label; font-family: Theme.font-label; font-size: Theme.font-control; }
-        CmSlider { x: Theme.p0; y: Theme.p178; width: Theme.p455; height: Theme.p22; value: 0; }
+        CmSlider { x: Theme.p0; y: Theme.p176; width: Theme.p455; height: Theme.p22; value: 0; }
         Text { x: Theme.p477; y: Theme.p158; text: "Starting position: Last"; color: Theme.text-label; font-family: Theme.font-label; font-size: Theme.font-control; }
-        CmSlider { x: Theme.p473; y: Theme.p178; width: Theme.p455; height: Theme.p22; value: 100; }
+        CmSlider { x: Theme.p473; y: Theme.p176; width: Theme.p455; height: Theme.p22; value: 100; }
         CmCheckBox { x: Theme.p8; y: Theme.p240; width: Theme.p180; height: Theme.p22; label: "Penalties"; checked: true; }
         Text { x: Theme.p477; y: Theme.p238; text: "Penalty for jump start"; color: Theme.text-label; font-family: Theme.font-label; font-size: Theme.font-control; }
         CmField { x: Theme.p473; y: Theme.p258; width: Theme.p455; height: Theme.p24; value: root.jump-penalty; clicked => { root.open-popup = 16; } }
