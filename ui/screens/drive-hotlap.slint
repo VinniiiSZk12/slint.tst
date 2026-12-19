@@ -41,19 +41,33 @@ export component DriveHotlap inherits Rectangle {
         CmField { x: Theme.p420; y: Theme.p174; width: Theme.p100; height: Theme.control-height; value: "0.00 s"; }
         CmTickSlider { x: Theme.p530; y: Theme.p174; width: Theme.p260; height: Theme.p24; value: 0; }
 
+        // TODO: this opponent/ghost list is an intentional extension requested for this launcher.
+        // The original Content Manager Hotlap mode focuses on ghost laps rather than a Race-style AI grid.
         Rectangle {
             x: Theme.p850;
             y: Theme.p0;
-            width: Theme.p240;
-            height: Theme.p220;
+            width: Theme.p300;
+            height: Theme.p320;
             background: Theme.card-background;
             border-width: Theme.p1;
             border-color: Theme.border;
             border-radius: Theme.radius-xs;
-            Text { x: Theme.gap-md; y: Theme.gap-md; text: "GHOST CAR"; color: Theme.text-muted; font-size: Theme.font-xs; font-weight: Theme.font-weight-bold; }
+
+            Text { x: Theme.gap-md; y: Theme.gap-md; text: "OPPONENTS / GHOSTS"; color: Theme.text-muted; font-size: Theme.font-xs; font-weight: Theme.font-weight-bold; }
             Text { x: Theme.gap-md; y: Theme.p42; text: "Personal best"; color: Theme.text-primary; font-size: Theme.font-sm; }
-            Text { x: Theme.gap-md; y: Theme.p72; text: "Last lap"; color: Theme.text-secondary; font-size: Theme.font-sm; }
-            Text { x: Theme.gap-md; y: Theme.p102; text: "No ghost selected"; color: Theme.text-muted; font-size: Theme.font-sm; }
+            Text { x: Theme.p210; y: Theme.p42; text: "1:57.905"; color: Theme.text-secondary; font-size: Theme.font-sm; }
+            Text { x: Theme.gap-md; y: Theme.p70; text: "AI Ghost 01"; color: Theme.text-secondary; font-size: Theme.font-sm; }
+            Text { x: Theme.p210; y: Theme.p70; text: "1:58.420"; color: Theme.text-secondary; font-size: Theme.font-sm; }
+            Text { x: Theme.gap-md; y: Theme.p98; text: "AI Ghost 02"; color: Theme.text-secondary; font-size: Theme.font-sm; }
+            Text { x: Theme.p210; y: Theme.p98; text: "1:59.180"; color: Theme.text-secondary; font-size: Theme.font-sm; }
+            Text { x: Theme.gap-md; y: Theme.p126; text: "AI Ghost 03"; color: Theme.text-secondary; font-size: Theme.font-sm; }
+            Text { x: Theme.p210; y: Theme.p126; text: "2:00.011"; color: Theme.text-secondary; font-size: Theme.font-sm; }
+            Text { x: Theme.gap-md; y: Theme.p154; text: "AI Ghost 04"; color: Theme.text-secondary; font-size: Theme.font-sm; }
+            Text { x: Theme.p210; y: Theme.p154; text: "2:00.742"; color: Theme.text-secondary; font-size: Theme.font-sm; }
+            Rectangle { x: Theme.gap-sm; y: Theme.p190; width: Theme.p280; height: Theme.p1; background: Theme.divider; }
+            Text { x: Theme.gap-md; y: Theme.p206; text: "GHOST CAR"; color: Theme.text-muted; font-size: Theme.font-xs; font-weight: Theme.font-weight-bold; }
+            Text { x: Theme.gap-md; y: Theme.p236; text: "Selected: Personal best"; color: Theme.text-primary; font-size: Theme.font-sm; }
+            Text { x: Theme.gap-md; y: Theme.p264; text: "Last lap: 1:59.772"; color: Theme.text-secondary; font-size: Theme.font-sm; }
         }
     }
 
