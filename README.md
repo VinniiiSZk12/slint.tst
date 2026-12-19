@@ -36,8 +36,8 @@ The dark palette is aligned to Content Manager's default resource colors. The la
 The executable includes Slint's software renderer and FemtoVG GPU renderer. The active renderer is shown in the header. Selection is made at process startup (restart required):
 
 ```powershell
-\\.\\gc-launcher.exe --renderer=software
-\\.\\gc-launcher.exe --renderer=femtovg
+.\\gc-launcher.exe --renderer=software
+.\\gc-launcher.exe --renderer=femtovg
 ```
 
 FemtoVG uses OpenGL. If the GameHub translation layer does not expose a compatible OpenGL implementation, that mode may fail to start; software remains the baseline.
@@ -45,9 +45,9 @@ FemtoVG uses OpenGL. If the GameHub translation layer does not expose a compatib
 Select a visual mode at startup:
 
 ```powershell
-\\.\\gc-launcher.exe --mode=practice
-\\.\\gc-launcher.exe --mode=race
-\\.\\gc-launcher.exe --mode=hotlap
+.\\gc-launcher.exe --mode=practice
+.\\gc-launcher.exe --mode=race
+.\\gc-launcher.exe --mode=hotlap
 ```
 
 ## Build locally
