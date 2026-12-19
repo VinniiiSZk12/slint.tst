@@ -146,16 +146,16 @@ export component DriveQuick inherits Rectangle {
     CmSlider { x: Theme.p768; y: Theme.p198; width: Theme.p272; height: Theme.p22; value: 42; disabled: root.real-conditions; }
     CmCircleButton { x: Theme.p1018; y: Theme.p178; glyph: "⋮"; width: Theme.p20; height: Theme.p20; clicked => { root.open-popup = 10; } }
 
-    Text { x: Theme.p1055; y: Theme.p96; text: "Track:"; color: Theme.text-label; font-family: Theme.font-label; font-size: Theme.font-control; }
-    CmCircleButton { x: Theme.p1318; y: Theme.p94; glyph: "⋮"; width: Theme.p20; height: Theme.p20; clicked => { root.open-popup = 11; } }
-    CmField { x: Theme.p1055; y: Theme.p112; width: Theme.p283; height: Theme.p24; value: root.track-state-name; italic: true; clicked => { root.open-popup = 12; } }
-    Text { x: Theme.p1055; y: Theme.p172; text: "Wind: 10 km/h"; color: Theme.text-label; font-family: Theme.font-label; font-size: Theme.font-control; }
-    CmSlider { x: Theme.p1055; y: Theme.p191; width: Theme.p196; height: Theme.p22; value: 28; dense: true; }
-    Rectangle { x: Theme.p1272; y: Theme.p158; width: Theme.p64; height: Theme.p64; border-width: Theme.p1; border-color: Theme.compass-border; border-radius: Theme.p32; background: Theme.compass-background; }
-    Text { x: Theme.p1296; y: Theme.p164; text: "N"; color: Theme.text-primary; font-size: Theme.font-small; horizontal-alignment: center; }
-    Text { x: Theme.p1294; y: Theme.p184; text: "W"; color: Theme.text-muted; font-size: Theme.font-small; }
-    Text { x: Theme.p1308; y: Theme.p184; text: "E"; color: Theme.text-muted; font-size: Theme.font-small; }
-    Rectangle { x: Theme.p1304; y: Theme.p174; width: Theme.p5; height: Theme.p5; border-radius: Theme.p3; background: Theme.slider-thumb; }
+    Text { x: Theme.p1289; y: Theme.p96; text: "Track:"; color: Theme.text-label; font-family: Theme.font-label; font-size: Theme.font-control; }
+    CmCircleButton { x: Theme.p1552; y: Theme.p94; glyph: "⋮"; width: Theme.p20; height: Theme.p20; clicked => { root.open-popup = 11; } }
+    CmField { x: Theme.p1289; y: Theme.p112; width: Theme.p283; height: Theme.p24; value: root.track-state-name; italic: true; clicked => { root.open-popup = 12; } }
+    Text { x: Theme.p1289; y: Theme.p172; text: "Wind: 10 km/h"; color: Theme.text-label; font-family: Theme.font-label; font-size: Theme.font-control; }
+    CmSlider { x: Theme.p1289; y: Theme.p191; width: Theme.p196; height: Theme.p22; value: 28; dense: true; }
+    Rectangle { x: Theme.p1506; y: Theme.p158; width: Theme.p64; height: Theme.p64; border-width: Theme.p1; border-color: Theme.compass-border; border-radius: Theme.p32; background: Theme.compass-background; }
+    Text { x: Theme.p1530; y: Theme.p164; text: "N"; color: Theme.text-primary; font-size: Theme.font-small; horizontal-alignment: center; }
+    Text { x: Theme.p1528; y: Theme.p184; text: "W"; color: Theme.text-muted; font-size: Theme.font-small; }
+    Text { x: Theme.p1542; y: Theme.p184; text: "E"; color: Theme.text-muted; font-size: Theme.font-small; }
+    Rectangle { x: Theme.p1538; y: Theme.p174; width: Theme.p5; height: Theme.p5; border-radius: Theme.p3; background: Theme.slider-thumb; }
 
     // Mode tabs and mode-specific settings.
     CmTab { x: Theme.p280; y: Theme.p266; width: Theme.p78; height: Theme.p26; label: "PRACTICE"; selected: root.active-mode == 0; clicked => { root.active-mode = 0; root.open-popup = 0; } }
@@ -169,10 +169,10 @@ export component DriveQuick inherits Rectangle {
         CmCheckBox { x: Theme.p5; y: Theme.p0; width: Theme.p200; height: Theme.p22; label: "Penalties"; checked: true; }
         Text { x: Theme.p5; y: Theme.p58; text: "Start from:"; color: Theme.text-label; font-family: Theme.font-label; font-size: Theme.font-control; }
         CmField { x: Theme.p0; y: Theme.p78; width: Theme.p516; height: Theme.p24; value: root.start-from; clicked => { root.open-popup = 14; } }
-        Text { x: Theme.p536; y: Theme.p0; text: "Ballast: 24 kg"; color: Theme.text-label; font-family: Theme.font-label; font-size: Theme.font-control; }
-        CmSlider { x: Theme.p534; y: Theme.p20; width: Theme.p514; height: Theme.p22; value: 24; }
-        Text { x: Theme.p536; y: Theme.p58; text: "Restrictor: 0%"; color: Theme.text-label; font-family: Theme.font-label; font-size: Theme.font-control; }
-        CmSlider { x: Theme.p534; y: Theme.p78; width: Theme.p514; height: Theme.p22; value: 0; }
+        Text { x: Theme.p770; y: Theme.p0; text: "Ballast: 24 kg"; color: Theme.text-label; font-family: Theme.font-label; font-size: Theme.font-control; }
+        CmSlider { x: Theme.p768; y: Theme.p20; width: Theme.p514; height: Theme.p22; value: 24; }
+        Text { x: Theme.p770; y: Theme.p58; text: "Restrictor: 0%"; color: Theme.text-label; font-family: Theme.font-label; font-size: Theme.font-control; }
+        CmSlider { x: Theme.p768; y: Theme.p78; width: Theme.p514; height: Theme.p22; value: 0; }
     }
 
     if root.active-mode == 1: Rectangle {
@@ -182,11 +182,11 @@ export component DriveQuick inherits Rectangle {
         CmCheckBox { x: Theme.p5; y: Theme.p57; width: Theme.p200; height: Theme.p22; label: "Ghost car"; checked <=> root.ghost-car; }
         CmCheckBox { x: Theme.p5; y: Theme.p114; width: Theme.p240; height: Theme.p22; label: "Do not record ghost car"; disabled: !root.ghost-car; }
         Text { x: Theme.p536; y: Theme.p0; text: "Ballast: 0 kg"; color: Theme.text-label; font-family: Theme.font-label; font-size: Theme.font-control; }
-        CmSlider { x: Theme.p534; y: Theme.p20; width: Theme.p514; height: Theme.p22; value: 0; }
-        Text { x: Theme.p536; y: Theme.p57; text: "Restrictor: 0%"; color: Theme.text-label; font-family: Theme.font-label; font-size: Theme.font-control; }
-        CmSlider { x: Theme.p534; y: Theme.p77; width: Theme.p514; height: Theme.p22; value: 0; }
-        Text { x: Theme.p536; y: Theme.p114; text: "Ghost car advantage: 0.00 sec"; color: Theme.text-label; font-family: Theme.font-label; font-size: Theme.font-control; }
-        CmSlider { x: Theme.p534; y: Theme.p134; width: Theme.p514; height: Theme.p22; value: 0; disabled: !root.ghost-car; }
+        CmSlider { x: Theme.p768; y: Theme.p20; width: Theme.p514; height: Theme.p22; value: 0; }
+        Text { x: Theme.p770; y: Theme.p57; text: "Restrictor: 0%"; color: Theme.text-label; font-family: Theme.font-label; font-size: Theme.font-control; }
+        CmSlider { x: Theme.p768; y: Theme.p77; width: Theme.p514; height: Theme.p22; value: 0; }
+        Text { x: Theme.p770; y: Theme.p114; text: "Ghost car advantage: 0.00 sec"; color: Theme.text-label; font-family: Theme.font-label; font-size: Theme.font-control; }
+        CmSlider { x: Theme.p768; y: Theme.p134; width: Theme.p514; height: Theme.p22; value: 0; disabled: !root.ghost-car; }
     }
 
     if root.active-mode == 2: Rectangle {
@@ -210,7 +210,7 @@ export component DriveQuick inherits Rectangle {
         CmField { x: Theme.p356; y: Theme.p258; width: Theme.p338; height: Theme.p24; value: root.jump-penalty; clicked => { root.open-popup = 16; } }
 
         Rectangle {
-            x: Theme.p708; y: Theme.p0; width: Theme.p348; height: Theme.p288;
+            x: Theme.p942; y: Theme.p0; width: Theme.p354; height: Theme.p288;
             background: Theme.panel-glass;
             border-width: Theme.p1; border-color: Theme.panel-border;
             Text { x: Theme.p8; y: Theme.p4; text: root.grid-custom ? "Opponents:" : "Candidates:"; color: Theme.text-primary; font-family: Theme.font-label; font-size: Theme.font-control; font-weight: Theme.font-semibold; }
@@ -227,10 +227,10 @@ export component DriveQuick inherits Rectangle {
     }
 
     // Shared bottom preset/action strip.
-    CmField { x: Theme.p870; y: Theme.p692; width: Theme.p193; height: Theme.p26; value: root.preset-name; italic: true; clicked => { root.open-popup = 18; } }
-    CmButton { x: Theme.p1068; y: Theme.p692; width: Theme.p102; height: Theme.p26; label: root.saved-feedback ? "Saved" : "Save preset"; clicked => { root.saved-feedback = !root.saved-feedback; } }
-    CmButton { x: Theme.p1175; y: Theme.p692; width: Theme.p88; height: Theme.p26; label: "Share link"; clicked => { root.saved-feedback = false; } }
-    CmButton { x: Theme.p1268; y: Theme.p692; width: Theme.p78; height: Theme.p26; label: "⚙ Go!"; primary: true; clicked => { root.saved-feedback = false; } }
+    CmField { x: Theme.p1104; y: Theme.p692; width: Theme.p193; height: Theme.p26; value: root.preset-name; italic: true; clicked => { root.open-popup = 18; } }
+    CmButton { x: Theme.p1302; y: Theme.p692; width: Theme.p102; height: Theme.p26; label: root.saved-feedback ? "Saved" : "Save preset"; clicked => { root.saved-feedback = !root.saved-feedback; } }
+    CmButton { x: Theme.p1409; y: Theme.p692; width: Theme.p88; height: Theme.p26; label: "Share link"; clicked => { root.saved-feedback = false; } }
+    CmButton { x: Theme.p1502; y: Theme.p692; width: Theme.p78; height: Theme.p26; label: "⚙ Go!"; primary: true; clicked => { root.saved-feedback = false; } }
 
     // Dropdowns and context menus.
     if root.open-popup == 1: CmPopupPanel { x: Theme.p214; y: Theme.p205; width: Theme.p313; height: Theme.p362; title: "CAR OPTIONS"; }
@@ -363,32 +363,32 @@ export component DriveQuick inherits Rectangle {
 
     if root.open-popup == 21: CmTooltip { x: Theme.p260; y: Theme.p422; width: Theme.p295; height: Theme.p152; message: "ASSISTS\nABS: Factory  |  TC: Factory\nStability control: 0%\nDamage: 100%\nTyre wear: 100%\nFuel consumption: 100%"; }
 
-    if root.open-popup == 18: CmPopupPanel { x: Theme.p870; y: Theme.p588; width: Theme.p193; height: Theme.p96; title: "PRESETS"; }
-    if root.open-popup == 18: CmMenuItem { x: Theme.p871; y: Theme.p611; width: Theme.p191; height: Theme.p22; label: "Unsaved preset"; selected: true; clicked => { root.open-popup = 0; } }
-    if root.open-popup == 18: CmMenuItem { x: Theme.p871; y: Theme.p633; width: Theme.p191; height: Theme.p22; label: "Default"; clicked => { root.preset-name = "Default"; root.open-popup = 0; } }
+    if root.open-popup == 18: CmPopupPanel { x: Theme.p1104; y: Theme.p588; width: Theme.p193; height: Theme.p96; title: "PRESETS"; }
+    if root.open-popup == 18: CmMenuItem { x: Theme.p1105; y: Theme.p611; width: Theme.p191; height: Theme.p22; label: "Unsaved preset"; selected: true; clicked => { root.open-popup = 0; } }
+    if root.open-popup == 18: CmMenuItem { x: Theme.p1105; y: Theme.p633; width: Theme.p191; height: Theme.p22; label: "Default"; clicked => { root.preset-name = "Default"; root.open-popup = 0; } }
 
     // Hamburger menu.
-    if root.open-popup == 19: CmPopupPanel { x: Theme.p947; y: Theme.p28; width: Theme.p418; height: Theme.p453; title: "CONTENT MANAGER"; }
-    if root.open-popup == 19: CmMenuItem { x: Theme.p948; y: Theme.p52; width: Theme.p416; height: Theme.p22; label: "Download something..."; shortcut: "Ctrl+V"; }
-    if root.open-popup == 19: CmMenuItem { x: Theme.p948; y: Theme.p74; width: Theme.p416; height: Theme.p22; label: "Install from a file..."; }
+    if root.open-popup == 19: CmPopupPanel { x: Theme.p1181; y: Theme.p28; width: Theme.p418; height: Theme.p453; title: "CONTENT MANAGER"; }
+    if root.open-popup == 19: CmMenuItem { x: Theme.p1182; y: Theme.p52; width: Theme.p416; height: Theme.p22; label: "Download something..."; shortcut: "Ctrl+V"; }
+    if root.open-popup == 19: CmMenuItem { x: Theme.p1182; y: Theme.p74; width: Theme.p416; height: Theme.p22; label: "Install from a file..."; }
     if root.open-popup == 19: Rectangle { x: Theme.p958; y: Theme.p98; width: Theme.p390; height: Theme.p1; background: Theme.menu-divider; }
-    if root.open-popup == 19: CmMenuItem { x: Theme.p948; y: Theme.p103; width: Theme.p416; height: Theme.p22; label: "Drive"; shortcut: "F1"; selected: true; }
-    if root.open-popup == 19: CmMenuItem { x: Theme.p948; y: Theme.p125; width: Theme.p416; height: Theme.p22; label: "Lap times"; shortcut: "F2"; }
-    if root.open-popup == 19: CmMenuItem { x: Theme.p948; y: Theme.p147; width: Theme.p416; height: Theme.p22; label: "Results"; shortcut: "F3"; }
-    if root.open-popup == 19: CmMenuItem { x: Theme.p948; y: Theme.p169; width: Theme.p416; height: Theme.p22; label: "Media"; shortcut: "F4"; }
+    if root.open-popup == 19: CmMenuItem { x: Theme.p1182; y: Theme.p103; width: Theme.p416; height: Theme.p22; label: "Drive"; shortcut: "F1"; selected: true; }
+    if root.open-popup == 19: CmMenuItem { x: Theme.p1182; y: Theme.p125; width: Theme.p416; height: Theme.p22; label: "Lap times"; shortcut: "F2"; }
+    if root.open-popup == 19: CmMenuItem { x: Theme.p1182; y: Theme.p147; width: Theme.p416; height: Theme.p22; label: "Results"; shortcut: "F3"; }
+    if root.open-popup == 19: CmMenuItem { x: Theme.p1182; y: Theme.p169; width: Theme.p416; height: Theme.p22; label: "Media"; shortcut: "F4"; }
     if root.open-popup == 19: Rectangle { x: Theme.p958; y: Theme.p193; width: Theme.p390; height: Theme.p1; background: Theme.menu-divider; }
-    if root.open-popup == 19: CmMenuItem { x: Theme.p948; y: Theme.p198; width: Theme.p416; height: Theme.p22; label: "Content"; shortcut: "Ctrl+F1"; }
-    if root.open-popup == 19: CmMenuItem { x: Theme.p948; y: Theme.p220; width: Theme.p416; height: Theme.p22; label: "Server"; shortcut: "Ctrl+F2"; disabled: true; }
+    if root.open-popup == 19: CmMenuItem { x: Theme.p1182; y: Theme.p198; width: Theme.p416; height: Theme.p22; label: "Content"; shortcut: "Ctrl+F1"; }
+    if root.open-popup == 19: CmMenuItem { x: Theme.p1182; y: Theme.p220; width: Theme.p416; height: Theme.p22; label: "Server"; shortcut: "Ctrl+F2"; disabled: true; }
     if root.open-popup == 19: Rectangle { x: Theme.p958; y: Theme.p244; width: Theme.p390; height: Theme.p1; background: Theme.menu-divider; }
-    if root.open-popup == 19: CmMenuItem { x: Theme.p948; y: Theme.p249; width: Theme.p416; height: Theme.p22; label: "CM settings"; shortcut: "Alt+F1"; }
-    if root.open-popup == 19: CmMenuItem { x: Theme.p948; y: Theme.p271; width: Theme.p416; height: Theme.p22; label: "AC settings"; shortcut: "Alt+F2"; }
-    if root.open-popup == 19: CmMenuItem { x: Theme.p948; y: Theme.p293; width: Theme.p416; height: Theme.p22; label: "CSP settings"; shortcut: "Alt+F3"; }
-    if root.open-popup == 19: CmMenuItem { x: Theme.p948; y: Theme.p315; width: Theme.p416; height: Theme.p22; label: "About Content Manager"; }
+    if root.open-popup == 19: CmMenuItem { x: Theme.p1182; y: Theme.p249; width: Theme.p416; height: Theme.p22; label: "CM settings"; shortcut: "Alt+F1"; }
+    if root.open-popup == 19: CmMenuItem { x: Theme.p1182; y: Theme.p271; width: Theme.p416; height: Theme.p22; label: "AC settings"; shortcut: "Alt+F2"; }
+    if root.open-popup == 19: CmMenuItem { x: Theme.p1182; y: Theme.p293; width: Theme.p416; height: Theme.p22; label: "CSP settings"; shortcut: "Alt+F3"; }
+    if root.open-popup == 19: CmMenuItem { x: Theme.p1182; y: Theme.p315; width: Theme.p416; height: Theme.p22; label: "About Content Manager"; }
     if root.open-popup == 19: Rectangle { x: Theme.p958; y: Theme.p339; width: Theme.p390; height: Theme.p1; background: Theme.menu-divider; }
-    if root.open-popup == 19: Text { x: Theme.p960; y: Theme.p345; text: "Downloads:"; color: Theme.text-muted; font-size: Theme.font-small; font-weight: Theme.font-semibold; }
-    if root.open-popup == 19: CmMenuItem { x: Theme.p948; y: Theme.p362; width: Theme.p416; height: Theme.p22; label: "No active downloads"; disabled: true; }
-    if root.open-popup == 19: Text { x: Theme.p960; y: Theme.p390; text: "Found 1 update for mods:"; color: Theme.text-muted; font-size: Theme.font-small; }
-    if root.open-popup == 19: CmMenuItem { x: Theme.p948; y: Theme.p408; width: Theme.p416; height: Theme.p22; label: "Extended Controls"; }
+    if root.open-popup == 19: Text { x: Theme.p1194; y: Theme.p345; text: "Downloads:"; color: Theme.text-muted; font-size: Theme.font-small; font-weight: Theme.font-semibold; }
+    if root.open-popup == 19: CmMenuItem { x: Theme.p1182; y: Theme.p362; width: Theme.p416; height: Theme.p22; label: "No active downloads"; disabled: true; }
+    if root.open-popup == 19: Text { x: Theme.p1194; y: Theme.p390; text: "Found 1 update for mods:"; color: Theme.text-muted; font-size: Theme.font-small; }
+    if root.open-popup == 19: CmMenuItem { x: Theme.p1182; y: Theme.p408; width: Theme.p416; height: Theme.p22; label: "Extended Controls"; }
     if root.open-popup == 19: CmButton { x: Theme.p1210; y: Theme.p445; width: Theme.p140; height: Theme.p24; label: "Install all"; primary: true; }
 
     // Large overlay dialogs: Assist preset editor.

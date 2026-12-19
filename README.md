@@ -20,12 +20,12 @@ A tela foi reorganizada em um único componente de estado visual: `ui/screens/dr
 
 ## Imagens
 
-Os três arquivos de `assets/ui` são ilustrações sintéticas temporárias:
-- `background.jpg`: fundo escuro de pista.
-- `car-preview.jpg`: silhueta genérica de carro.
-- `track-preview.jpg`: mapa estilizado de circuito.
+Os arquivos de `assets/ui` são recursos locais embutidos:
+- `background.jpg`: fundo sintético temporário; ainda não reproduz com precisão o fundo fotográfico do Content Manager.
+- `car-preview.jpg`: recorte do carro visível nas capturas de referência fornecidas nesta conversa.
+- `track-preview.jpg`: recorte do mapa de Nordschleife visível nas capturas de referência fornecidas nesta conversa.
 
-Não são capturas nem assets oficiais do Content Manager. Para paridade visual real, esses três recursos ainda precisam ser substituídos por imagens equivalentes licenciadas/fornecidas para o projeto.
+Os dois previews foram derivados das imagens fornecidas pelo usuário, não extraídos dos arquivos internos do Content Manager. O fundo continua provisório.
 
 ## Ambiente-alvo de teste
 
