@@ -29,7 +29,7 @@ These are test notes, not hard runtime dependencies.
 - `src/main.rs`: renderer and screen selection only; Windows GUI subsystem (no console window).
 - `build.rs`: Slint compilation.
 
-The dark palette is aligned to Content Manager's default resource colors. The layout is based on its Quick Drive XAML structure and available reference captures, but it is not a verified pixel match. Car and track preview images are still text placeholders; no external image sidecars are required. The custom font is also not embedded yet; the current UI uses the host's Arial-compatible font fallback. This must be corrected before calling the portable single-file requirement complete.
+The dark palette is aligned to Content Manager's default resource colors. The layout is based on its Quick Drive XAML structure and available reference captures, but it is not a verified pixel match. Car and track preview images are still text placeholders; no external image sidecars are required. Roboto Regular is imported by the Slint UI and embedded into the executable through `EmbedFiles`; the build script materializes the source font only inside the build workspace.
 
 ## Renderer comparison
 
@@ -72,9 +72,9 @@ The workflow runs a Linux compile check and builds the Windows x64 executable wi
 - No .NET, egui, Steam integration, installer, or companion service.
 - No telemetry, analytics, crash uploads, cloud sync, or runtime network calls are implemented.
 - The MSVC C runtime is requested statically for the Windows build.
-- Font embedding is configured, but the resulting executable still needs an artifact inspection and clean Windows/GameHub runtime test.
+- Roboto Regular is referenced by the Slint source and embedded into the executable using `EmbedFiles`; the build workspace materializes the source font temporarily.
 - The Windows C runtime is statically linked with `crt-static`; other Windows system libraries remain OS dependencies.
-- The current Windows artifact contains only `gc-launcher.exe` (11,052,544 bytes in the first successful build); the embedded Roboto font is not a runtime sidecar.
+- The Windows artifact contains only `gc-launcher.exe`; the font is not a runtime sidecar.
 - Hotlap follows Content Manager's ghost-car controls; the original Hotlap page does not expose the same AI opponent grid as Race.
 - GitHub Actions and the public repository retain normal platform metadata and build logs.
 
