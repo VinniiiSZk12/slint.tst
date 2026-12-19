@@ -29,7 +29,7 @@ export component MainWindow inherits Window {
             text: "CONTENT MANAGER";
             color: Theme.text-primary;
             font-size: Theme.font-md;
-            font-weight: 700;
+            font-weight: Theme.font-weight-bold;
             vertical-alignment: center;
         }
         Text {
@@ -57,7 +57,7 @@ export component MainWindow inherits Window {
         height: parent.height - Theme.topbar-height - Theme.footer-height;
         background: Theme.sidebar;
 
-        Text { x: Theme.p18; y: Theme.p20; text: "DRIVE"; color: Theme.text-muted; font-size: Theme.font-xs; font-weight: 700; }
+        Text { x: Theme.p18; y: Theme.p20; text: "DRIVE"; color: Theme.text-muted; font-size: Theme.font-xs; font-weight: Theme.font-weight-bold; }
         Rectangle { x: Theme.p8; y: Theme.p43; width: Theme.p180; height: Theme.p32; background: Theme.selected; border-radius: Theme.radius-xs; }
         Rectangle { x: Theme.p8; y: Theme.p43; width: Theme.p3; height: Theme.p32; background: Theme.accent; }
         Text { x: Theme.p22; y: Theme.p43; text: "Quick Drive"; color: Theme.text-primary; font-size: Theme.font-md; vertical-alignment: center; }
@@ -65,17 +65,17 @@ export component MainWindow inherits Window {
         Text { x: Theme.p22; y: Theme.p116; text: "Hotlap"; color: Theme.text-secondary; font-size: Theme.font-md; vertical-alignment: center; }
 
         Rectangle { x: Theme.p16; y: Theme.p158; width: Theme.p164; height: Theme.p1; background: Theme.divider; }
-        Text { x: Theme.p18; y: Theme.p176; text: "CONTENT"; color: Theme.text-muted; font-size: Theme.font-xs; font-weight: 700; }
+        Text { x: Theme.p18; y: Theme.p176; text: "CONTENT"; color: Theme.text-muted; font-size: Theme.font-xs; font-weight: Theme.font-weight-bold; }
         Text { x: Theme.p22; y: Theme.p204; text: "Cars"; color: Theme.text-secondary; font-size: Theme.font-md; }
         Text { x: Theme.p22; y: Theme.p236; text: "Tracks"; color: Theme.text-secondary; font-size: Theme.font-md; }
         Text { x: Theme.p22; y: Theme.p268; text: "Weather"; color: Theme.text-secondary; font-size: Theme.font-md; }
 
         Rectangle { x: Theme.p16; y: Theme.p310; width: Theme.p164; height: Theme.p1; background: Theme.divider; }
-        Text { x: Theme.p18; y: Theme.p328; text: "SETTINGS"; color: Theme.text-muted; font-size: Theme.font-xs; font-weight: 700; }
+        Text { x: Theme.p18; y: Theme.p328; text: "SETTINGS"; color: Theme.text-muted; font-size: Theme.font-xs; font-weight: Theme.font-weight-bold; }
         Text { x: Theme.p22; y: Theme.p356; text: "Settings"; color: Theme.text-secondary; font-size: Theme.font-md; }
 
         Rectangle { x: Theme.p16; y: Theme.p390; width: Theme.p164; height: Theme.p1; background: Theme.divider; }
-        Text { x: Theme.p18; y: Theme.p410; text: "MORE"; color: Theme.text-muted; font-size: Theme.font-xs; font-weight: 700; }
+        Text { x: Theme.p18; y: Theme.p410; text: "MORE"; color: Theme.text-muted; font-size: Theme.font-xs; font-weight: Theme.font-weight-bold; }
         Text { x: Theme.p22; y: Theme.p438; text: "Content"; color: Theme.text-secondary; font-size: Theme.font-md; vertical-alignment: center; }
         Text { x: Theme.p22; y: Theme.p470; text: "Tools"; color: Theme.text-secondary; font-size: Theme.font-md; vertical-alignment: center; }
     }
