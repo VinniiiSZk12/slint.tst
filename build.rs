@@ -13,7 +13,10 @@ fn main() {
     let ui_condensed_font = ui_font_dir.join("RobotoCondensed.ttf");
 
     println!("cargo:rerun-if-changed={}", encoded_font.display());
-    println!("cargo:rerun-if-changed={}", encoded_condensed_font.display());
+    println!(
+        "cargo:rerun-if-changed={}",
+        encoded_condensed_font.display()
+    );
     for source in [
         "ui/main.slint",
         "ui/theme.slint",
