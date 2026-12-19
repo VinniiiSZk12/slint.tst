@@ -95,7 +95,7 @@ export component CmNavItem inherits Rectangle {
     in property <bool> accent: false;
     callback clicked();
 
-    background: area.has-hover ? Theme.control-hover : Theme.transparent-color;
+    background: Theme.transparent-color;
 
     Text {
         width: parent.width;
@@ -410,7 +410,7 @@ export component CmCircleButton inherits Rectangle {
     callback clicked();
     width: Theme.p24;
     height: Theme.p24;
-    border-radius: Theme.p12;
+    border-radius: root.width / 2;
     border-width: Theme.p1;
     border-color: root.red ? Theme.accent-hover : Theme.text-secondary;
     background: area.has-hover ? Theme.control-hover : Theme.control;
