@@ -70,7 +70,10 @@ The workflow runs a Linux compile check and builds the Windows x64 executable wi
 - No .NET, egui, Steam integration, installer, or companion service.
 - No telemetry, analytics, crash uploads, cloud sync, or runtime network calls are implemented.
 - The MSVC C runtime is requested statically for the Windows build.
-- A single-file build is not yet fully verified: embedded fonts/resources and a clean Windows/GameHub runtime test remain outstanding.
+- Font embedding is configured, but the resulting executable still needs an artifact inspection and clean Windows/GameHub runtime test.
+- The Windows C runtime is statically linked with `crt-static`; other Windows system libraries remain OS dependencies.
 - GitHub Actions and the public repository retain normal platform metadata and build logs.
+
+Roboto Regular is distributed under Apache License 2.0. Its license and copyright notice are in `assets/fonts/`.
 
 See [PRIVACY.md](PRIVACY.md) and [SECURITY.md](SECURITY.md). Requirements are not proof of completed audits.
