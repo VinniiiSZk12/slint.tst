@@ -108,7 +108,7 @@ export component CmTickSlider inherits Rectangle {
         background: Theme.accent;
         border-radius: 2px;
     }
-    for tick in 0:11: Rectangle {
+    for tick in 11: Rectangle {
         x: parent.width * tick / 10 - 1px;
         y: (parent.height - 10px) / 2;
         width: 1px;
