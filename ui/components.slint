@@ -23,7 +23,7 @@ export component CmTab inherits Rectangle {
     border-width: Theme.p0;
     Rectangle {
         height: Theme.p2;
-        y: parent.height - height;
+        y: parent.height - self.height;
         width: parent.width;
         background: parent.selected ? Theme.accent : transparent;
     }
@@ -73,7 +73,7 @@ export component CmCheckBox inherits Rectangle {
         border-radius: Theme.radius-xs;
         background: parent.checked ? Theme.accent : Theme.field;
         Text {
-            text: parent.parent.checked ? "✓" : "";
+            text: root.checked ? "✓" : "";
             color: Theme.white;
             font-size: Theme.font-xs;
             horizontal-alignment: center;
