@@ -14,31 +14,31 @@ export component MainWindow inherits Window {
 
     // Top application bar.
     Rectangle {
-        x: 0px; y: 0px; width: parent.width; height: Theme.topbar-height;
+        x: Theme.p0; y: Theme.p0; width: parent.width; height: Theme.topbar-height;
         background: Theme.header;
-        Text { x: 15px; y: 0px; text: "CONTENT MANAGER"; color: Theme.text-primary; font-size: Theme.font-md; font-weight: 700; vertical-alignment: center; }
-        Text { x: parent.width - 310px; y: 0px; text: "GC LAUNCHER  |  SLINT TEST"; color: Theme.text-muted; font-size: Theme.font-xs; vertical-alignment: center; }
+        Text { x: Theme.p15; y: Theme.p0; text: "CONTENT MANAGER"; color: Theme.text-primary; font-size: Theme.font-md; font-weight: 700; vertical-alignment: center; }
+        Text { x: parent.width - Theme.p310; y: Theme.p0; text: "GC LAUNCHER  |  SLINT TEST"; color: Theme.text-muted; font-size: Theme.font-xs; vertical-alignment: center; }
     }
 
     // Left navigation.
     Rectangle {
-        x: 0px; y: Theme.topbar-height; width: Theme.sidebar-width;
+        x: Theme.p0; y: Theme.topbar-height; width: Theme.sidebar-width;
         height: parent.height - Theme.topbar-height - Theme.footer-height;
         background: Theme.sidebar;
-        Text { x: 18px; y: 20px; text: "DRIVE"; color: Theme.text-muted; font-size: Theme.font-xs; font-weight: 700; }
-        Rectangle { x: 8px; y: 43px; width: 180px; height: 32px; background: Theme.selected; border-radius: Theme.radius-xs; }
-        Rectangle { x: 8px; y: 43px; width: 3px; height: 32px; background: Theme.accent; }
-        Text { x: 22px; y: 43px; text: "Quick Drive"; color: Theme.text-primary; font-size: Theme.font-md; vertical-alignment: center; }
-        Text { x: 22px; y: 84px; text: "Race"; color: Theme.text-secondary; font-size: Theme.font-md; vertical-alignment: center; }
-        Text { x: 22px; y: 116px; text: "Hotlap"; color: Theme.text-secondary; font-size: Theme.font-md; vertical-alignment: center; }
-        Rectangle { x: 16px; y: 158px; width: 164px; height: 1px; background: Theme.divider; }
-        Text { x: 18px; y: 176px; text: "CONTENT"; color: Theme.text-muted; font-size: Theme.font-xs; font-weight: 700; }
-        Text { x: 22px; y: 204px; text: "Cars"; color: Theme.text-secondary; font-size: Theme.font-md; }
-        Text { x: 22px; y: 236px; text: "Tracks"; color: Theme.text-secondary; font-size: Theme.font-md; }
-        Text { x: 22px; y: 268px; text: "Weather"; color: Theme.text-secondary; font-size: Theme.font-md; }
-        Rectangle { x: 16px; y: 310px; width: 164px; height: 1px; background: Theme.divider; }
-        Text { x: 18px; y: 328px; text: "SETTINGS"; color: Theme.text-muted; font-size: Theme.font-xs; font-weight: 700; }
-        Text { x: 22px; y: 356px; text: "Settings"; color: Theme.text-secondary; font-size: Theme.font-md; }
+        Text { x: Theme.p18; y: Theme.p20; text: "DRIVE"; color: Theme.text-muted; font-size: Theme.font-xs; font-weight: 700; }
+        Rectangle { x: Theme.p8; y: Theme.p43; width: Theme.p180; height: Theme.p32; background: Theme.selected; border-radius: Theme.radius-xs; }
+        Rectangle { x: Theme.p8; y: Theme.p43; width: Theme.p3; height: Theme.p32; background: Theme.accent; }
+        Text { x: Theme.p22; y: Theme.p43; text: "Quick Drive"; color: Theme.text-primary; font-size: Theme.font-md; vertical-alignment: center; }
+        Text { x: Theme.p22; y: Theme.p84; text: "Race"; color: Theme.text-secondary; font-size: Theme.font-md; vertical-alignment: center; }
+        Text { x: Theme.p22; y: Theme.p116; text: "Hotlap"; color: Theme.text-secondary; font-size: Theme.font-md; vertical-alignment: center; }
+        Rectangle { x: Theme.p16; y: Theme.p158; width: Theme.p164; height: Theme.p1; background: Theme.divider; }
+        Text { x: Theme.p18; y: Theme.p176; text: "CONTENT"; color: Theme.text-muted; font-size: Theme.font-xs; font-weight: 700; }
+        Text { x: Theme.p22; y: Theme.p204; text: "Cars"; color: Theme.text-secondary; font-size: Theme.font-md; }
+        Text { x: Theme.p22; y: Theme.p236; text: "Tracks"; color: Theme.text-secondary; font-size: Theme.font-md; }
+        Text { x: Theme.p22; y: Theme.p268; text: "Weather"; color: Theme.text-secondary; font-size: Theme.font-md; }
+        Rectangle { x: Theme.p16; y: Theme.p310; width: Theme.p164; height: Theme.p1; background: Theme.divider; }
+        Text { x: Theme.p18; y: Theme.p328; text: "SETTINGS"; color: Theme.text-muted; font-size: Theme.font-xs; font-weight: 700; }
+        Text { x: Theme.p22; y: Theme.p356; text: "Settings"; color: Theme.text-secondary; font-size: Theme.font-md; }
     }
 
     // Main Drive surface.
@@ -51,11 +51,11 @@ export component MainWindow inherits Window {
 
     // Footer / status strip.
     Rectangle {
-        x: 0px; y: parent.height - Theme.footer-height;
+        x: Theme.p0; y: parent.height - Theme.footer-height;
         width: parent.width; height: Theme.footer-height;
         background: Theme.footer;
-        Rectangle { x: 0px; y: 0px; width: parent.width; height: 1px; background: Theme.border; }
-        Text { x: 12px; y: 0px; text: "Assetto Corsa"; color: Theme.text-muted; font-size: Theme.font-xs; vertical-alignment: center; }
-        Text { x: parent.width - 220px; y: 0px; text: "Renderer: SOFTWARE"; color: Theme.text-muted; font-size: Theme.font-xs; vertical-alignment: center; }
+        Rectangle { x: Theme.p0; y: Theme.p0; width: parent.width; height: Theme.p1; background: Theme.border; }
+        Text { x: Theme.p12; y: Theme.p0; text: "Assetto Corsa"; color: Theme.text-muted; font-size: Theme.font-xs; vertical-alignment: center; }
+        Text { x: parent.width - Theme.p220; y: Theme.p0; text: "Renderer: SOFTWARE"; color: Theme.text-muted; font-size: Theme.font-xs; vertical-alignment: center; }
     }
 }
