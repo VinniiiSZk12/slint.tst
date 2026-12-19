@@ -383,8 +383,9 @@ export component CmMenuItem inherits Rectangle {
     in property <bool> disabled: false;
     in property <bool> submenu: false;
     out property <bool> hovered: area.has-hover;
+    out property <bool> activated: false;
     callback clicked();
-    background: area.has-hover ? Theme.menu-hover : (root.selected ? Theme.menu-selected : Theme.menu-background);
+    background: area.has-hover ? Theme.menu-hover : ((root.selected || root.activated) ? Theme.menu-selected : Theme.menu-background);
     Text {
         x: Theme.p8;
         width: parent.width - Theme.p16 - Theme.p56;
@@ -415,7 +416,10 @@ export component CmMenuItem inherits Rectangle {
     }
     area := TouchArea {
         enabled: !root.disabled;
-        clicked => { root.clicked(); }
+        clicked => {
+            root.activated = true;
+            root.clicked();
+        }
     }
 }
 
