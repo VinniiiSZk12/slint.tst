@@ -2,6 +2,7 @@ import { Theme } from "theme.slint";
 import { DrivePractice } from "screens/drive-practice.slint";
 import { DriveRace } from "screens/drive-race.slint";
 import { DriveHotlap } from "screens/drive-hotlap.slint";
+import { CmMoreMenu, CmOverflowMenu } from "menus.slint";
 
 export component MainWindow inherits Window {
     title: "GC Launcher";
@@ -21,6 +22,7 @@ export component MainWindow inherits Window {
         background: Theme.header;
         Text { x: Theme.p15; y: Theme.p0; text: "CONTENT MANAGER"; color: Theme.text-primary; font-size: Theme.font-md; font-weight: 700; vertical-alignment: center; }
         Text { x: parent.width - Theme.p310; y: Theme.p0; text: "GC LAUNCHER  |  SLINT TEST"; color: Theme.text-muted; font-size: Theme.font-xs; vertical-alignment: center; }
+        Text { x: parent.width - Theme.p24; y: Theme.p0; text: "⋮"; color: Theme.text-secondary; font-size: Theme.font-lg; vertical-alignment: center; }
     }
 
     // Left navigation.
@@ -64,7 +66,7 @@ export component MainWindow inherits Window {
         height: parent.height - Theme.topbar-height - Theme.footer-height;
     }
 
-    // Footer / status strip.
+    // Popup layers are present but remain closed in this visual-only milestone.\n    CmMoreMenu { x: parent.width - Theme.p260 - Theme.p10; y: Theme.topbar-height; opened: false; }\n    CmOverflowMenu { x: parent.width - Theme.p230 - Theme.p10; y: Theme.topbar-height + Theme.p20; opened: false; }\n\n    // Footer / status strip.
     Rectangle {
         x: Theme.p0; y: parent.height - Theme.footer-height;
         width: parent.width; height: Theme.footer-height;
