@@ -1,5 +1,7 @@
 import { Theme } from "theme.slint";
 import { DrivePractice } from "screens/drive-practice.slint";
+import { DriveRace } from "screens/drive-race.slint";
+import { DriveHotlap } from "screens/drive-hotlap.slint";
 
 export component MainWindow inherits Window {
     title: "GC Launcher";
@@ -11,6 +13,7 @@ export component MainWindow inherits Window {
     max-height: Theme.window-height;
     background: Theme.background;
     default-font-family: "Arial";
+    in-out property <int> active-mode: 0; // 0 Practice, 1 Race, 2 Hotlap
 
     // Top application bar.
     Rectangle {
@@ -42,7 +45,19 @@ export component MainWindow inherits Window {
     }
 
     // Main Drive surface.
-    DrivePractice {
+    if root.active-mode == 0: DrivePractice {
+        x: Theme.sidebar-width;
+        y: Theme.topbar-height;
+        width: parent.width - Theme.sidebar-width;
+        height: parent.height - Theme.topbar-height - Theme.footer-height;
+    }
+    if root.active-mode == 1: DriveRace {
+        x: Theme.sidebar-width;
+        y: Theme.topbar-height;
+        width: parent.width - Theme.sidebar-width;
+        height: parent.height - Theme.topbar-height - Theme.footer-height;
+    }
+    if root.active-mode == 2: DriveHotlap {
         x: Theme.sidebar-width;
         y: Theme.topbar-height;
         width: parent.width - Theme.sidebar-width;
