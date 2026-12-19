@@ -2,6 +2,7 @@ import { Theme } from "theme.slint";
 
 export component CmButton inherits Rectangle {
     in property <string> label: "";
+    in property <string> icon: "";
     in property <bool> primary: false;
     in property <bool> disabled: false;
     in-out property <bool> selected: false;
@@ -10,7 +11,21 @@ export component CmButton inherits Rectangle {
     border-width: Theme.p1;
     border-color: root.primary ? Theme.go-border : (root.selected ? Theme.accent-primary : Theme.control-border);
     background: root.disabled ? Theme.control-disabled : (area.pressed ? Theme.control-pressed : (area.has-hover ? Theme.control-hover : (root.primary ? Theme.go-background : Theme.control)));
+    if root.icon != "": Text {
+        x: Theme.p6;
+        width: Theme.p14;
+        height: parent.height;
+        text: root.icon;
+        color: root.disabled ? Theme.text-disabled : (root.primary ? Theme.go-text : Theme.text-primary);
+        font-family: Theme.font-label;
+        font-size: Theme.font-control;
+        horizontal-alignment: center;
+        vertical-alignment: center;
+    }
     Text {
+        x: root.icon == "" ? Theme.p0 : Theme.p20;
+        width: parent.width - (root.icon == "" ? Theme.p0 : Theme.p20);
+        height: parent.height;
         text: root.label;
         color: root.disabled ? Theme.text-disabled : (root.primary ? Theme.go-text : Theme.text-primary);
         font-family: Theme.font-label;

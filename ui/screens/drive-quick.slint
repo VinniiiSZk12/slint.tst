@@ -79,16 +79,11 @@ export component DriveQuick inherits Rectangle {
     CmNavItem { x: Theme.p1259; y: Theme.p2; width: Theme.p144; height: Theme.p22; label: "SWITCH TO FULL VERSION"; accent: true; clicked => { root.active-section = 7; } }
     // Three-line menu icon beside the native-looking window controls.
     Rectangle {
-        x: Theme.p1440; y: Theme.p2; width: Theme.p28; height: Theme.p24;
+        x: Theme.p1440; y: Theme.p2; width: Theme.p24; height: Theme.p24;
         background: hamburger-area.has-hover ? Theme.control-hover : Theme.transparent-color;
-        Rectangle { x: Theme.p4; y: Theme.p6; width: Theme.p11; height: Theme.p1; background: Theme.text-primary; }
-        Rectangle { x: Theme.p4; y: Theme.p11; width: Theme.p11; height: Theme.p1; background: Theme.text-primary; }
-        Rectangle { x: Theme.p4; y: Theme.p16; width: Theme.p11; height: Theme.p1; background: Theme.text-primary; }
-        Text {
-            x: Theme.p15; y: Theme.p1; width: Theme.p12; height: Theme.p18;
-            text: "↑"; color: Theme.go-text; font-size: Theme.font-small;
-            horizontal-alignment: center; vertical-alignment: center;
-        }
+        Rectangle { x: Theme.p5; y: Theme.p6; width: Theme.p14; height: Theme.p1; background: Theme.text-primary; }
+        Rectangle { x: Theme.p5; y: Theme.p11; width: Theme.p14; height: Theme.p1; background: Theme.text-primary; }
+        Rectangle { x: Theme.p5; y: Theme.p16; width: Theme.p14; height: Theme.p1; background: Theme.text-primary; }
         hamburger-area := TouchArea {
             clicked => { root.open-popup = root.open-popup == 19 ? 0 : 19; }
         }
@@ -503,7 +498,8 @@ export component DriveQuick inherits Rectangle {
     if root.open-popup == 19: CmMenuItem { x: Theme.p1182; y: Theme.p362 - Theme.popup-title-height; width: Theme.p416; height: Theme.p22; label: "No active downloads"; disabled: true; }
     if root.open-popup == 19: Text { x: Theme.p1194; y: Theme.p390 - Theme.popup-title-height; text: "Found 1 update for mods:"; color: Theme.text-muted; font-size: Theme.font-small; }
     if root.open-popup == 19: CmMenuItem { x: Theme.p1182; y: Theme.p408 - Theme.popup-title-height; width: Theme.p416; height: Theme.p22; label: "Extended Controls"; }
-    if root.open-popup == 19: CmButton { x: Theme.p1210; y: Theme.p445 - Theme.popup-title-height; width: Theme.p140; height: Theme.p24; label: "Install all"; primary: true; }
+    if root.open-popup == 19: Text { x: Theme.window-width - Theme.p30; y: Theme.p386; width: Theme.p16; height: Theme.p22; text: "↑"; color: Theme.go-text; font-family: Theme.font-label; font-size: Theme.font-control; horizontal-alignment: center; vertical-alignment: center; }
+    if root.open-popup == 19: CmButton { x: Theme.window-width - Theme.p156; y: Theme.p445 - Theme.popup-title-height; width: Theme.p140; height: Theme.p24; label: "Install all"; icon: "↓"; primary: true; }
 
     // Large overlay dialogs: Assist preset editor.
     if root.dialog-kind == 1: CmPopupPanel { x: Theme.p245; y: Theme.p43; width: Theme.p510; height: Theme.p412; title: ""; }

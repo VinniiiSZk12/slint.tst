@@ -14,7 +14,7 @@ base64 = "=0.22.1"
 slint-build = "=1.19.1"
 
 [profile.release]
-lto = true
-codegen-units = 1
+lto = "thin"
+codegen-units = 8
 strip = true
 panic = "abort"
