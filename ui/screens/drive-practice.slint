@@ -14,7 +14,7 @@ export component DrivePractice inherits Rectangle {
     }
     Text {
         x: Theme.page-left;
-        y: Theme.page-top + 34px;
+        y: Theme.page-top + Theme.p34;
         text: "PRACTICE";
         color: Theme.text-muted;
         font-size: Theme.font-xs;
@@ -22,92 +22,92 @@ export component DrivePractice inherits Rectangle {
     }
 
     // Mode selector row.
-    CmTab { x: Theme.page-left; y: 86px; width: 105px; height: 36px; label: "Practice"; selected: true; }
-    CmTab { x: 130px; y: 86px; width: 105px; height: 36px; label: "Race"; }
-    CmTab { x: 235px; y: 86px; width: 105px; height: 36px; label: "Hotlap"; }
+    CmTab { x: Theme.page-left; y: Theme.p86; width: Theme.p105; height: Theme.p36; label: "Practice"; selected: true; }
+    CmTab { x: Theme.p130; y: Theme.p86; width: Theme.p105; height: Theme.p36; label: "Race"; }
+    CmTab { x: Theme.p235; y: Theme.p86; width: Theme.p105; height: Theme.p36; label: "Hotlap"; }
 
     // Main two-column quick-drive layout.
     Rectangle {
         x: Theme.page-left;
-        y: 137px;
-        width: 925px;
-        height: 500px;
+        y: Theme.p137;
+        width: Theme.p925;
+        height: Theme.p500;
         background: Theme.surface;
-        border-width: 1px;
+        border-width: Theme.p1;
         border-color: Theme.border;
         border-radius: Theme.radius-sm;
 
         Text { x: Theme.card-padding; y: Theme.card-padding; text: "CAR"; color: Theme.text-muted; font-size: Theme.font-xs; font-weight: 700; }
         Rectangle {
             x: Theme.card-padding;
-            y: 42px;
-            width: 425px;
-            height: 210px;
-            background: #1c1e21;
-            border-width: 1px;
+            y: Theme.p42;
+            width: Theme.p425;
+            height: Theme.p210;
+            background: Theme.card-image-background;
+            border-width: Theme.p1;
             border-color: Theme.border;
             border-radius: Theme.radius-xs;
             Text { x: Theme.gap-md; y: Theme.gap-md; text: "BMW M3 E30"; color: Theme.text-primary; font-size: Theme.font-xl; }
-            Text { x: Theme.gap-md; y: 46px; text: "Choose car"; color: Theme.text-muted; font-size: Theme.font-sm; }
-            Text { x: Theme.gap-md; y: 170px; text: "SELECT CAR   ›"; color: Theme.accent; font-size: Theme.font-sm; font-weight: 700; }
+            Text { x: Theme.gap-md; y: Theme.p46; text: "Choose car"; color: Theme.text-muted; font-size: Theme.font-sm; }
+            Text { x: Theme.gap-md; y: Theme.p170; text: "SELECT CAR   ›"; color: Theme.accent; font-size: Theme.font-sm; font-weight: 700; }
         }
 
-        Text { x: 465px; y: Theme.card-padding; text: "TRACK"; color: Theme.text-muted; font-size: Theme.font-xs; font-weight: 700; }
+        Text { x: Theme.p465; y: Theme.card-padding; text: "TRACK"; color: Theme.text-muted; font-size: Theme.font-xs; font-weight: 700; }
         Rectangle {
-            x: 465px;
-            y: 42px;
-            width: 442px;
-            height: 210px;
-            background: #1c1e21;
-            border-width: 1px;
+            x: Theme.p465;
+            y: Theme.p42;
+            width: Theme.p442;
+            height: Theme.p210;
+            background: Theme.card-image-background;
+            border-width: Theme.p1;
             border-color: Theme.border;
             border-radius: Theme.radius-xs;
             Text { x: Theme.gap-md; y: Theme.gap-md; text: "ks_nurburgring"; color: Theme.text-primary; font-size: Theme.font-xl; }
-            Text { x: Theme.gap-md; y: 46px; text: "Nordschleife"; color: Theme.text-muted; font-size: Theme.font-sm; }
-            Text { x: Theme.gap-md; y: 170px; text: "SELECT TRACK   ›"; color: Theme.accent; font-size: Theme.font-sm; font-weight: 700; }
+            Text { x: Theme.gap-md; y: Theme.p46; text: "Nordschleife"; color: Theme.text-muted; font-size: Theme.font-sm; }
+            Text { x: Theme.gap-md; y: Theme.p170; text: "SELECT TRACK   ›"; color: Theme.accent; font-size: Theme.font-sm; font-weight: 700; }
         }
 
-        Rectangle { x: Theme.card-padding; y: 274px; width: 877px; height: 1px; background: Theme.divider; }
-        Text { x: Theme.card-padding; y: 292px; text: "SESSION"; color: Theme.text-muted; font-size: Theme.font-xs; font-weight: 700; }
+        Rectangle { x: Theme.card-padding; y: Theme.p274; width: Theme.p877; height: Theme.p1; background: Theme.divider; }
+        Text { x: Theme.card-padding; y: Theme.p292; text: "SESSION"; color: Theme.text-muted; font-size: Theme.font-xs; font-weight: 700; }
 
-        Text { x: Theme.card-padding; y: 326px; text: "Laps"; color: Theme.text-secondary; font-size: Theme.font-md; }
-        CmField { x: 160px; y: 318px; width: 110px; height: Theme.control-height; value: "5"; }
-        Text { x: 300px; y: 326px; text: "AI strength"; color: Theme.text-secondary; font-size: Theme.font-md; }
-        CmTickSlider { x: 420px; y: 318px; width: 220px; height: 30px; value: 85; }
-        Text { x: 665px; y: 326px; text: "85%"; color: Theme.text-primary; font-size: Theme.font-md; }
+        Text { x: Theme.card-padding; y: Theme.p326; text: "Laps"; color: Theme.text-secondary; font-size: Theme.font-md; }
+        CmField { x: Theme.p160; y: Theme.p318; width: Theme.p110; height: Theme.control-height; value: "5"; }
+        Text { x: Theme.p300; y: Theme.p326; text: "AI strength"; color: Theme.text-secondary; font-size: Theme.font-md; }
+        CmTickSlider { x: Theme.p420; y: Theme.p318; width: Theme.p220; height: Theme.p30; value: 85; }
+        Text { x: Theme.p665; y: Theme.p326; text: "85%"; color: Theme.text-primary; font-size: Theme.font-md; }
 
-        Text { x: Theme.card-padding; y: 374px; text: "Weather"; color: Theme.text-secondary; font-size: Theme.font-md; }
-        CmField { x: 160px; y: 366px; width: 260px; height: Theme.control-height; value: "Clear"; }
-        Text { x: 465px; y: 374px; text: "Time"; color: Theme.text-secondary; font-size: Theme.font-md; }
-        CmField { x: 535px; y: 366px; width: 160px; height: Theme.control-height; value: "12:00"; }
-        CmCheckBox { x: 730px; y: 366px; width: 160px; height: Theme.control-height; label: "Use real conditions"; }
+        Text { x: Theme.card-padding; y: Theme.p374; text: "Weather"; color: Theme.text-secondary; font-size: Theme.font-md; }
+        CmField { x: Theme.p160; y: Theme.p366; width: Theme.p260; height: Theme.control-height; value: "Clear"; }
+        Text { x: Theme.p465; y: Theme.p374; text: "Time"; color: Theme.text-secondary; font-size: Theme.font-md; }
+        CmField { x: Theme.p535; y: Theme.p366; width: Theme.p160; height: Theme.control-height; value: "12:00"; }
+        CmCheckBox { x: Theme.p730; y: Theme.p366; width: Theme.p160; height: Theme.control-height; label: "Use real conditions"; }
     }
 
     // Right-hand settings panel.
     Rectangle {
-        x: 970px;
-        y: 137px;
-        width: 385px;
-        height: 500px;
+        x: Theme.p970;
+        y: Theme.p137;
+        width: Theme.p385;
+        height: Theme.p500;
         background: Theme.surface;
-        border-width: 1px;
+        border-width: Theme.p1;
         border-color: Theme.border;
         border-radius: Theme.radius-sm;
         Text { x: Theme.card-padding; y: Theme.card-padding; text: "DRIVE SETTINGS"; color: Theme.text-muted; font-size: Theme.font-xs; font-weight: 700; }
-        Text { x: Theme.card-padding; y: 52px; text: "Assists"; color: Theme.text-primary; font-size: Theme.font-lg; }
-        CmCheckBox { x: Theme.card-padding; y: 86px; width: 330px; height: 24px; label: "Automatic gearbox"; checked: true; }
-        CmCheckBox { x: Theme.card-padding; y: 116px; width: 330px; height: 24px; label: "ABS"; checked: true; }
-        CmCheckBox { x: Theme.card-padding; y: 146px; width: 330px; height: 24px; label: "Traction control"; }
-        CmCheckBox { x: Theme.card-padding; y: 176px; width: 330px; height: 24px; label: "Stability control"; }
-        Rectangle { x: Theme.card-padding; y: 218px; width: 355px; height: 1px; background: Theme.divider; }
-        Text { x: Theme.card-padding; y: 238px; text: "Tyres"; color: Theme.text-primary; font-size: Theme.font-lg; }
-        CmField { x: Theme.card-padding; y: 272px; width: 345px; height: Theme.control-height; value: "Automatic"; }
-        Text { x: Theme.card-padding; y: 324px; text: "Damage"; color: Theme.text-secondary; font-size: Theme.font-md; }
-        CmTickSlider { x: 100px; y: 316px; width: 230px; height: 30px; value: 100; }
-        Text { x: Theme.card-padding; y: 374px; text: "Fuel"; color: Theme.text-secondary; font-size: Theme.font-md; }
-        CmTickSlider { x: 100px; y: 366px; width: 230px; height: 30px; value: 100; }
+        Text { x: Theme.card-padding; y: Theme.p52; text: "Assists"; color: Theme.text-primary; font-size: Theme.font-lg; }
+        CmCheckBox { x: Theme.card-padding; y: Theme.p86; width: Theme.p330; height: Theme.p24; label: "Automatic gearbox"; checked: true; }
+        CmCheckBox { x: Theme.card-padding; y: Theme.p116; width: Theme.p330; height: Theme.p24; label: "ABS"; checked: true; }
+        CmCheckBox { x: Theme.card-padding; y: Theme.p146; width: Theme.p330; height: Theme.p24; label: "Traction control"; }
+        CmCheckBox { x: Theme.card-padding; y: Theme.p176; width: Theme.p330; height: Theme.p24; label: "Stability control"; }
+        Rectangle { x: Theme.card-padding; y: Theme.p218; width: Theme.p355; height: Theme.p1; background: Theme.divider; }
+        Text { x: Theme.card-padding; y: Theme.p238; text: "Tyres"; color: Theme.text-primary; font-size: Theme.font-lg; }
+        CmField { x: Theme.card-padding; y: Theme.p272; width: Theme.p345; height: Theme.control-height; value: "Automatic"; }
+        Text { x: Theme.card-padding; y: Theme.p324; text: "Damage"; color: Theme.text-secondary; font-size: Theme.font-md; }
+        CmTickSlider { x: Theme.p100; y: Theme.p316; width: Theme.p230; height: Theme.p30; value: 100; }
+        Text { x: Theme.card-padding; y: Theme.p374; text: "Fuel"; color: Theme.text-secondary; font-size: Theme.font-md; }
+        CmTickSlider { x: Theme.p100; y: Theme.p366; width: Theme.p230; height: Theme.p30; value: 100; }
     }
 
-    CmButton { x: 1150px; y: 650px; width: 205px; height: 42px; label: "DRIVE"; primary: true; }
-    Text { x: 25px; y: 658px; text: "CONTENT MANAGER STYLE MOCKUP  •  PRACTICE"; color: Theme.text-muted; font-size: Theme.font-xs; }
+    CmButton { x: Theme.p1150; y: Theme.p650; width: Theme.p205; height: Theme.p42; label: "DRIVE"; primary: true; }
+    Text { x: Theme.p25; y: Theme.p658; text: "CONTENT MANAGER STYLE MOCKUP  •  PRACTICE"; color: Theme.text-muted; font-size: Theme.font-xs; }
 }
