@@ -351,3 +351,66 @@ export component CmPopupPanel inherits Rectangle {
         font-weight: Theme.font-semibold;
     }
 }
+
+
+export component CmMenu inherits Rectangle {
+    in property <string> title: "";
+    background: Theme.menu-background;
+    border-width: Theme.p1;
+    border-color: Theme.panel-border;
+    if root.title != "": Text {
+        x: Theme.p8;
+        y: Theme.p4;
+        text: root.title;
+        color: Theme.text-muted;
+        font-family: Theme.font-label;
+        font-size: Theme.font-small;
+        font-weight: Theme.font-semibold;
+        vertical-alignment: center;
+    }
+}
+
+export component CmPresetBar inherits Rectangle {
+    in-out property <string> preset-name: "teste";
+    in-out property <bool> saved-feedback: false;
+    callback preset-clicked();
+    callback save-clicked();
+    callback share-clicked();
+    callback go-clicked();
+    background: Theme.transparent-color;
+
+    CmField {
+        x: Theme.p0;
+        y: Theme.p0;
+        width: Theme.p193;
+        height: parent.height;
+        value: root.preset-name;
+        italic: true;
+        clicked => { root.preset-clicked(); }
+    }
+    CmButton {
+        x: Theme.p198;
+        y: Theme.p0;
+        width: Theme.p102;
+        height: parent.height;
+        label: root.saved-feedback ? "Saved" : "Save preset";
+        clicked => { root.save-clicked(); }
+    }
+    CmButton {
+        x: Theme.p305;
+        y: Theme.p0;
+        width: Theme.p88;
+        height: parent.height;
+        label: "Share link";
+        clicked => { root.share-clicked(); }
+    }
+    CmButton {
+        x: Theme.p398;
+        y: Theme.p0;
+        width: Theme.p78;
+        height: parent.height;
+        label: "⚙ Go!";
+        primary: true;
+        clicked => { root.go-clicked(); }
+    }
+}

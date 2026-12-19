@@ -1,5 +1,5 @@
 import { Theme } from "../theme.slint";
-import { CmButton, CmTab, CmField, CmCheckBox, CmSlider, CmMenuItem, CmCircleButton, CmTooltip, CmPopupPanel } from "../components.slint";
+import { CmButton, CmTab, CmField, CmCheckBox, CmSlider, CmMenuItem, CmCircleButton, CmTooltip, CmPopupPanel, CmPresetBar } from "../components.slint";
 
 export component DriveQuick inherits Rectangle {
     in-out property <int> active-mode: 0;
@@ -74,7 +74,7 @@ export component DriveQuick inherits Rectangle {
         x: Theme.p20; y: Theme.p84; width: Theme.p213; height: Theme.p120;
         background: Theme.card-photo;
         border-width: Theme.p1; border-color: Theme.card-border;
-        Image { x: Theme.p0; y: Theme.p0; width: parent.width; height: parent.height; source: @image-url("../../assets/ui/car-preview.jpg"); image-fit: cover; }
+        Image { x: Theme.p0; y: Theme.p0; width: parent.width; height: Theme.p96; source: @image-url("../../assets/ui/car-preview.jpg"); image-fit: cover; }
         Rectangle { x: Theme.p0; y: Theme.p96; width: parent.width; height: Theme.p24; background: Theme.card-caption; }
         Text { x: Theme.p5; y: Theme.p97; width: Theme.p178; text: "Red Bull RB21 S2"; color: Theme.text-primary; font-family: Theme.font-label; font-size: Theme.font-control; vertical-alignment: center; }
         CmCircleButton { x: Theme.p184; y: Theme.p91; glyph: "⋮"; width: Theme.p24; height: Theme.p24; clicked => { root.open-popup = 1; } }
@@ -102,7 +102,7 @@ export component DriveQuick inherits Rectangle {
         x: Theme.p253; y: Theme.p84; width: Theme.p199; height: Theme.p120;
         background: Theme.card-photo;
         border-width: Theme.p1; border-color: Theme.card-border;
-        Image { x: Theme.p0; y: Theme.p0; width: parent.width; height: parent.height; source: @image-url("../../assets/ui/track-preview.jpg"); image-fit: cover; }
+        Image { x: Theme.p0; y: Theme.p0; width: parent.width; height: Theme.p96; source: @image-url("../../assets/ui/track-preview.jpg"); image-fit: cover; }
         Rectangle { x: Theme.p0; y: Theme.p96; width: parent.width; height: Theme.p24; background: Theme.card-caption; }
         Text { x: Theme.p5; y: Theme.p97; width: Theme.p164; text: "Nordschleife"; color: Theme.text-primary; font-family: Theme.font-label; font-size: Theme.font-control; vertical-alignment: center; }
         CmCircleButton { x: Theme.p170; y: Theme.p91; glyph: "⋮"; width: Theme.p24; height: Theme.p24; clicked => { root.open-popup = 20; } }
@@ -227,10 +227,15 @@ export component DriveQuick inherits Rectangle {
     }
 
     // Shared bottom preset/action strip.
-    CmField { x: Theme.p1104; y: Theme.p692; width: Theme.p193; height: Theme.p26; value: root.preset-name; italic: true; clicked => { root.open-popup = 18; } }
-    CmButton { x: Theme.p1302; y: Theme.p692; width: Theme.p102; height: Theme.p26; label: root.saved-feedback ? "Saved" : "Save preset"; clicked => { root.saved-feedback = !root.saved-feedback; } }
-    CmButton { x: Theme.p1409; y: Theme.p692; width: Theme.p88; height: Theme.p26; label: "Share link"; clicked => { root.saved-feedback = false; } }
-    CmButton { x: Theme.p1502; y: Theme.p692; width: Theme.p78; height: Theme.p26; label: "⚙ Go!"; primary: true; clicked => { root.saved-feedback = false; } }
+    CmPresetBar {
+        x: Theme.p1104; y: Theme.p692; width: Theme.p476; height: Theme.p26;
+        preset-name <=> root.preset-name;
+        saved-feedback <=> root.saved-feedback;
+        preset-clicked => { root.open-popup = 18; }
+        save-clicked => { root.saved-feedback = !root.saved-feedback; }
+        share-clicked => { root.saved-feedback = false; }
+        go-clicked => { root.saved-feedback = false; }
+    }
 
     // Dropdowns and context menus.
     if root.open-popup == 1: CmPopupPanel { x: Theme.p214; y: Theme.p205; width: Theme.p313; height: Theme.p362; title: "CAR OPTIONS"; }
