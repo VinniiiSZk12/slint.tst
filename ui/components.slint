@@ -3,10 +3,10 @@ import { Theme } from "theme.slint";
 export component CmButton inherits Rectangle {
     in property <string> label: "Button";
     in property <bool> primary: false;
-    background: primary ? Theme.accent : Theme.surface-raised;
+    background: primary ? Theme.go : Theme.button-background;
     border-radius: Theme.radius-sm;
     border-width: Theme.p1;
-    border-color: primary ? Theme.accent : Theme.border;
+    border-color: primary ? Theme.go : Theme.border;
     Text {
         text: parent.label;
         color: Theme.text-primary;
