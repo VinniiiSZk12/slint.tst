@@ -87,6 +87,29 @@ export component CmField inherits Rectangle {
     }
 }
 
+
+export component CmValueField inherits Rectangle {
+    in-out property <string> value: "";
+    in property <bool> italic: false;
+
+    background: Theme.control;
+    border-width: Theme.p1;
+    border-color: Theme.panel-border;
+
+    TextInput {
+        x: Theme.p6;
+        y: Theme.p1;
+        width: parent.width - Theme.p12;
+        height: parent.height - Theme.p2;
+        text <=> root.value;
+        color: Theme.text-primary;
+        font-family: Theme.font-label;
+        font-size: Theme.font-small;
+        font-italic: root.italic;
+        vertical-alignment: center;
+    }
+}
+
 export component CmCheckBox inherits Rectangle {
     in property <string> label: "";
     in-out property <bool> checked: false;
