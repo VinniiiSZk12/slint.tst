@@ -55,6 +55,7 @@ export component CmField inherits Rectangle {
     in property <bool> disabled: false;
     in property <bool> italic: false;
     in property <bool> compact: false;
+    out property <bool> hovered: area.has-hover;
     callback clicked();
     border-width: Theme.p1;
     border-color: area.has-hover ? Theme.accent-hover : Theme.control-border;
@@ -130,12 +131,12 @@ export component CmCheckBox inherits Rectangle {
 }
 
 export component CmSlider inherits Rectangle {
-    in-out property <int> value: 50;
+    in-out property <float> value: 50;
     in property <bool> dense: false;
     in property <bool> disabled: false;
     in property <bool> no-ticks: false;
     in property <bool> brackets: false;
-    callback changed(int);
+    callback changed(float);
     background: Theme.transparent-color;
 
     Rectangle {
@@ -250,8 +251,14 @@ export component CmSlider inherits Rectangle {
     area := TouchArea {
         enabled: !root.disabled;
         clicked => {
-            root.value = root.value < 50 ? 75 : 25;
+            root.value = max(0.0, min(100.0, 100.0 * area.mouse-x / area.width));
             root.changed(root.value);
+        }
+        moved => {
+            if area.pressed {
+                root.value = max(0.0, min(100.0, 100.0 * area.mouse-x / area.width));
+                root.changed(root.value);
+            }
         }
     }
 }
