@@ -1,10 +1,10 @@
 # GC Launcher — Slint
 
-A clean-room, Slint-only Rust implementation of a portable Assetto Corsa launcher, initially targeting the GameHub environment on Android.
+A Rust launcher prototype for Assetto Corsa. The UI is Slint-only; egui is not used.
 
-## Current target
+## Target test environment
 
-- Display: 1600 × 739
+- Canvas: 1600 × 739 (fixed)
 - Device: POCO F7
 - HyperOS: 4.0.3.0.XOLMIXM
 - GameHub: 6.3.2
@@ -14,24 +14,63 @@ A clean-room, Slint-only Rust implementation of a portable Assetto Corsa launche
 - Turnip: turnip-v26.3.0-b12
 - Translation preset: Extremo
 
-These are test-environment notes, not runtime requirements.
+These are test notes, not hard runtime dependencies.
 
-## Project rules
+## Current UI structure
 
-- Slint is the only UI framework. No egui.
-- Rust application; no .NET, Steam dependency, installer, or companion service.
-- Portable executable intended to live beside the Assetto Corsa installation.
-- First milestone: faithful recreation of Content Manager's Drive → Quick Drive interface at the target resolution.
-- Functionality follows after the visual structure is validated.
+- `ui/theme.slint`: shared palette, typography and geometry constants.
+- `ui/components.slint`: buttons, tabs, fields, checkbox, tick slider, tooltip and popup primitives.
+- `ui/screens/drive-practice.slint`: Practice mockup.
+- `ui/screens/drive-race.slint`: Race mockup with opponent rows.
+- `ui/screens/drive-hotlap.slint`: Hotlap mockup with opponent rows.
+- `ui/main.slint`: fixed-size application shell, navigation, status bar and screen composition.
+- `src/main.rs`: renderer and screen selection only.
+- `build.rs`: Slint compilation.
 
-## Privacy baseline
+The palette and layout are currently estimates. This is not yet a verified pixel match to Content Manager. The custom font is also not embedded yet; the current UI uses the host's Arial-compatible font fallback. This must be corrected before calling the portable single-file requirement complete.
 
-The application must not include telemetry, analytics, advertising identifiers, automatic crash uploads, cloud sync, or unnecessary runtime network access. Logs must be local, minimal, opt-in where practical, and scrubbed of personal paths and identifiers.
+## Renderer comparison
 
-See PRIVACY.md and SECURITY.md. These are project requirements; each implementation must be reviewed and tested before claiming compliance.
+The executable includes Slint's software renderer and FemtoVG GPU renderer. Renderer selection is made at process startup (restart required):
 
-## Build
+```powershell
+.gc-launcher.exe --renderer=software
+.gc-launcher.exe --renderer=femtovg
+```
 
-Run: cargo build --release
+FemtoVG uses OpenGL. If the GameHub translation layer does not expose a compatible OpenGL implementation, that mode may fail to start; software remains the baseline.
 
-The GitHub Actions workflow performs formatting and compilation checks. It does not upload user data or require repository secrets.
+Select a visual mode at startup:
+
+```powershell
+.gc-launcher.exe --mode=practice
+.gc-launcher.exe --mode=race
+.gc-launcher.exe --mode=hotlap
+```
+
+## Build locally
+
+Install Rust stable and the Windows MSVC C++ build tools, then run:
+
+```powershell
+$env:RUSTFLAGS = "-C target-feature=+crt-static"
+cargo build --release --target x86_64-pc-windows-msvc
+```
+
+Output:
+
+`target\x86_64-pc-windows-msvc\release\gc-launcher.exe`
+
+## GitHub Actions
+
+The workflow runs a Linux compile check and builds the Windows x64 executable with `crt-static`. On a successful run, download the `gc-launcher-windows-x64` artifact from the Actions run page. The artifact contains the executable only.
+
+## Portability and privacy status
+
+- No .NET, egui, Steam integration, installer, or companion service.
+- No telemetry, analytics, crash uploads, cloud sync, or runtime network calls are implemented.
+- The MSVC C runtime is requested statically for the Windows build.
+- A single-file build is not yet fully verified: embedded fonts/resources and a clean Windows/GameHub runtime test remain outstanding.
+- GitHub Actions and the public repository retain normal platform metadata and build logs.
+
+See [PRIVACY.md](PRIVACY.md) and [SECURITY.md](SECURITY.md). Requirements are not proof of completed audits.
