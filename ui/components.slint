@@ -3,13 +3,13 @@ import { Theme } from "theme.slint";
 export component CmButton inherits Rectangle {
     in property <string> label: "Button";
     in property <bool> primary: false;
-    background: primary ? Theme.go : Theme.button-background;
+    background: Theme.button-background;
     border-radius: Theme.radius-sm;
     border-width: Theme.p1;
     border-color: primary ? Theme.go : Theme.border;
     Text {
         text: parent.label;
-        color: Theme.text-primary;
+        color: primary ? Theme.go : Theme.text-primary;
         font-size: Theme.font-md;
         horizontal-alignment: center;
         vertical-alignment: center;
@@ -19,13 +19,13 @@ export component CmButton inherits Rectangle {
 export component CmTab inherits Rectangle {
     in property <string> label: "";
     in property <bool> selected: false;
-    background: selected ? Theme.selected : transparent;
+    background: selected ? Theme.selected : Theme.transparent-color;
     border-width: Theme.p0;
     Rectangle {
         height: Theme.p2;
         y: parent.height - self.height;
         width: parent.width;
-        background: parent.selected ? Theme.accent : transparent;
+        background: parent.selected ? Theme.accent : Theme.transparent-color;
     }
     Text {
         text: parent.label;
@@ -62,7 +62,7 @@ export component CmField inherits Rectangle {
 export component CmCheckBox inherits Rectangle {
     in property <string> label: "";
     in property <bool> checked: false;
-    background: transparent;
+    background: Theme.transparent-color;
     Rectangle {
         x: Theme.p0;
         y: (parent.height - Theme.p14) / 2;
@@ -91,7 +91,7 @@ export component CmCheckBox inherits Rectangle {
 
 export component CmTickSlider inherits Rectangle {
     in property <int> value: 50;
-    background: transparent;
+    background: Theme.transparent-color;
     Rectangle {
         x: Theme.p0;
         y: (parent.height - Theme.p4) / 2;
