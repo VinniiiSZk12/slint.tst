@@ -1,4 +1,5 @@
 import { Theme } from "theme.slint";
+import "./assets/Roboto-Regular.ttf";
 import { DrivePractice } from "screens/drive-practice.slint";
 import { DriveRace } from "screens/drive-race.slint";
 import { DriveHotlap } from "screens/drive-hotlap.slint";
@@ -13,7 +14,7 @@ export component MainWindow inherits Window {
     min-height: Theme.window-height;
     max-height: Theme.window-height;
     background: Theme.background;
-    default-font-family: "Arial";
+    default-font-family: "Roboto";
     in-out property <int> active-mode: 0;
 
     Rectangle {
