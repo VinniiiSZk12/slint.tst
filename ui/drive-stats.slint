@@ -1,0 +1,22 @@
+import { Theme } from "theme.slint";
+import { CmField, CmCheckBox } from "components.slint";
+
+export component DriveStats inherits Rectangle {
+    background: transparent;
+
+    Text { x: Theme.p0; y: Theme.p0; text: "Best lap"; color: Theme.text-secondary; font-size: Theme.font-sm; }
+    Text { x: Theme.p0; y: Theme.p20; text: "—"; color: Theme.text-primary; font-size: Theme.font-md; }
+
+    Text { x: Theme.p0; y: Theme.p54; text: "Best lap on this track"; color: Theme.text-secondary; font-size: Theme.font-sm; }
+    Text { x: Theme.p0; y: Theme.p74; text: "—"; color: Theme.text-primary; font-size: Theme.font-md; }
+
+    Text { x: Theme.p0; y: Theme.p112; text: "Driven in car"; color: Theme.text-secondary; font-size: Theme.font-sm; }
+    Text { x: Theme.p110; y: Theme.p112; text: "0.0 km"; color: Theme.text-primary; font-size: Theme.font-sm; }
+
+    Text { x: Theme.p0; y: Theme.p140; text: "Driven on track"; color: Theme.text-secondary; font-size: Theme.font-sm; }
+    Text { x: Theme.p110; y: Theme.p140; text: "0.0 km"; color: Theme.text-primary; font-size: Theme.font-sm; }
+
+    CmField { x: Theme.p0; y: Theme.p180; width: Theme.p180; height: Theme.p30; value: "Pro"; }
+    CmCheckBox { x: Theme.p0; y: Theme.p220; width: Theme.p180; height: Theme.p24; label: "Tyre blankets"; checked: true; }
+    CmCheckBox { x: Theme.p0; y: Theme.p252; width: Theme.p180; height: Theme.p24; label: "Car-specific controls"; }
+}
