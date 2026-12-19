@@ -10,6 +10,7 @@ build = "build.rs"
 slint = { version = "=1.19.1", default-features = false, features = ["std", "compat-1-18", "backend-winit", "renderer-software", "renderer-femtovg"] }
 
 [build-dependencies]
+base64 = "=0.22.1"
 slint-build = "=1.19.1"
 
 [profile.release]
