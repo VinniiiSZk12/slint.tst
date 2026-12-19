@@ -340,7 +340,28 @@ export component CmCircleButton inherits Rectangle {
     border-width: Theme.p1;
     border-color: root.red ? Theme.accent-hover : Theme.text-secondary;
     background: area.has-hover ? Theme.control-hover : Theme.control;
-    Text {
+    if root.glyph == "⋮": Rectangle {
+        x: (parent.width - Theme.p3) / 2;
+        y: Theme.p6;
+        width: Theme.p3; height: Theme.p3;
+        border-radius: Theme.p2;
+        background: Theme.text-primary;
+    }
+    if root.glyph == "⋮": Rectangle {
+        x: (parent.width - Theme.p3) / 2;
+        y: Theme.p10;
+        width: Theme.p3; height: Theme.p3;
+        border-radius: Theme.p2;
+        background: Theme.text-primary;
+    }
+    if root.glyph == "⋮": Rectangle {
+        x: (parent.width - Theme.p3) / 2;
+        y: Theme.p14;
+        width: Theme.p3; height: Theme.p3;
+        border-radius: Theme.p2;
+        background: Theme.text-primary;
+    }
+    if root.glyph != "⋮": Text {
         text: root.glyph;
         color: Theme.text-primary;
         font-size: Theme.font-control;
