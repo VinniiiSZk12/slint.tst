@@ -1,0 +1,129 @@
+import { Button, VerticalBox, HorizontalBox } from "std-widgets.slint";
+
+export component MainWindow inherits Window {
+    title: "GC Launcher";
+    width: 1600px;
+    height: 739px;
+    background: #17191d;
+
+    VerticalBox {
+        spacing: 0px;
+
+        HorizontalBox {
+            height: 42px;
+            background: #202329;
+            padding-left: 18px;
+            padding-right: 18px;
+            alignment: center;
+
+            Text {
+                text: "GC LAUNCHER";
+                color: #e6e8eb;
+                font-size: 15px;
+                font-weight: 700;
+                vertical-alignment: center;
+            }
+
+            Rectangle { }
+            Text {
+                text: "SLINT TEST BUILD";
+                color: #858b95;
+                font-size: 10px;
+                vertical-alignment: center;
+            }
+        }
+
+        HorizontalBox {
+            spacing: 0px;
+
+            Rectangle {
+                width: 210px;
+                background: #202329;
+
+                VerticalBox {
+                    padding: 14px;
+                    spacing: 8px;
+
+                    Text {
+                        text: "DRIVE";
+                        color: #9ca3ad;
+                        font-size: 11px;
+                        font-weight: 700;
+                    }
+
+                    Button { text: "Quick Drive"; }
+                    Button { text: "Race"; }
+                    Button { text: "Online"; }
+
+                    Rectangle { height: 1px; background: #343941; }
+
+                    Text {
+                        text: "CONTENT";
+                        color: #9ca3ad;
+                        font-size: 11px;
+                        font-weight: 700;
+                    }
+
+                    Button { text: "Cars"; }
+                    Button { text: "Tracks"; }
+                    Button { text: "Settings"; }
+                }
+            }
+
+            Rectangle {
+                background: #17191d;
+
+                VerticalBox {
+                    padding: 24px;
+                    spacing: 16px;
+
+                    Text {
+                        text: "Quick Drive";
+                        color: #f0f1f3;
+                        font-size: 25px;
+                        font-weight: 700;
+                    }
+
+                    Text {
+                        text: "Initial Slint layout baseline — visual recreation is the first milestone.";
+                        color: #9ca3ad;
+                        font-size: 13px;
+                    }
+
+                    Rectangle {
+                        background: #22262d;
+                        border-radius: 5px;
+
+                        VerticalBox {
+                            padding: 18px;
+                            spacing: 12px;
+
+                            Text { text: "SESSION"; color: #aeb4bd; font-size: 11px; font-weight: 700; }
+                            HorizontalBox {
+                                spacing: 12px;
+                                Text { text: "Car"; color: #d9dce1; width: 90px; vertical-alignment: center; }
+                                Rectangle { background: #303640; border-radius: 3px; height: 38px; }
+                            }
+                            HorizontalBox {
+                                spacing: 12px;
+                                Text { text: "Track"; color: #d9dce1; width: 90px; vertical-alignment: center; }
+                                Rectangle { background: #303640; border-radius: 3px; height: 38px; }
+                            }
+                            HorizontalBox {
+                                spacing: 12px;
+                                Text { text: "Weather"; color: #d9dce1; width: 90px; vertical-alignment: center; }
+                                Rectangle { background: #303640; border-radius: 3px; height: 38px; }
+                            }
+                        }
+                    }
+
+                    Rectangle { }
+                    HorizontalBox {
+                        alignment: end;
+                        Button { text: "DRIVE"; }
+                    }
+                }
+            }
+        }
+    }
+}
