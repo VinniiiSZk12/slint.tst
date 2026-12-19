@@ -24,6 +24,9 @@ export component DriveQuick inherits Rectangle {
     in-out property <int> selected-grid-row: 9;
     in-out property <int> car-filter: 6;
     in-out property <string> selected-car: "Lamborghini Aventador SVJ";
+    callback minimize-requested();
+    callback maximize-requested();
+    callback close-requested();
     background: Theme.background;
 
     Image {
@@ -69,17 +72,32 @@ export component DriveQuick inherits Rectangle {
     Text { x: Theme.p1210; y: Theme.p8; text: "ABOUT"; color: Theme.text-muted; font-family: Theme.font-label; font-size: Theme.font-nav; }
     Text { x: Theme.p1259; y: Theme.p8; text: "SWITCH TO FULL VERSION"; color: Theme.link-text; font-family: Theme.font-label; font-size: Theme.font-nav; font-weight: Theme.font-bold; }
     CmCircleButton { x: Theme.p1440; y: Theme.p2; glyph: "☰"; red: false; clicked => { root.open-popup = root.open-popup == 19 ? 0 : 19; } }
-    Text { x: Theme.p1490; y: Theme.p5; text: "—"; color: Theme.text-secondary; font-size: Theme.font-lg; }
-    Text { x: Theme.p1530; y: Theme.p5; text: "□"; color: Theme.text-secondary; font-size: Theme.font-lg; }
-    Text { x: Theme.p1570; y: Theme.p5; text: "×"; color: Theme.text-secondary; font-size: Theme.font-lg; }
+    // Frameless window caption controls: drawn as real interactive controls, not image assets.
+    Rectangle {
+        x: Theme.p1484; y: Theme.p0; width: Theme.p32; height: Theme.p32;
+        background: minimize-area.has-hover ? Theme.control-hover : Theme.transparent-color;
+        Text { text: "—"; color: Theme.text-primary; font-size: Theme.font-lg; horizontal-alignment: center; vertical-alignment: center; }
+        minimize-area := TouchArea { clicked => { root.minimize-requested(); } }
+    }
+    Rectangle {
+        x: Theme.p1516; y: Theme.p0; width: Theme.p32; height: Theme.p32;
+        background: maximize-area.has-hover ? Theme.control-hover : Theme.transparent-color;
+        Text { text: "□"; color: Theme.text-primary; font-size: Theme.font-control; horizontal-alignment: center; vertical-alignment: center; }
+        maximize-area := TouchArea { clicked => { root.maximize-requested(); } }
+    }
+    Rectangle {
+        x: Theme.p1548; y: Theme.p0; width: Theme.p52; height: Theme.p32;
+        background: close-area.has-hover ? #c42b1c : Theme.transparent-color;
+        Text { text: "×"; color: Theme.text-primary; font-size: Theme.font-lg; horizontal-alignment: center; vertical-alignment: center; }
+        close-area := TouchArea { clicked => { root.close-requested(); } }
+    }
 
     // Car card with hover actions and a separate context menu.
     Rectangle {
         x: Theme.p20; y: Theme.p84; width: Theme.p213; height: Theme.p120;
-        background: Theme.card-photo;
+        background: Theme.control;
         border-width: Theme.p1; border-color: Theme.card-border;
         car_area := TouchArea { x: Theme.p0; y: Theme.p0; width: parent.width; height: Theme.p96; }
-        Image { x: Theme.p0; y: Theme.p0; width: parent.width; height: Theme.p96; source: @image-url("../../assets/ui/car-preview.jpg"); image-fit: cover; }
         Rectangle { x: Theme.p0; y: Theme.p96; width: parent.width; height: Theme.p24; background: Theme.card-caption; }
         Text { x: Theme.p5; y: Theme.p97; width: Theme.p178; text: "Red Bull RB21 S2"; color: Theme.text-primary; font-family: Theme.font-label; font-size: Theme.font-control; vertical-alignment: center; }
         CmCircleButton { x: Theme.p184; y: Theme.p91; glyph: "⋮"; width: Theme.p24; height: Theme.p24; clicked => { root.open-popup = 1; } }
@@ -107,7 +125,6 @@ export component DriveQuick inherits Rectangle {
         background: Theme.card-photo;
         border-width: Theme.p1; border-color: Theme.card-border;
         track_area := TouchArea { x: Theme.p0; y: Theme.p0; width: parent.width; height: Theme.p96; }
-        Image { x: Theme.p0; y: Theme.p0; width: parent.width; height: Theme.p96; source: @image-url("../../assets/ui/track-preview.jpg"); image-fit: cover; }
         Rectangle { x: Theme.p0; y: Theme.p96; width: parent.width; height: Theme.p24; background: Theme.card-caption; }
         Text { x: Theme.p5; y: Theme.p97; width: Theme.p164; text: "Nordschleife"; color: Theme.text-primary; font-family: Theme.font-label; font-size: Theme.font-control; vertical-alignment: center; }
         CmCircleButton { x: Theme.p170; y: Theme.p91; glyph: "⋮"; width: Theme.p24; height: Theme.p24; clicked => { root.open-popup = 20; } }

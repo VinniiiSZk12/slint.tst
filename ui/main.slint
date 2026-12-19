@@ -3,7 +3,9 @@ import { Theme } from "theme.slint";
 import { DriveQuick } from "screens/drive-quick.slint";
 
 export component MainWindow inherits Window {
-    title: "GC Launcher";
+    title: "";
+    no-frame: true;
+    resize-border-width: 6px;
     preferred-width: Theme.window-width;
     preferred-height: Theme.window-height;
     min-width: Theme.window-width;
@@ -15,11 +17,22 @@ export component MainWindow inherits Window {
     in-out property <int> active-mode: 0;
     in property <string> renderer-label: "software";
 
+    // Dragging the empty top strip behaves like a native Windows title bar.
+    WindowMoveArea {
+        x: Theme.p0;
+        y: Theme.p0;
+        width: parent.width;
+        height: Theme.p32;
+    }
+
     quick := DriveQuick {
         x: Theme.p0;
         y: Theme.p0;
         width: parent.width;
         height: parent.height;
         active-mode <=> root.active-mode;
+        minimize-requested => { root.minimized = true; }
+        maximize-requested => { root.maximized = !root.maximized; }
+        close-requested => { root.close(); }
     }
 }
