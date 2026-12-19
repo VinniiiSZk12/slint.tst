@@ -13,10 +13,14 @@ fn main() {
     println!("cargo:rerun-if-changed={}", encoded_font.display());
     println!("cargo:rerun-if-changed=ui/main.slint");
 
-    let encoded =
+    let encoded_source =
         fs::read_to_string(&encoded_font).expect("Could not read embedded Roboto font source");
+    let encoded: String = encoded_source
+        .chars()
+        .filter(|character| !character.is_whitespace())
+        .collect();
     let font_bytes = base64::engine::general_purpose::STANDARD
-        .decode(encoded.trim())
+        .decode(encoded)
         .expect("Embedded Roboto font is not valid base64");
 
     fs::create_dir_all(&ui_font_dir).expect("Could not create generated UI asset directory");
