@@ -1,129 +1,61 @@
-import { Button, VerticalBox, HorizontalBox } from "std-widgets.slint";
+import { Theme } from "theme.slint";
+import { DrivePractice } from "screens/drive-practice.slint";
 
 export component MainWindow inherits Window {
     title: "GC Launcher";
-    width: 1600px;
-    height: 739px;
-    background: #17191d;
+    width: Theme.window-width;
+    height: Theme.window-height;
+    min-width: Theme.window-width;
+    max-width: Theme.window-width;
+    min-height: Theme.window-height;
+    max-height: Theme.window-height;
+    background: Theme.background;
+    default-font-family: "Arial";
 
-    VerticalBox {
-        spacing: 0px;
+    // Top application bar.
+    Rectangle {
+        x: 0px; y: 0px; width: parent.width; height: Theme.topbar-height;
+        background: Theme.header;
+        Text { x: 15px; y: 0px; text: "CONTENT MANAGER"; color: Theme.text-primary; font-size: Theme.font-md; font-weight: 700; vertical-alignment: center; }
+        Text { x: parent.width - 310px; y: 0px; text: "GC LAUNCHER  |  SLINT TEST"; color: Theme.text-muted; font-size: Theme.font-xs; vertical-alignment: center; }
+    }
 
-        HorizontalBox {
-            height: 42px;
-            background: #202329;
-            padding-left: 18px;
-            padding-right: 18px;
-            alignment: center;
+    // Left navigation.
+    Rectangle {
+        x: 0px; y: Theme.topbar-height; width: Theme.sidebar-width;
+        height: parent.height - Theme.topbar-height - Theme.footer-height;
+        background: Theme.sidebar;
+        Text { x: 18px; y: 20px; text: "DRIVE"; color: Theme.text-muted; font-size: Theme.font-xs; font-weight: 700; }
+        Rectangle { x: 8px; y: 43px; width: 180px; height: 32px; background: Theme.selected; border-radius: Theme.radius-xs; }
+        Rectangle { x: 8px; y: 43px; width: 3px; height: 32px; background: Theme.accent; }
+        Text { x: 22px; y: 43px; text: "Quick Drive"; color: Theme.text-primary; font-size: Theme.font-md; vertical-alignment: center; }
+        Text { x: 22px; y: 84px; text: "Race"; color: Theme.text-secondary; font-size: Theme.font-md; vertical-alignment: center; }
+        Text { x: 22px; y: 116px; text: "Hotlap"; color: Theme.text-secondary; font-size: Theme.font-md; vertical-alignment: center; }
+        Rectangle { x: 16px; y: 158px; width: 164px; height: 1px; background: Theme.divider; }
+        Text { x: 18px; y: 176px; text: "CONTENT"; color: Theme.text-muted; font-size: Theme.font-xs; font-weight: 700; }
+        Text { x: 22px; y: 204px; text: "Cars"; color: Theme.text-secondary; font-size: Theme.font-md; }
+        Text { x: 22px; y: 236px; text: "Tracks"; color: Theme.text-secondary; font-size: Theme.font-md; }
+        Text { x: 22px; y: 268px; text: "Weather"; color: Theme.text-secondary; font-size: Theme.font-md; }
+        Rectangle { x: 16px; y: 310px; width: 164px; height: 1px; background: Theme.divider; }
+        Text { x: 18px; y: 328px; text: "SETTINGS"; color: Theme.text-muted; font-size: Theme.font-xs; font-weight: 700; }
+        Text { x: 22px; y: 356px; text: "Settings"; color: Theme.text-secondary; font-size: Theme.font-md; }
+    }
 
-            Text {
-                text: "GC LAUNCHER";
-                color: #e6e8eb;
-                font-size: 15px;
-                font-weight: 700;
-                vertical-alignment: center;
-            }
+    // Main Drive surface.
+    DrivePractice {
+        x: Theme.sidebar-width;
+        y: Theme.topbar-height;
+        width: parent.width - Theme.sidebar-width;
+        height: parent.height - Theme.topbar-height - Theme.footer-height;
+    }
 
-            Rectangle { }
-            Text {
-                text: "SLINT TEST BUILD";
-                color: #858b95;
-                font-size: 10px;
-                vertical-alignment: center;
-            }
-        }
-
-        HorizontalBox {
-            spacing: 0px;
-
-            Rectangle {
-                width: 210px;
-                background: #202329;
-
-                VerticalBox {
-                    padding: 14px;
-                    spacing: 8px;
-
-                    Text {
-                        text: "DRIVE";
-                        color: #9ca3ad;
-                        font-size: 11px;
-                        font-weight: 700;
-                    }
-
-                    Button { text: "Quick Drive"; }
-                    Button { text: "Race"; }
-                    Button { text: "Online"; }
-
-                    Rectangle { height: 1px; background: #343941; }
-
-                    Text {
-                        text: "CONTENT";
-                        color: #9ca3ad;
-                        font-size: 11px;
-                        font-weight: 700;
-                    }
-
-                    Button { text: "Cars"; }
-                    Button { text: "Tracks"; }
-                    Button { text: "Settings"; }
-                }
-            }
-
-            Rectangle {
-                background: #17191d;
-
-                VerticalBox {
-                    padding: 24px;
-                    spacing: 16px;
-
-                    Text {
-                        text: "Quick Drive";
-                        color: #f0f1f3;
-                        font-size: 25px;
-                        font-weight: 700;
-                    }
-
-                    Text {
-                        text: "Initial Slint layout baseline — visual recreation is the first milestone.";
-                        color: #9ca3ad;
-                        font-size: 13px;
-                    }
-
-                    Rectangle {
-                        background: #22262d;
-                        border-radius: 5px;
-
-                        VerticalBox {
-                            padding: 18px;
-                            spacing: 12px;
-
-                            Text { text: "SESSION"; color: #aeb4bd; font-size: 11px; font-weight: 700; }
-                            HorizontalBox {
-                                spacing: 12px;
-                                Text { text: "Car"; color: #d9dce1; width: 90px; vertical-alignment: center; }
-                                Rectangle { background: #303640; border-radius: 3px; height: 38px; }
-                            }
-                            HorizontalBox {
-                                spacing: 12px;
-                                Text { text: "Track"; color: #d9dce1; width: 90px; vertical-alignment: center; }
-                                Rectangle { background: #303640; border-radius: 3px; height: 38px; }
-                            }
-                            HorizontalBox {
-                                spacing: 12px;
-                                Text { text: "Weather"; color: #d9dce1; width: 90px; vertical-alignment: center; }
-                                Rectangle { background: #303640; border-radius: 3px; height: 38px; }
-                            }
-                        }
-                    }
-
-                    Rectangle { }
-                    HorizontalBox {
-                        alignment: end;
-                        Button { text: "DRIVE"; }
-                    }
-                }
-            }
-        }
+    // Footer / status strip.
+    Rectangle {
+        x: 0px; y: parent.height - Theme.footer-height;
+        width: parent.width; height: Theme.footer-height;
+        background: Theme.footer;
+        Rectangle { x: 0px; y: 0px; width: parent.width; height: 1px; background: Theme.border; }
+        Text { x: 12px; y: 0px; text: "Assetto Corsa"; color: Theme.text-muted; font-size: Theme.font-xs; vertical-alignment: center; }
+        Text { x: parent.width - 220px; y: 0px; text: "Renderer: SOFTWARE"; color: Theme.text-muted; font-size: Theme.font-xs; vertical-alignment: center; }
     }
 }
