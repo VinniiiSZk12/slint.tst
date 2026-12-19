@@ -1,0 +1,196 @@
+import { Theme } from "theme.slint";
+import { CmField, CmCheckBox, CmTickSlider } from "components.slint";
+
+export component DriveHeader inherits Rectangle {
+    background: transparent;
+
+    Rectangle {
+        x: Theme.p0;
+        y: Theme.p0;
+        width: Theme.p160;
+        height: Theme.p120;
+        background: Theme.card-background;
+        border-width: Theme.p1;
+        border-color: Theme.border;
+        border-radius: Theme.radius-xs;
+        Text {
+            x: Theme.p8;
+            y: Theme.p48;
+            width: Theme.p144;
+            text: "CAR PREVIEW";
+            color: Theme.text-muted;
+            font-size: Theme.font-xs;
+            horizontal-alignment: center;
+        }
+        Rectangle {
+            x: Theme.p0;
+            y: Theme.p94;
+            width: parent.width;
+            height: Theme.p26;
+            background: Theme.dark-stripe-background;
+        }
+        Text {
+            x: Theme.p4;
+            y: Theme.p96;
+            width: Theme.p152;
+            text: "BMW M3 E30";
+            color: Theme.dark-stripe-text;
+            font-size: Theme.font-sm;
+            vertical-alignment: center;
+            horizontal-alignment: left;
+        }
+        Text {
+            x: Theme.p138;
+            y: Theme.p4;
+            text: "⋮";
+            color: Theme.text-primary;
+            font-size: Theme.font-md;
+        }
+    }
+
+    Rectangle {
+        x: Theme.p180;
+        y: Theme.p0;
+        width: Theme.p160;
+        height: Theme.p120;
+        background: Theme.card-background;
+        border-width: Theme.p1;
+        border-color: Theme.border;
+        border-radius: Theme.radius-xs;
+        Text {
+            x: Theme.p8;
+            y: Theme.p48;
+            width: Theme.p144;
+            text: "TRACK MAP";
+            color: Theme.text-muted;
+            font-size: Theme.font-xs;
+            horizontal-alignment: center;
+        }
+        Rectangle {
+            x: Theme.p0;
+            y: Theme.p94;
+            width: parent.width;
+            height: Theme.p26;
+            background: Theme.dark-stripe-background;
+        }
+        Text {
+            x: Theme.p4;
+            y: Theme.p96;
+            width: Theme.p152;
+            text: "Nordschleife";
+            color: Theme.dark-stripe-text;
+            font-size: Theme.font-sm;
+            vertical-alignment: center;
+            horizontal-alignment: left;
+        }
+        Text {
+            x: Theme.p138;
+            y: Theme.p4;
+            text: "⋮";
+            color: Theme.text-primary;
+            font-size: Theme.font-md;
+        }
+    }
+
+    CmField {
+        x: Theme.p0;
+        y: Theme.p128;
+        width: Theme.p160;
+        height: Theme.p24;
+        value: "Default skin";
+    }
+    CmField {
+        x: Theme.p180;
+        y: Theme.p128;
+        width: Theme.p160;
+        height: Theme.p24;
+        value: "Track layout";
+    }
+
+    Text {
+        x: Theme.p346;
+        y: Theme.p0;
+        text: "Time: 12:00";
+        color: Theme.text-primary;
+        font-size: Theme.font-sm;
+    }
+    CmTickSlider {
+        x: Theme.p346;
+        y: Theme.p20;
+        width: Theme.p260;
+        height: Theme.p24;
+        value: 50;
+    }
+    CmCheckBox {
+        x: Theme.p346;
+        y: Theme.p54;
+        width: Theme.p160;
+        height: Theme.p24;
+        label: "Real conditions";
+    }
+    CmCheckBox {
+        x: Theme.p346;
+        y: Theme.p82;
+        width: Theme.p160;
+        height: Theme.p24;
+        label: "Ideal conditions";
+    }
+
+    Text {
+        x: Theme.p690;
+        y: Theme.p0;
+        text: "Weather";
+        color: Theme.text-primary;
+        font-size: Theme.font-sm;
+    }
+    CmField {
+        x: Theme.p690;
+        y: Theme.p20;
+        width: Theme.p260;
+        height: Theme.p24;
+        value: "Clear";
+    }
+    Text {
+        x: Theme.p690;
+        y: Theme.p58;
+        text: "Temperature: 12.0 °C";
+        color: Theme.text-primary;
+        font-size: Theme.font-sm;
+    }
+    CmTickSlider {
+        x: Theme.p690;
+        y: Theme.p78;
+        width: Theme.p260;
+        height: Theme.p24;
+        value: 45;
+    }
+
+    Text {
+        x: Theme.p970;
+        y: Theme.p0;
+        text: "Track";
+        color: Theme.text-primary;
+        font-size: Theme.font-sm;
+    }
+    CmField {
+        x: Theme.p970;
+        y: Theme.p20;
+        width: Theme.p260;
+        height: Theme.p24;
+        value: "Green";
+    }
+    Text {
+        x: Theme.p970;
+        y: Theme.p58;
+        text: "Wind: 0.0 m/s";
+        color: Theme.text-primary;
+        font-size: Theme.font-sm;
+    }
+    CmTickSlider {
+        x: Theme.p970;
+        y: Theme.p78;
+        width: Theme.p260;
+        height: Theme.p24;
+        value: 20;
+    }
+}
